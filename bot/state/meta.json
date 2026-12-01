@@ -1,14 +1,80 @@
 {
+  "ADA": {
+    "marginTableId": 52,
+    "maxLeverage": 10,
+    "name": "ADA",
+    "szDecimals": 0
+  },
+  "ATOM": {
+    "marginTableId": 5,
+    "maxLeverage": 5,
+    "name": "ATOM",
+    "szDecimals": 2
+  },
+  "AVAX": {
+    "marginTableId": 52,
+    "maxLeverage": 10,
+    "name": "AVAX",
+    "szDecimals": 2
+  },
+  "BCH": {
+    "marginTableId": 52,
+    "maxLeverage": 10,
+    "name": "BCH",
+    "szDecimals": 3
+  },
   "BTC": {
     "marginTableId": 56,
     "maxLeverage": 40,
     "name": "BTC",
     "szDecimals": 5
   },
+  "DOGE": {
+    "marginTableId": 52,
+    "maxLeverage": 10,
+    "name": "DOGE",
+    "szDecimals": 0
+  },
+  "DOT": {
+    "marginTableId": 51,
+    "maxLeverage": 10,
+    "name": "DOT",
+    "szDecimals": 1
+  },
+  "ETC": {
+    "marginTableId": 5,
+    "maxLeverage": 5,
+    "name": "ETC",
+    "szDecimals": 2
+  },
   "ETH": {
     "marginTableId": 55,
     "maxLeverage": 25,
     "name": "ETH",
     "szDecimals": 4
+  },
+  "LINK": {
+    "marginTableId": 52,
+    "maxLeverage": 10,
+    "name": "LINK",
+    "szDecimals": 1
+  },
+  "LTC": {
+    "marginTableId": 52,
+    "maxLeverage": 10,
+    "name": "LTC",
+    "szDecimals": 2
+  },
+  "SOL": {
+    "marginTableId": 54,
+    "maxLeverage": 20,
+    "name": "SOL",
+    "szDecimals": 2
+  },
+  "XRP": {
+    "marginTableId": 53,
+    "maxLeverage": 20,
+    "name": "XRP",
+    "szDecimals": 0
   }
 }
