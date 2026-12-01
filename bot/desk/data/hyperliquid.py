@@ -94,7 +94,9 @@ def snapshot(coins: list[str]) -> tuple[pd.DataFrame, dict]:
     for coin in coins:
         ctx = c.get(coin)
         if ctx is None:
-            raise DataError(f"{coin} not in Hyperliquid universe (delisted or renamed?)")
+            log_source("hyperliquid", "metaAndAssetCtxs", coin, f"{t:%Y-%m-%d %H:%M}", 0,
+                       "missing: not in Hyperliquid's list (delisted or renamed?)", URL)
+            continue
         imp = ctx.get("impactPxs") or [None, None]
         rows[coin] = pd.DataFrame([{
             "open_interest": float(ctx["openInterest"]), "mark": float(ctx["markPx"]),
@@ -104,7 +106,9 @@ def snapshot(coins: list[str]) -> tuple[pd.DataFrame, dict]:
             "impact_bid": float(imp[0]) if imp[0] else float("nan"),
             "impact_ask": float(imp[1]) if imp[1] else float("nan"),
         }], index=[t])
-    log_source("hyperliquid", "metaAndAssetCtxs", "+".join(coins), f"{t:%Y-%m-%d %H:%M}", len(coins), "ok", URL)
+    if not rows:
+        raise DataError("none of the coins are in Hyperliquid's list")
+    log_source("hyperliquid", "metaAndAssetCtxs", "+".join(rows), f"{t:%Y-%m-%d %H:%M}", len(rows), "ok", URL)
     return pd.concat(rows), m
 
 

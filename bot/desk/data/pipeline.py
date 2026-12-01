@@ -103,7 +103,7 @@ def _backfill_coin(cfg, coin, st, start, end_month, ly, lm, out_of_time, univers
         write_json(_state_path(), st)
     # ---- open interest (universe only; daily files, resumable)
     okey = f"{sym}:oi"
-    if st["binance_ok"] and sym in universe_syms and coin.get("binance") and not out_of_time():
+    if st["binance_ok"] and sym in set(cfg.get("oi_history", ["BTC", "ETH"])) and coin.get("binance") and not out_of_time():
         last = st["done"].get(okey)
         day = (date.fromisoformat(last) + timedelta(days=1)) if last else max(start, date(2021, 12, 1))
         stop_day = now_utc().date() - timedelta(days=2)
@@ -226,13 +226,43 @@ def backfill(cfg: dict, budget_s: float = 1500) -> dict:
             "reports": reports}
 
 
+def oi_progress(cfg: dict, budget_s: float = 240) -> None:
+    """Hourly, after the main download: a few minutes more of daily open-interest files (BTC, ETH) until
+    they reach the present, so the OI strategy (S06) gets its history without holding up research."""
+    st = read_json(_state_path(), {})
+    if not st.get("binance_ok"):
+        return
+    t0 = time.time()
+    ly, lm = bn.last_complete_month(now_utc().date())
+    start = date.fromisoformat(cfg["history_start"])
+    wanted = set(cfg.get("oi_history", ["BTC", "ETH"]))
+    for coin in all_coins(cfg):
+        if coin["symbol"] not in wanted:
+            continue
+        last = st.get("done", {}).get(f"{coin['symbol']}:oi")
+        if last and date.fromisoformat(last) >= now_utc().date() - timedelta(days=3):
+            continue
+        try:
+            _backfill_coin(cfg, coin, st, start, date(ly, lm, 1), ly, lm,
+                           lambda: time.time() - t0 > budget_s, set())
+        except Exception as e:  # noqa: BLE001
+            log_line(f"{coin['symbol']} open-interest download error (retried next hour): {e!r}")
+        write_json(_state_path(), st)
+        if time.time() - t0 > budget_s:
+            break
+
+
 def live_refresh(cfg: dict) -> dict:
     """Hourly: new closed Hyperliquid bars, funding, and an OI/mark/volume snapshot per market."""
     status = {"ok": [], "failed": {}, "meta": {}}
     syms = [c["symbol"] for c in cfg["universe"]]
     try:
         snap, meta = hl.snapshot(syms)
+        have = set(snap.index.get_level_values(0))
         for sym in syms:
+            if sym not in have:
+                status["failed"][sym] = "not in Hyperliquid's list"
+                continue
             write_partitioned(snap.loc[[sym]].droplevel(0), live_dir(sym, "ctx"), "M")
             status["meta"][sym] = meta.get(sym, {})
         write_json(paths().state / "meta.json", status["meta"])
@@ -244,6 +274,8 @@ def live_refresh(cfg: dict) -> dict:
             have = read_partitioned(base)
             since = (have.index[-1] - pd.Timedelta(hours=3)).to_pydatetime() if len(have) else now_utc() - timedelta(hours=4990)
             new = hl.candles(sym, since)
+            if not len(have):
+                time.sleep(15)  # a first 5,000-bar download is heavy; pace new coins under Hyperliquid's rate limit
             # merge with this month and last month, clean, and rewrite those partitions
             recent_keys = {f"{t:%Y-%m}" for t in new.index} | {f"{now_utc():%Y-%m}"}
             old = [read_csv_ts(base / f"{k}.csv") for k in sorted(recent_keys) if (base / f"{k}.csv").exists()]

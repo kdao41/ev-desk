@@ -31,7 +31,9 @@ class PaperAccount:
         self.cfg = cfg
         self.name = name
         self.quiet = quiet
-        self.costs = Costs.from_cfg(cfg)
+        self.base_costs = Costs.from_cfg(cfg)
+        self.slip_mult = {c["symbol"]: float(c.get("slip_mult", 1.0)) for c in cfg["universe"]}
+        self.costs = self.base_costs  # kept for callers that don't know the coin
         fname = "paper.json" if name == "main" else f"paper_{name}.json"
         self.path = paths().state / fname
         cap = cfg["account"]["paper_capital"]
@@ -117,11 +119,11 @@ class PaperAccount:
     def _flatten(self, sym, t, row) -> None:
         for p in [p for p in self.s["positions"] if p["symbol"] == sym]:
             px = float(row["open"])
-            self._close(p, t, px, px * self.costs.slip_stop, self.s["flatten_pending"])
+            self._close(p, t, px, px * self._costs(p["symbol"]).slip_stop, self.s["flatten_pending"])
 
     def _positions(self, sym, t, row) -> None:
         o, h, l, c = (float(row[k]) for k in ("open", "high", "low", "close"))
-        fund = float(row.get("funding", 0.0) or 0.0) if self.costs.include_funding else 0.0
+        fund = float(row.get("funding", 0.0) or 0.0) if self.base_costs.include_funding else 0.0
         for p in [p for p in self.s["positions"] if p["symbol"] == sym]:
             if pd.Timestamp(p["entry_bar"]) >= t:
                 continue  # the fill bar was already checked when the order filled
@@ -129,10 +131,10 @@ class PaperAccount:
             p["bars_held"] += 1
             if not math.isfinite(p.get("stop", float("nan"))):
                 self._alert(f"MISSING STOP on {p['trade_id']} {sym}: closing at the open")
-                self._close(p, t, o, o * self.costs.slip_stop, "missing_stop")
+                self._close(p, t, o, o * self._costs(p["symbol"]).slip_stop, "missing_stop")
                 continue
             ex = check_exit(p["side"], p["stop"], p["target"], o, h, l, c, False, p["bars_held"],
-                            p["max_hold"], self.costs)
+                            p["max_hold"], self._costs(p["symbol"]))
             if ex:
                 self._close(p, t, ex[0], ex[1], ex[2])
 
@@ -148,7 +150,7 @@ class PaperAccount:
                 if t >= pd.Timestamp(od["expires"]):
                     self._cancel(od, "expired during event blackout")
                 continue
-            r = try_fill(od["side"], od["kind"], od["price"], od["stop"], o, h, l, self.costs)
+            r = try_fill(od["side"], od["kind"], od["price"], od["stop"], o, h, l, self._costs(od["symbol"]))
             if r == "invalid":
                 self._cancel(od, "invalid: bar opened beyond the stop")
             elif r is not None:
@@ -160,6 +162,10 @@ class PaperAccount:
         self.s["orders"].remove(od)
         log_event("cancel", why, od["symbol"], od["strategy"], od["order_id"])
 
+    def _costs(self, sym: str) -> Costs:
+        """Same fees everywhere; thinner coins get the wider slippage their backtests used."""
+        return self.base_costs.for_symbol(self.slip_mult.get(sym, 1.0))
+
     def _open(self, od: dict, t, px: float, slip_amt: float, row, maker: bool = False) -> None:
         self.s["orders"].remove(od)
         self.s["seq"] += 1
@@ -169,7 +175,7 @@ class PaperAccount:
         p = {"trade_id": tid, "strategy": od["strategy"], "symbol": od["symbol"], "side": od["side"],
              "entry_bar": _iso(t), "entry_px": px, "size": size, "stop": od["stop"], "target": od["target"],
              "max_hold": od["max_hold"], "bars_held": 0,
-             "fees": (self.costs.fee_maker if maker else self.costs.fee_taker) * px * size,
+             "fees": (self.base_costs.fee_maker if maker else self.base_costs.fee_taker) * px * size,
              "slippage": slip_amt * size, "funding": 0.0, "risk_usd": risk_usd}
         self.s["positions"].append(p)
         self.s["trades"].append({
@@ -184,7 +190,7 @@ class PaperAccount:
         log_event("fill", f"{p['trade_id']} {'LONG' if p['side'] > 0 else 'SHORT'} {size} @ {px} stop {od['stop']}",
                   od["symbol"], od["strategy"], od["order_id"])
         o, h, l, c = (float(row[k]) for k in ("open", "high", "low", "close"))
-        ex = check_exit(p["side"], p["stop"], p["target"], o, h, l, c, True, 0, p["max_hold"], self.costs)
+        ex = check_exit(p["side"], p["stop"], p["target"], o, h, l, c, True, 0, p["max_hold"], self._costs(p["symbol"]))
         if ex:
             self._close(p, t, ex[0], ex[1], ex[2])
 
@@ -192,7 +198,7 @@ class PaperAccount:
         if p not in self.s["positions"]:
             return
         self.s["positions"].remove(p)
-        fees = p["fees"] + (self.costs.fee_maker if reason == "target" else self.costs.fee_taker) * px * p["size"]
+        fees = p["fees"] + (self.base_costs.fee_maker if reason == "target" else self.base_costs.fee_taker) * px * p["size"]
         slippage = p["slippage"] + slip_amt * p["size"]
         gross = p["side"] * (px - p["entry_px"]) * p["size"]
         pnl = gross - fees - slippage - p["funding"]

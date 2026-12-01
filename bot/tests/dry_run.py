@@ -14,6 +14,7 @@ from pathlib import Path
 
 import numpy as np
 import pandas as pd
+import yaml
 
 HERE = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(HERE))
@@ -31,8 +32,11 @@ os.environ["DESK_NO_SEND"] = "1"
 from tests.fixtures import synthetic_frame  # noqa: E402
 
 SERIES = {}
-for k, (sym, px) in enumerate([("BTC", 9000), ("ETH", 150), ("SOL", 2), ("XRP", 0.2), ("DOGE", 0.002), ("LTC", 40)]):
-    SERIES[sym] = synthetic_frame(hours=24 * 365 * 7, seed=100 + k, start="2020-01-01", price=px)
+_cfg = yaml.safe_load((HERE / "config.yaml").read_text())
+_PX = {"BTC": 9000, "ETH": 150, "SOL": 2, "XRP": 0.2, "DOGE": 0.002, "LTC": 40}
+for k, c in enumerate(list(_cfg["universe"]) + list(_cfg.get("research_coins", []))):
+    SERIES[c["symbol"]] = synthetic_frame(hours=24 * 365 * 7, seed=100 + k, start="2020-01-01",
+                                          price=_PX.get(c["symbol"], 10.0))
 
 
 def _now():

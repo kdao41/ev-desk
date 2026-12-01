@@ -5,7 +5,7 @@ That decision is Kevin's, made separately, and it waits for 30+ paper trades tha
 
 ## Mandate (one line)
 
-We trade BTC and ETH perpetuals on paper with $10,000 of paper capital, we lose at most 1% per trade,
+We trade 13 crypto perpetuals (BTC, ETH and 11 large altcoins, Kevin's call on 2026-12-01) on paper with $10,000 of paper capital, we lose at most 1% per trade,
 3% per UTC day and 15% from the high before everything stops, and we never use exchange keys, wallets,
 real orders or real deposits.
 
@@ -16,7 +16,7 @@ Changing any of them is a rule change: edit `bot/config.yaml` on GitHub (that ed
 
 | # | question | answer |
 |---|---|---|
-| 1 | Lab name, markets, data | EV Desk · BTC and ETH perps · public data only (Hyperliquid, Binance archive, Coinbase) |
+| 1 | Lab name, markets, data | EV Desk · BTC, ETH, SOL, XRP, DOGE, ADA, LINK, LTC, AVAX, DOT, BCH, ETC, ATOM perps · public data only (Hyperliquid, Binance archive, Coinbase) |
 | 2 | Paper capital and limits | $10,000 · 1% risk per trade · −3% daily stop (UTC day) · −15% from the high stops everything |
 | 3 | Time zone and brief | America/Chicago · morning brief 7:00 a.m. |
 | 4 | Brief delivery | Telegram (every report is also saved under `reports/` and in the GitHub run summary) |
@@ -34,9 +34,12 @@ Changing any of them is a rule change: edit `bot/config.yaml` on GitHub (that ed
   open-interest metrics), checksummed. Binance's live futures API blocks US IPs; if the static archive is
   also blocked from GitHub's servers, the bot falls back to Coinbase hourly spot candles (2020+) and
   Hyperliquid funding history (2023+). Which path ran is logged in `data/sources.md`.
-* **Research pool (never traded):** SOL, XRP, DOGE, BNB, ADA, LINK, LTC, AVAX, DOT, BCH, ETC, ATOM, plus
-  delisted MATIC, LUNA and FTT on purpose. Every strategy is tuned and tested on the pool together with
-  BTC and ETH, then judged coin by coin and on BTC/ETH alone. Thinner coins get 1.5–3x the slippage.
+* **Research-only coins (never traded):** BNB (no Coinbase price to cross-check) plus delisted MATIC,
+  LUNA and FTT on purpose. Every strategy is tuned and tested on all 17 coins, then judged coin by coin
+  and on the 13 traded coins. Thinner coins get 1.5–3x the slippage, in backtests and paper fills alike.
+* **More coins, same risk:** positions that move together (correlation above 0.7) count as one 1% bet,
+  so an altcoin trade in the same direction as an open BTC trade gets no extra room. Still at most
+  3 trades a day and 3% open risk in total.
 * **Rules:** real data only, every download logged with source and time · UTC everywhere · no lookahead
   (signals use closed bars only) · gaps, duplicates, zero-volume bars and bad prints are dropped and
   logged in `data/integrity.md` (an extreme candle with real volume behind it, like a crash, is kept: only
@@ -91,10 +94,10 @@ rules the backtest assumed.
 | 1 Reason | who loses and why, a checkable prediction and a kill rule, written before any test | all four present and specific |
 | 2 Costs | real maker/taker fees, slippage, funding — then doubled (funding income is not doubled) | OOS mean R > 0 at 2x costs |
 | 3 Out of sample | walk-forward: tune on 12 months, test the next 3, roll 3 months | combined OOS R > 0 |
-| 4 Robustness | neighbouring grid points; every coin in the pool (delisted included); BTC/ETH alone; bull / bear / chop phases; calendar years | ≥70% of neighbours positive; ≥60% of coins (20+ trades) positive; BTC/ETH positive on their own; no phase below −0.25R and at least half positive; at least half of years positive |
-| 5 Luck check | 5,000 Monte Carlo shuffles of the trades the paper account would take (BTC/ETH); deflated Sharpe counting every variant ever tried, against pure sampling noise | worst-5% drawdown ≤ 15% at 1% risk; deflated Sharpe probability ≥ 0.95 |
+| 4 Robustness | neighbouring grid points; every coin in the pool (delisted included); the traded coins alone; bull / bear / chop phases; calendar years | ≥70% of neighbours positive; ≥60% of coins (20+ trades) positive; BTC/ETH positive on their own; no phase below −0.25R and at least half positive; at least half of years positive |
+| 5 Luck check | 5,000 Monte Carlo shuffles of the trades the paper account would take (traded coins); deflated Sharpe counting every variant ever tried, against pure sampling noise | worst-5% drawdown ≤ 15% at 1% risk; deflated Sharpe probability ≥ 0.95 |
 | 6 Baseline | 100 runs of random entries with the same exits; buy & hold; plain trend-following (S00) over the same span | beats the random runs' 90th percentile, buy & hold's annual Sharpe and S00's annual Sharpe |
-| 7 Sample | out-of-sample trades | 100+ (50+ for slow daily systems), and 30+ on BTC/ETH |
+| 7 Sample | out-of-sample trades | 100+ (50+ for slow daily systems), and 30+ on the traded coins |
 
 **Skeptic** (after the gates): double fees, limit orders needing 3x the trade-through to fill (fills that
 only just happen are the ones adverse selection makes worst), entries one bar late, walk-forward dates

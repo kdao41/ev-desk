@@ -298,6 +298,12 @@ def run(cfg: dict, force: list[str] | None = None) -> None:
                                       "Sources: data/sources.md. Integrity: data/integrity.md.")
         except Exception as e:  # noqa: BLE001
             alerts.append("backfill: " + log_exception("backfill", e))
+    else:
+        try:  # open-interest history keeps filling in a few minutes an hour (for S06)
+            from .data.pipeline import oi_progress
+            oi_progress(cfg)
+        except Exception as e:  # noqa: BLE001
+            log_exception("oi_progress", e)
     # 3. live data
     fails = read_json(paths().state / "data_failures.json", {})
     try:
@@ -322,7 +328,7 @@ def run(cfg: dict, force: list[str] | None = None) -> None:
             for p in [p for p in acct.s["positions"] if p["symbol"] == sym]:
                 df = frames.get(sym)
                 px = float(df["close"].dropna().iloc[-1]) if df is not None and len(df) else p["entry_px"]
-                acct._close(p, pd.Timestamp(now).floor("1h"), px, px * acct.costs.slip_stop, "data_failure")
+                acct._close(p, pd.Timestamp(now).floor("1h"), px, px * acct._costs(p["symbol"]).slip_stop, "data_failure")
                 tr = acct._trade(p["trade_id"])
                 tr["notes"] = (tr.get("notes") or "") + " exit price = last known close (ESTIMATE: data feed failed twice)"
                 acct._alert(f"Data problem: {sym} feed failed twice. Closed paper {p['trade_id']} at the last known "

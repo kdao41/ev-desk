@@ -1,6 +1,7 @@
 # EV Desk — +EV calibration desk (paper only)
 
-A paper-trading research lab for BTC and ETH perpetuals, built from the "+EV Calibration Desk" setup
+A paper-trading research lab for 13 crypto perpetuals (BTC, ETH, SOL, XRP, DOGE, ADA, LINK, LTC, AVAX,
+DOT, BCH, ETC, ATOM), built from the "+EV Calibration Desk" setup
 prompt. It downloads real market data, tests ideas against seven gates, sends Kevin only the paper
 setups that still look positive after costs, and checks every week whether its probabilities were honest.
 
@@ -35,8 +36,8 @@ then runs at 9:00 p.m. Central.
 ## Dashboard
 
 A live page of everything the bot is doing: paper equity and drawdown against the kill switch, R per
-trade, the four desks (Scout, Quant, Skeptic, Builder), every strategy against the 7 gates, BTC/ETH
-regimes and funding, open positions and orders, calibration, the latest brief, decisions waiting for
+trade, the four desks (Scout, Quant, Skeptic, Builder), every strategy against the 7 gates, each
+coin's regime and funding, open positions and orders, calibration, the latest brief, decisions waiting for
 you, the event calendar, alerts and bot health. The bot rewrites `docs/data.json` at the end of every
 hourly run; the page (`docs/index.html`) refreshes itself every 5 minutes.
 

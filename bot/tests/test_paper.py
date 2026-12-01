@@ -119,3 +119,28 @@ def test_missing_stop_is_closed_and_alerted(root):
     a.s["trades"].append({"trade_id": "P-X", "strategy": "T", "market": "BTC"})
     a.process({"BTC": df}, events=[])
     assert not a.s["positions"] and any("MISSING STOP" in m for m in a.alerts)
+
+
+def test_thinner_coins_pay_wider_slippage_on_paper(tmp_path, monkeypatch):
+    monkeypatch.setenv("DESK_ROOT", str(tmp_path))
+    (tmp_path / "bot" / "state").mkdir(parents=True)
+    import os, shutil
+    shutil.copy(os.path.join(os.path.dirname(os.path.dirname(__file__)), "config.yaml"), tmp_path / "bot" / "config.yaml")
+    from desk.core import load_config
+    from desk.paper import PaperAccount
+    cfg = load_config()
+    acct = PaperAccount(cfg, quiet=True)
+    assert acct._costs("DOGE").slip_stop == 2 * acct._costs("BTC").slip_stop
+    assert acct._costs("DOGE").fee_taker == acct._costs("BTC").fee_taker      # same venue fees
+
+
+def test_morning_brief_header_stays_short_with_many_coins():
+    from datetime import datetime, timezone
+    from desk import reports
+    from desk.core import load_config
+    cfg = load_config()
+    regimes = {c["symbol"]: ("trend↓" if i % 3 else "chop") for i, c in enumerate(cfg["universe"])}
+    text = reports.morning(cfg, datetime(2026, 12, 2, 13, tzinfo=timezone.utc), regimes, {}, [], [], [], "",
+                           "Paper equity 10,000.00", "")
+    head = text.splitlines()[0]
+    assert "BTC" in head and "ETH" in head and "others:" in head and "SOL" not in head

@@ -43,7 +43,15 @@ def candidate_card(asset: str, side: str, situation: str, c: dict, kill_if: str)
 def morning(cfg: dict, now: datetime, regimes: dict, night: dict, tickets: list, watch: list,
             positions: list, decision: str, acct_line: str, events_line: str) -> str:
     loc = now.astimezone(local_tz(cfg))
-    reg = " · ".join(f"{s} {r}" for s, r in regimes.items())
+    if len(regimes) <= 4:
+        reg = " · ".join(f"{s} {r}" for s, r in regimes.items())
+    else:
+        lead = [f"{s} {regimes[s]}" for s in ("BTC", "ETH") if s in regimes]
+        rest = {}
+        for s, r in regimes.items():
+            if s not in ("BTC", "ETH"):
+                rest[r] = rest.get(r, 0) + 1
+        reg = " · ".join(lead + ["others: " + ", ".join(f"{n} {r}" for r, n in sorted(rest.items(), key=lambda x: -x[1]))])
     lines = [f"{loc:%a %b %d, %Y} | Regime: {reg}",
              f"Tested: {night.get('tested', 0)}  Survived: {night.get('survived', 0)}  Sent: {len(tickets)}"]
     if tickets:

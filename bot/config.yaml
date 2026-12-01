@@ -6,19 +6,15 @@ mode: PAPER                 # the bot refuses to start with anything else
 timezone: America/Chicago   # Kevin's time zone; all stored data stays in UTC
 
 # Markets the paper bot may trade (section 1). Adding one is a new market: ask first.
+# Kevin, 2026-12-01: trade every coin that still trades and has a second price source (Coinbase)
+# for the after-news price check. slip_mult widens the slippage assumption for thinner order books,
+# in backtests and paper fills alike. Correlated positions still count as one 1% bet.
 universe:
   - {symbol: BTC, binance: BTCUSDT, coinbase: BTC-USD}
   - {symbol: ETH, binance: ETHUSDT, coinbase: ETH-USD}
-
-# Research pool: every strategy is tuned and tested on these coins together with the traded
-# universe, then checked coin by coin. They are never traded. Delisted coins stay in on purpose:
-# testing only today's survivors inflates every result (section 5, rule 2). slip_mult widens the
-# slippage assumption for thinner books.
-research_coins:
   - {symbol: SOL, binance: SOLUSDT, coinbase: SOL-USD, slip_mult: 1.5}
   - {symbol: XRP, binance: XRPUSDT, coinbase: XRP-USD, slip_mult: 1.5}
   - {symbol: DOGE, binance: DOGEUSDT, coinbase: DOGE-USD, slip_mult: 2}
-  - {symbol: BNB, binance: BNBUSDT, coinbase: null, slip_mult: 1.5}
   - {symbol: ADA, binance: ADAUSDT, coinbase: ADA-USD, slip_mult: 2}
   - {symbol: LINK, binance: LINKUSDT, coinbase: LINK-USD, slip_mult: 2}
   - {symbol: LTC, binance: LTCUSDT, coinbase: LTC-USD, slip_mult: 2}
@@ -27,11 +23,18 @@ research_coins:
   - {symbol: BCH, binance: BCHUSDT, coinbase: BCH-USD, slip_mult: 2}
   - {symbol: ETC, binance: ETCUSDT, coinbase: ETC-USD, slip_mult: 2}
   - {symbol: ATOM, binance: ATOMUSDT, coinbase: ATOM-USD, slip_mult: 2}
+
+# Research pool: tested alongside the traded coins, never traded. BNB has no Coinbase listing (no
+# second price source); the rest no longer exist, and stay in on purpose: testing only today's
+# survivors inflates every result (section 5, rule 2).
+research_coins:
+  - {symbol: BNB, binance: BNBUSDT, coinbase: null, slip_mult: 1.5}
   - {symbol: MATIC, binance: MATICUSDT, coinbase: null, slip_mult: 2, delisted: "migrated to POL in 2024"}
   - {symbol: LUNA, binance: LUNAUSDT, coinbase: null, slip_mult: 3, delisted: "2022-05"}
   - {symbol: FTT, binance: FTTUSDT, coinbase: null, slip_mult: 3, delisted: "2022-11"}
 
 history_start: "2020-01-01"   # 4+ years for research
+oi_history: [BTC, ETH]        # daily open-interest files downloaded for these (S06 research)
 
 # Approvals. Kevin's standing yes (2026-12-01): a strategy that passes all 7 gates and the
 # Skeptic goes straight to PAPER trading, with a Telegram note instead of a yes/no question.
