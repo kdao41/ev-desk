@@ -3,3 +3,6 @@ MODE: PAPER
 2026-12-01T05:59:51+00:00 binance archive probe: True (HTTP 200)
 2026-12-01T06:18:47+00:00 research night: {'tested': 4, 'survived': 0, 'killed': 4, 'reasons': ['2. Costs', '2. Costs', '2. Costs', '2. Costs'], 'runs': ['BT-20261201-S01-1', 'BT-20261201-S02-1', 'BT-20261201-S03-1', 'BT-20261201-S04-1'], 'deferred': ['S05 (variant budget: 40/50 used, needs ~16)', 'S06 (waiting for oi history on other coins)'], 'top_reason': '2. Costs'}
 2026-12-01T06:18:47+00:00 run end in 1140s; tasks ['scan', 'research']; alerts 0
+2026-12-01T06:43:52+00:00 run start (MODE: PAPER) force=[]
+2026-12-01T06:43:52+00:00 data cleaning rules v2: re-downloading research candles
+2026-12-01T07:03:54+00:00 run end in 1202s; tasks []; alerts 0
