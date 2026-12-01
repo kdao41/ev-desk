@@ -1,4 +1,7 @@
 # Shortlist
 
-Scored survivors appear here before dawn. Nothing has been tested yet: the first research night runs
-after the history download finishes.
+Scored survivors, 2026-12-01 16:11 UTC. Live setups still need a score of 8+ at signal time.
+
+| strategy | status | EV card | P(win) | OOS trades | fits today's regime in | worst-5% DD | trades/month | backtest |
+|---|---|---|---|---|---|---|---|---|
+| none yet | | | | | | | | |

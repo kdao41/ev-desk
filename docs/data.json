@@ -22,6 +22,12 @@
   },
   "alerts": [
     {
+      "detail": "chat paired (ID stored encrypted)",
+      "kind": "telegram_paired",
+      "strategy": "",
+      "time_utc": "2026-12-01T16:06:51+00:00"
+    },
+    {
       "detail": "research -> killed failed 2. Costs (BT-20261201-S04-1)",
       "kind": "status",
       "strategy": "S04",
@@ -47,7 +53,7 @@
     }
   ],
   "approvals": [],
-  "brief": "",
+  "brief": "Tue Dec 01, 2026 | Regime: BTC trend\u2193 \u00b7 ETH trend\u2193\nTested: 4  Survived: 0  Sent: 0\nSetup: none. No trade now (nothing passed score 8+, EV and the gates).\nSkeptic killed: 4, top reason: 2. Costs\nDecision needed: none\nPaper equity 10,000.00 (high 10,000.00), open risk 0.0%\nMODE: PAPER",
   "calibration": [
     {
       "bucket": "0.4-0.5",
@@ -92,14 +98,14 @@
     "venue": "hyperliquid"
   },
   "data": {
-    "backfill_complete": false,
+    "backfill_complete": true,
     "binance_ok": true,
     "binance_probe": "HTTP 200",
     "latest_bar": {
-      "BTC": "2026-12-01T06:00:00+00:00",
-      "ETH": "2026-12-01T06:00:00+00:00"
+      "BTC": "2026-12-01T15:00:00+00:00",
+      "ETH": "2026-12-01T15:00:00+00:00"
     },
-    "telegram": "token set, waiting for pairing"
+    "telegram": "paired"
   },
   "eod": "",
   "equity_curve": [
@@ -112,6 +118,51 @@
       "2026-12-01T06:00:00+00:00",
       10000.0,
       10000.0
+    ],
+    [
+      "2026-12-01T07:00:00+00:00",
+      10000.0,
+      10000.0
+    ],
+    [
+      "2026-12-01T08:00:00+00:00",
+      10000.0,
+      10000.0
+    ],
+    [
+      "2026-12-01T09:00:00+00:00",
+      10000.0,
+      10000.0
+    ],
+    [
+      "2026-12-01T10:00:00+00:00",
+      10000.0,
+      10000.0
+    ],
+    [
+      "2026-12-01T11:00:00+00:00",
+      10000.0,
+      10000.0
+    ],
+    [
+      "2026-12-01T12:00:00+00:00",
+      10000.0,
+      10000.0
+    ],
+    [
+      "2026-12-01T13:00:00+00:00",
+      10000.0,
+      10000.0
+    ],
+    [
+      "2026-12-01T14:00:00+00:00",
+      10000.0,
+      10000.0
+    ],
+    [
+      "2026-12-01T15:00:00+00:00",
+      10000.0,
+      10000.0
     ]
   ],
   "event_state": {
@@ -119,69 +170,60 @@
   },
   "events": [
     {
-      "hours": 203.9,
+      "hours": 194.8,
       "local": "Wed Dec 09, 01:00 PM CST",
       "name": "FOMC statement",
       "utc": "2026-12-09T19:00:00+00:00"
     },
     {
-      "hours": 222.4,
+      "hours": 213.3,
       "local": "Thu Dec 10, 07:30 AM CST",
       "name": "CPI (Nov 2026 data)",
       "utc": "2026-12-10T13:30:00+00:00"
     },
     {
-      "hours": 1038.4,
+      "hours": 1029.3,
       "local": "Wed Jan 13, 07:30 AM CST",
       "name": "CPI (Dec 2026 data)",
       "utc": "2027-01-13T13:30:00+00:00"
     },
     {
-      "hours": 1379.9,
+      "hours": 1370.8,
       "local": "Wed Jan 27, 01:00 PM CST",
       "name": "FOMC statement (tentative)",
       "utc": "2027-01-27T19:00:00+00:00"
     },
     {
-      "hours": 1734.4,
+      "hours": 1725.3,
       "local": "Thu Feb 11, 07:30 AM CST",
       "name": "CPI (Jan 2027 data)",
       "utc": "2027-02-11T13:30:00+00:00"
     },
     {
-      "hours": 2382.4,
+      "hours": 2373.3,
       "local": "Wed Mar 10, 07:30 AM CST",
       "name": "CPI (Feb 2027 data)",
       "utc": "2027-03-10T13:30:00+00:00"
     }
   ],
-  "generated_local": "2026-12-01 07:03 UTC / Tue Dec 01 01:03 AM CST",
-  "generated_utc": "2026-12-01T07:03:54+00:00",
+  "generated_local": "2026-12-01 16:11 UTC / Tue Dec 01 10:11 AM CST",
+  "generated_utc": "2026-12-01T16:11:38+00:00",
   "lab": "EV Desk",
   "markets": [
     {
-      "bar": "2026-12-01T06:00:00+00:00",
-      "bw_pct": 0.7958,
-      "chg24": 0.0084,
-      "chg7d": 0.0018,
+      "bar": "2026-12-01T15:00:00+00:00",
+      "bw_pct": 0.8389,
+      "chg24": 0.036,
+      "chg7d": 0.0219,
       "dir": -1,
       "funding_1h": null,
       "funding_z": null,
       "oi_chg24": null,
-      "price": 60556.0,
-      "range_ratio": 0.91,
+      "price": 60998.0,
+      "range_ratio": 1.72,
       "regime": "trend",
       "regime_days": 7,
       "spark": [
-        60409.0,
-        60221.0,
-        59963.0,
-        59753.0,
-        60401.0,
-        60430.0,
-        59973.0,
-        60421.0,
-        59690.0,
         59381.0,
         60090.0,
         59841.0,
@@ -340,34 +382,34 @@
         60558.0,
         60536.0,
         60434.0,
-        60556.0
+        60556.0,
+        60675.0,
+        60873.0,
+        60936.0,
+        61312.0,
+        61218.0,
+        61203.0,
+        60630.0,
+        61072.0,
+        60998.0
       ],
       "symbol": "BTC",
-      "vol_ratio": 1.03
+      "vol_ratio": 4.17
     },
     {
-      "bar": "2026-12-01T06:00:00+00:00",
-      "bw_pct": 0.7889,
-      "chg24": 0.0146,
-      "chg7d": -0.0012,
+      "bar": "2026-12-01T15:00:00+00:00",
+      "bw_pct": 0.7486,
+      "chg24": 0.0397,
+      "chg7d": 0.0132,
       "dir": -1,
       "funding_1h": null,
       "funding_z": null,
       "oi_chg24": null,
-      "price": 1697.5,
-      "range_ratio": 0.73,
+      "price": 1699.0,
+      "range_ratio": 1.57,
       "regime": "trend",
       "regime_days": 9,
       "spark": [
-        1697.3,
-        1691.8,
-        1682.8,
-        1683.3,
-        1701.6,
-        1703.3,
-        1688.7,
-        1693.2,
-        1676.9,
         1667.3,
         1684.9,
         1678.1,
@@ -526,10 +568,19 @@
         1705.5,
         1699.3,
         1697.1,
-        1697.5
+        1697.5,
+        1703.9,
+        1701.9,
+        1702.9,
+        1711.1,
+        1709.4,
+        1716.6,
+        1703.5,
+        1708.4,
+        1699.0
       ],
       "symbol": "ETH",
-      "vol_ratio": 3.28
+      "vol_ratio": 2.34
     }
   ],
   "mode": "PAPER",
@@ -586,17 +637,17 @@
   ],
   "run": {
     "alerts": 0,
-    "duration_s": 1202,
+    "duration_s": 288,
     "first_run": "2026-12-01T05:59:47.560091+00:00",
     "health_ok": true,
     "last_tasks": {
       "afternoon_drift": "2026-12-01T05:59:47.560091+00:00",
       "eod": "2026-12-01T05:59:47.560091+00:00",
-      "monthly": "2026-12-01T05:59:47.560091+00:00",
-      "morning_brief": "2026-12-01T05:59:47.560091+00:00",
-      "rank": "2026-12-01T05:59:47.560091+00:00",
+      "monthly": "2026-12-01T16:06:51.061753+00:00",
+      "morning_brief": "2026-12-01T16:06:51.061753+00:00",
+      "rank": "2026-12-01T16:06:51.061753+00:00",
       "research": "2026-12-01T05:59:47.560091+00:00",
-      "scan": "2026-12-01T05:59:47.560091+00:00",
+      "scan": "2026-12-01T16:06:51.061753+00:00",
       "weekly": "2026-12-01T05:59:47.560091+00:00"
     },
     "notes": [],
@@ -621,8 +672,13 @@
         "weekday": 6
       }
     },
-    "started_utc": "2026-12-01T06:43:52+00:00",
-    "tasks": []
+    "started_utc": "2026-12-01T16:06:51+00:00",
+    "tasks": [
+      "rank",
+      "morning_brief",
+      "scan",
+      "monthly"
+    ]
   },
   "stats": {
     "n_closed": 0
