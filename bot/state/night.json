@@ -1,0 +1,24 @@
+{
+  "date": "2026-12-01T06:18:47.470069+00:00",
+  "deferred": [
+    "S05 (variant budget: 40/50 used, needs ~16)",
+    "S06 (waiting for oi history on other coins)"
+  ],
+  "killed": 4,
+  "reasons": [
+    "2. Costs",
+    "2. Costs",
+    "2. Costs",
+    "2. Costs"
+  ],
+  "runs": [
+    "BT-20261201-S01-1",
+    "BT-20261201-S02-1",
+    "BT-20261201-S03-1",
+    "BT-20261201-S04-1"
+  ],
+  "survived": 0,
+  "tested": 4,
+  "top_reason": "2. Costs",
+  "variants_used_today": 40
+}

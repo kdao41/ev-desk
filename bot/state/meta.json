@@ -1,0 +1,14 @@
+{
+  "BTC": {
+    "marginTableId": 56,
+    "maxLeverage": 40,
+    "name": "BTC",
+    "szDecimals": 5
+  },
+  "ETH": {
+    "marginTableId": 55,
+    "maxLeverage": 25,
+    "name": "ETH",
+    "szDecimals": 4
+  }
+}

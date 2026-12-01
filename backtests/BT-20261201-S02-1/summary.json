@@ -1,0 +1,433 @@
+{
+  "run_id": "BT-20261201-S02-1",
+  "strategy": "S02",
+  "name": "Liquidation flush reversal",
+  "gates": {
+    "1. Reason": {
+      "pass": true,
+      "detail": "reason, losing side, checkable prediction and kill rule written before testing"
+    },
+    "2. Costs": {
+      "pass": false,
+      "detail": "OOS mean -0.540R at 1x costs, -0.801R at 2.0x (avg cost 0.260R/trade: fees 0.165, slippage 0.096, funding -0.001)"
+    },
+    "3. Out of sample": {
+      "pass": false,
+      "detail": "23 walk-forward windows (train 12m, test 3m). Combined OOS -108.5R over 201 trades; 1/22 test windows positive"
+    },
+    "4. Robustness": {
+      "pass": false,
+      "detail": "neighbours positive 0% (3 tested); other coins positive 0% {\"SOL\": -0.544, \"XRP\": -0.15, \"DOGE\": -0.417, \"LTC\": -0.436}; phases {\"bull\": -0.675, \"bear\": -0.636, \"chop\": -0.517}; years {\"2021\": -0.099, \"2022\": -0.377, \"2023\": -0.631, \"2024\": -0.608, \"2025\": -0.603, \"2026\": -0.849}"
+    },
+    "5. Luck check": {
+      "pass": false,
+      "detail": "worst-5% shuffled drawdown 115.2% of account (limit 15%); deflated Sharpe probability 0.000 after 24 variants tried (need 0.95)"
+    },
+    "6. Baseline": {
+      "pass": false,
+      "detail": "OOS mean -0.540R vs random-entry 90th pct -0.209R; annual Sharpe -2.15 vs buy & hold 0.46"
+    },
+    "7. Sample": {
+      "pass": true,
+      "detail": "201 out-of-sample trades (need 100)"
+    }
+  },
+  "skeptic": {},
+  "passed": false,
+  "failed_at": "2. Costs",
+  "choices": [
+    {
+      "window": 0,
+      "train": "2020-03..2021-03",
+      "test": "2021-03..2021-06",
+      "variant": "S02-86bf09c0",
+      "params": {
+        "move_atr": 3.0,
+        "target_r": 2.0,
+        "vol_mult": 3.0
+      },
+      "train_t": -0.93,
+      "test_trades": 1,
+      "test_r": -1.05
+    },
+    {
+      "window": 1,
+      "train": "2020-06..2021-06",
+      "test": "2021-06..2021-09",
+      "variant": "S02-86bf09c0",
+      "params": {
+        "move_atr": 3.0,
+        "target_r": 2.0,
+        "vol_mult": 3.0
+      },
+      "train_t": -1.06,
+      "test_trades": 0,
+      "test_r": 0.0
+    },
+    {
+      "window": 2,
+      "train": "2020-09..2021-09",
+      "test": "2021-09..2021-12",
+      "variant": "S02-3c33d318",
+      "params": {
+        "move_atr": 2.5,
+        "target_r": 2.0,
+        "vol_mult": 3.0
+      },
+      "train_t": -1.11,
+      "test_trades": 10,
+      "test_r": -0.96
+    },
+    {
+      "window": 3,
+      "train": "2020-12..2021-12",
+      "test": "2021-12..2022-03",
+      "variant": "S02-ef306784",
+      "params": {
+        "move_atr": 2.5,
+        "target_r": 1.5,
+        "vol_mult": 2.0
+      },
+      "train_t": -1.0,
+      "test_trades": 9,
+      "test_r": -5.68
+    },
+    {
+      "window": 4,
+      "train": "2021-03..2022-03",
+      "test": "2022-03..2022-06",
+      "variant": "S02-3c33d318",
+      "params": {
+        "move_atr": 2.5,
+        "target_r": 2.0,
+        "vol_mult": 3.0
+      },
+      "train_t": -1.02,
+      "test_trades": 13,
+      "test_r": -0.64
+    },
+    {
+      "window": 5,
+      "train": "2021-06..2022-06",
+      "test": "2022-06..2022-09",
+      "variant": "S02-3c33d318",
+      "params": {
+        "move_atr": 2.5,
+        "target_r": 2.0,
+        "vol_mult": 3.0
+      },
+      "train_t": -1.0,
+      "test_trades": 5,
+      "test_r": 0.1
+    },
+    {
+      "window": 6,
+      "train": "2021-09..2022-09",
+      "test": "2022-09..2022-12",
+      "variant": "S02-3c33d318",
+      "params": {
+        "move_atr": 2.5,
+        "target_r": 2.0,
+        "vol_mult": 3.0
+      },
+      "train_t": -0.56,
+      "test_trades": 26,
+      "test_r": -13.48
+    },
+    {
+      "window": 7,
+      "train": "2021-12..2022-12",
+      "test": "2022-12..2023-03",
+      "variant": "S02-3c33d318",
+      "params": {
+        "move_atr": 2.5,
+        "target_r": 2.0,
+        "vol_mult": 3.0
+      },
+      "train_t": -1.71,
+      "test_trades": 14,
+      "test_r": -8.83
+    },
+    {
+      "window": 8,
+      "train": "2022-03..2023-03",
+      "test": "2023-03..2023-06",
+      "variant": "S02-353e3622",
+      "params": {
+        "move_atr": 2.5,
+        "target_r": 2.0,
+        "vol_mult": 2.0
+      },
+      "train_t": -1.91,
+      "test_trades": 27,
+      "test_r": -16.23
+    },
+    {
+      "window": 9,
+      "train": "2022-06..2023-06",
+      "test": "2023-06..2023-09",
+      "variant": "S02-353e3622",
+      "params": {
+        "move_atr": 2.5,
+        "target_r": 2.0,
+        "vol_mult": 2.0
+      },
+      "train_t": -3.13,
+      "test_trades": 21,
+      "test_r": -11.01
+    },
+    {
+      "window": 10,
+      "train": "2022-09..2023-09",
+      "test": "2023-09..2023-12",
+      "variant": "S02-31879849",
+      "params": {
+        "move_atr": 3.5,
+        "target_r": 2.0,
+        "vol_mult": 2.0
+      },
+      "train_t": -2.92,
+      "test_trades": 5,
+      "test_r": -3.19
+    },
+    {
+      "window": 11,
+      "train": "2022-12..2023-12",
+      "test": "2023-12..2024-03",
+      "variant": "S02-acc8a4e5",
+      "params": {
+        "move_atr": 3.5,
+        "target_r": 1.5,
+        "vol_mult": 3.0
+      },
+      "train_t": -1.52,
+      "test_trades": 2,
+      "test_r": -2.68
+    },
+    {
+      "window": 12,
+      "train": "2023-03..2024-03",
+      "test": "2024-03..2024-06",
+      "variant": "S02-f39e2519",
+      "params": {
+        "move_atr": 3.5,
+        "target_r": 1.5,
+        "vol_mult": 2.0
+      },
+      "train_t": -1.35,
+      "test_trades": 1,
+      "test_r": -1.2
+    },
+    {
+      "window": 13,
+      "train": "2023-06..2024-06",
+      "test": "2024-06..2024-09",
+      "variant": "S02-37241fbe",
+      "params": {
+        "move_atr": 3.0,
+        "target_r": 1.5,
+        "vol_mult": 2.0
+      },
+      "train_t": -4.01,
+      "test_trades": 12,
+      "test_r": -10.55
+    },
+    {
+      "window": 14,
+      "train": "2023-09..2024-09",
+      "test": "2024-09..2024-12",
+      "variant": "S02-3532e605",
+      "params": {
+        "move_atr": 3.0,
+        "target_r": 1.5,
+        "vol_mult": 3.0
+      },
+      "train_t": -4.8,
+      "test_trades": 10,
+      "test_r": -0.76
+    },
+    {
+      "window": 15,
+      "train": "2023-12..2024-12",
+      "test": "2024-12..2025-03",
+      "variant": "S02-f39e2519",
+      "params": {
+        "move_atr": 3.5,
+        "target_r": 1.5,
+        "vol_mult": 2.0
+      },
+      "train_t": -2.05,
+      "test_trades": 2,
+      "test_r": -2.66
+    },
+    {
+      "window": 16,
+      "train": "2024-03..2025-03",
+      "test": "2025-03..2025-06",
+      "variant": "S02-f39e2519",
+      "params": {
+        "move_atr": 3.5,
+        "target_r": 1.5,
+        "vol_mult": 2.0
+      },
+      "train_t": -2.04,
+      "test_trades": 5,
+      "test_r": -0.79
+    },
+    {
+      "window": 17,
+      "train": "2024-06..2025-06",
+      "test": "2025-06..2025-09",
+      "variant": "S02-f39e2519",
+      "params": {
+        "move_atr": 3.5,
+        "target_r": 1.5,
+        "vol_mult": 2.0
+      },
+      "train_t": -1.73,
+      "test_trades": 7,
+      "test_r": -6.35
+    },
+    {
+      "window": 18,
+      "train": "2024-09..2025-09",
+      "test": "2025-09..2025-12",
+      "variant": "S02-31879849",
+      "params": {
+        "move_atr": 3.5,
+        "target_r": 2.0,
+        "vol_mult": 2.0
+      },
+      "train_t": -1.31,
+      "test_trades": 10,
+      "test_r": -4.68
+    },
+    {
+      "window": 19,
+      "train": "2024-12..2025-12",
+      "test": "2025-12..2026-03",
+      "variant": "S02-31879849",
+      "params": {
+        "move_atr": 3.5,
+        "target_r": 2.0,
+        "vol_mult": 2.0
+      },
+      "train_t": -1.92,
+      "test_trades": 4,
+      "test_r": -6.02
+    },
+    {
+      "window": 20,
+      "train": "2025-03..2026-03",
+      "test": "2026-03..2026-06",
+      "variant": "S02-d3233e22",
+      "params": {
+        "move_atr": 3.5,
+        "target_r": 2.0,
+        "vol_mult": 3.0
+      },
+      "train_t": -2.36,
+      "test_trades": 7,
+      "test_r": -2.72
+    },
+    {
+      "window": 21,
+      "train": "2025-06..2026-06",
+      "test": "2026-06..2026-09",
+      "variant": "S02-d3233e22",
+      "params": {
+        "move_atr": 3.5,
+        "target_r": 2.0,
+        "vol_mult": 3.0
+      },
+      "train_t": -2.81,
+      "test_trades": 3,
+      "test_r": -4.61
+    },
+    {
+      "window": 22,
+      "train": "2025-09..2026-09",
+      "test": "2026-09..2026-10",
+      "variant": "S02-d3233e22",
+      "params": {
+        "move_atr": 3.5,
+        "target_r": 2.0,
+        "vol_mult": 3.0
+      },
+      "train_t": -2.81,
+      "test_trades": 7,
+      "test_r": -4.48
+    }
+  ],
+  "modal_params": {
+    "move_atr": 2.5,
+    "target_r": 2.0,
+    "vol_mult": 3.0
+  },
+  "oos_trades": 201,
+  "span": [
+    "2021-03-01 00:00:00+00:00",
+    "2026-10-31 23:00:00+00:00"
+  ],
+  "oos_mean_r": -0.5396779700953361,
+  "oos_total_r": -108.47527198916256,
+  "window_share_positive": 0.045454545454545456,
+  "mc_dd95_pct": 1.152369966484907,
+  "dsr": {
+    "sr": -0.418870812957037,
+    "sr0": 0.479652182752477,
+    "dsr": 0.0,
+    "n_trials": 24,
+    "skew": 1.1276682852844335,
+    "kurtosis": 2.4345065462909594
+  },
+  "base_rate": 0.34663811916724036,
+  "sharpe_annual": -2.150489563482655,
+  "buyhold_sharpe": 0.46010926631692745,
+  "settings": {
+    "costs": {
+      "fee_per_side": 0.0005,
+      "slippage_market": 0.0002,
+      "slippage_stop": 0.0005,
+      "include_funding": true
+    },
+    "execution": {
+      "signal_delay_bars": 1,
+      "limit_expiry_bars": 3,
+      "same_bar_policy": "stop_first"
+    },
+    "research": {
+      "daily_variant_budget": 50,
+      "time_budget_minutes": 20,
+      "train_months": 12,
+      "test_months": 3,
+      "min_train_trades": 20,
+      "gates": {
+        "cost_multiplier": 2.0,
+        "neighbour_pass_share": 0.7,
+        "other_coin_pass_share": 0.6,
+        "phase_min_trades": 10,
+        "phase_floor_r": -0.25,
+        "mc_runs": 5000,
+        "dsr_min": 0.95,
+        "random_entry_runs": 200,
+        "random_entry_pctile": 90,
+        "min_oos_trades": 100,
+        "min_oos_trades_swing": 50
+      },
+      "skeptic": {
+        "late_entry_bars": 2,
+        "date_shifts_months": [
+          1,
+          2
+        ],
+        "param_shift": 0.2,
+        "remove_best": 5
+      }
+    },
+    "universe": [
+      "BTC",
+      "ETH"
+    ]
+  }
+}
