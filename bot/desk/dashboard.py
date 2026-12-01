@@ -182,6 +182,13 @@ def build(cfg: dict, acct, frames: dict, ctx: dict, health: dict, run_info: dict
             pass
     bf = read_json(paths().state / "backfill.json", {})
     sched = read_json(paths().state / "scheduler.json", {})
+    cc = cfg["costs"]
+    vv = cc["venues"][cc["venue"]]
+    costs_info = {"venue": cc["venue"], "taker": vv["taker"], "maker": vv["maker"], "source": vv.get("source", ""),
+                  "limit_through": cc.get("limit_through", 0.0), "slippage_market": cc["slippage_market"],
+                  "slippage_stop": cc["slippage_stop"]}
+    ready = calibration.readiness(acct, cfg, now)
+    pool = [c["symbol"] for c in list(cfg["universe"]) + list(cfg.get("research_coins", []))]
     from .notify import telegram_status
     tg = telegram_status()
     out = {
@@ -201,6 +208,7 @@ def build(cfg: dict, acct, frames: dict, ctx: dict, health: dict, run_info: dict
         "research": research, "events": upcoming, "event_state": estate, "approvals": approvals,
         "alerts": alerts[-30:][::-1], "brief": _latest_report("morning"), "eod": _latest_report("eod"),
         "tickets": _latest_report("tickets"),
+        "costs": costs_info, "readiness": ready, "research_pool": pool,
     }
     write_json(paths().root / "docs" / "data.json", out)
     return out

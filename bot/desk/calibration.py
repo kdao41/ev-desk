@@ -120,6 +120,7 @@ def weekly_numbers(acct, cfg: dict, end: datetime) -> dict:
                    paper_r_ex_best=0.0, by_strategy=[])
     out.update(equity_stats(acct))
     out["equity_r_total"] = float(t["r_multiple"].sum()) if n_all else 0.0
+    out["readiness"] = readiness(acct, cfg, end)
     if n_all < cfg["learning"]["min_trades_for_verdict"]:
         out["verdict"] = f"no verdict: {n_all} closed paper trades, need {cfg['learning']['min_trades_for_verdict']}"
     else:
@@ -128,3 +129,15 @@ def weekly_numbers(acct, cfg: dict, end: datetime) -> dict:
                           "estimates too low" if real > pred + 0.05 else "about right") + \
                          f" (predicted {pred:.0%}, realized {real:.0%}, n={n_all})"
     return out
+
+
+def readiness(acct, cfg: dict, now: datetime) -> dict:
+    """How far the paper record is from the bar where talking about real money would even make sense.
+    The decision is Kevin's and never happens inside this bot."""
+    lc = cfg["learning"]
+    closed = [t for t in acct.s["trades"] if t.get("r_multiple") not in (None, "")]
+    first = min((pd.Timestamp(t["entry_time"]) for t in acct.s["trades"] if t.get("entry_time")), default=None)
+    days = int((pd.Timestamp(now) - first).days) if first is not None else 0
+    return {"trades": len(closed), "need_trades": lc["readiness_min_paper_trades"],
+            "days": days, "need_days": lc["readiness_min_paper_days"],
+            "met": len(closed) >= lc["readiness_min_paper_trades"] and days >= lc["readiness_min_paper_days"]}

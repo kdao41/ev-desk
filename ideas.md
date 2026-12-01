@@ -10,6 +10,7 @@ Status: **coded** (in `bot/desk/strategies/library.py`, queued for the research 
 
 | # | idea | family | who pays (and why) | checkable prediction | data | status |
 |---|---|---|---|---|---|---|
+| 0 | Plain trend-following (S00, the yardstick) | momentum | slow money and late rebalancers (time-series momentum) | holding the sign of the trailing N-day return earns a positive net Sharpe out of sample across coins and years | candles | **coded** (yardstick) |
 | 1 | Crowded-funding fade (S01) | funding | late leveraged longs/shorts paying extreme funding, squeezed out on reversal | after funding z beyond ±2 at a 24h extreme, 48h returns lean against the crowd more than unconditional returns | candles + funding | **coded** |
 | 2 | Liquidation flush reversal (S02) | liquidations | traders liquidated or stopped out who must sell/buy at any price | 3+ ATR hourly bars on 3x volume closing near the extreme retrace more often than random bars within 24h | candles (+OI optional) | **coded** |
 | 3 | Volatility squeeze breakout (S03) | volatility | range sellers and short-vol positions stopped out when a tight range breaks | breakouts after bottom-decile bandwidth travel further over 72h than breakouts without a squeeze | candles | **coded** |

@@ -199,7 +199,8 @@ def task_afternoon(cfg, acct, now):
                 flags.append(f"{sid}: paper {g['r_multiple'].mean():+.2f}R/trade vs backtest {exp:+.2f}R ({len(g)} trades)")
     text = (f"AFTERNOON DRIFT CHECK {now.astimezone(local_tz(cfg)):%a %b %d}\n"
             f"Paper fills: {s.get('n', 0)} trades, slippage {s.get('slippage_bps', 0):.1f}bps, fees {s.get('fees_bps', 0):.1f}bps "
-            f"(assumed fee {1e4 * cfg['costs']['fee_per_side']:.1f}bps/side)\n"
+            f"(assumed {cfg['costs']['venue']}: taker {1e4 * cfg['costs']['venues'][cfg['costs']['venue']]['taker']:.1f}bps, "
+            f"maker {1e4 * cfg['costs']['venues'][cfg['costs']['venue']]['maker']:.1f}bps)\n"
             + ("Flags: " + "; ".join(flags) if flags else "No drift flagged."))
     notify.save_report("afternoon", text)
     if flags:
@@ -280,7 +281,8 @@ def run(cfg: dict, force: list[str] | None = None) -> None:
         alerts.append("approvals: " + log_exception("approvals", e))
     # 2. history backfill (Night 2) until complete
     bf = read_json(paths().state / "backfill.json", {})
-    if not bf.get("complete") or "backfill" in (force or []):
+    from .data.pipeline import needs_backfill
+    if needs_backfill(cfg) or "backfill" in (force or []):
         try:
             res = backfill(cfg, budget_s=1200)
             if res["complete"] and not bf.get("complete"):
@@ -377,6 +379,8 @@ def run(cfg: dict, force: list[str] | None = None) -> None:
             elif task == "research":
                 tally = research.night(cfg)
                 log_line(f"research night: {tally}")
+                if str(tally.get("note", "")).startswith("research data not ready"):
+                    continue  # try again next hour instead of skipping a whole night
             sched["last"][task] = now.isoformat()
         except Exception as e:  # noqa: BLE001
             alerts.append(f"{task}: " + log_exception(task, e))

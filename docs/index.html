@@ -182,7 +182,7 @@
   <div class="section-title">Strategies and the 7 gates</div>
   <div class="card">
     <h2>Strategy board</h2>
-    <p class="sub">Every idea names who pays before it is tested. G1 Reason · G2 Costs ×2 · G3 Out of sample · G4 Robustness · G5 Luck check · G6 Baseline · G7 Sample · then the Skeptic. Hover a cell for the evidence.</p>
+    <p class="sub">Every idea names who pays before it is tested, then runs on a pool of liquid coins (delisted ones kept) and is checked coin by coin and on BTC/ETH alone. G1 Reason · G2 Costs ×2 · G3 Out of sample · G4 Robustness · G5 Luck check · G6 Baseline (random entries, buy &amp; hold, and plain trend-following S00) · G7 Sample · then the Skeptic. Hover a cell for the evidence.</p>
     <div class="table-wrap" id="strategies"></div>
   </div>
 
@@ -285,6 +285,7 @@
 
   var STATUS = {
     paper: { c: "var(--good)", t: "On paper", i: "●" },
+    yardstick: { c: "var(--ink-2)", t: "Yardstick", i: "▬" },
     survivor: { c: "var(--series-1)", t: "Survivor", i: "◆" },
     approval_pending: { c: "var(--warn)", t: "Waiting for you", i: "?" },
     challenger: { c: "var(--series-1)", t: "Challenger", i: "◇" },
@@ -712,6 +713,17 @@
     var verdict = n < 30 ? "No verdict yet: " + n + " of 30 closed trades." :
       (s.win_rate < s.pred_p - 0.05 ? "Estimates too high" : s.win_rate > s.pred_p + 0.05 ? "Estimates too low" : "About right") +
       " (predicted " + pct(s.pred_p, 0) + ", realized " + pct(s.win_rate, 0) + ")";
+    var rd = DATA.readiness || {};
+    if (rd.need_trades) {
+      var used = Math.min(1, Math.min((rd.trades || 0) / rd.need_trades, (rd.days || 0) / rd.need_days));
+      box.appendChild(el("div", { cls: "label muted", style: "font-size:12.5px", text: "Paper record toward the real-money bar" }));
+      box.appendChild(el("div", { style: "font-size:20px;font-weight:650;margin:2px 0 0",
+        text: (rd.trades || 0) + " / " + rd.need_trades + " trades · " + (rd.days || 0) + " / " + rd.need_days + " days" }));
+      box.appendChild(el("div", { cls: "meter", role: "meter", "aria-label": "Paper record toward the real-money bar" },
+        [el("span", { style: "width:" + (used * 100).toFixed(1) + "%;background:" + (rd.met ? "var(--good)" : "var(--series-1)") })]));
+      box.appendChild(el("div", { cls: "muted", style: "font-size:12px;margin:6px 0 14px",
+        text: "The prompt said 30 trades. Two-week AI trading contests showed how noisy short records are, so this desk waits for both bars. Real money stays your separate decision." }));
+    }
     var kv = el("div", { cls: "kv" });
     [["Closed paper trades", String(n)], ["Win rate (realized)", pct(s.win_rate, 0)], ["Win rate (predicted)", pct(s.pred_p, 0)],
      ["Brier score (lower is better)", isNum(s.brier) ? s.brier.toFixed(3) : "–"],
@@ -751,7 +763,9 @@
      ["Tasks that run", (r.tasks || []).join(", ") || "hourly only"], ["Latest closed bars", bars || "–"],
      ["History download", dd.backfill_complete ? "complete" : "in progress"],
      ["Binance archive reachable", dd.binance_ok === true ? "yes" : dd.binance_ok === false ? "no: Coinbase + Hyperliquid fallback" : "not tested yet"],
-     ["Telegram", dd.telegram || "–"], ["Running since", r.first_run ? local(r.first_run) : "–"]]
+     ["Telegram", dd.telegram || "–"], ["Running since", r.first_run ? local(r.first_run) : "–"],
+     ["Cost model", d.costs ? d.costs.venue + ": taker " + (d.costs.taker * 1e4).toFixed(1) + " bps, maker " + (d.costs.maker * 1e4).toFixed(1) + " bps, limits must trade " + (d.costs.limit_through * 1e4).toFixed(0) + " bps through" : "–"],
+     ["Research pool", d.research_pool ? d.research_pool.length + " coins (delisted kept)" : "–"]]
       .forEach(function (x) { kv.appendChild(el("div", { cls: "k", text: x[0] })); kv.appendChild(el("div", { cls: "v", text: x[1] })); });
     hb.appendChild(kv);
     var probs = (r.problems || []).concat(r.notes || []);

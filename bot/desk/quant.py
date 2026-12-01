@@ -72,13 +72,13 @@ def _slice(t: pd.DataFrame, a, b) -> pd.DataFrame:
 
 def walk_forward(strat: Strategy, frames: dict[str, pd.DataFrame], costs: Costs, cfg: dict,
                  delay: int = 1, offset_m: int = 0, params_list: list[dict] | None = None,
-                 cache: dict | None = None) -> dict:
+                 cache: dict | None = None, cache_tag: str = "base") -> dict:
     rc = cfg["research"]
     params_list = params_list or strat.variants()
     cache = {} if cache is None else cache
     by_param = {}
     for p in params_list:
-        key = (variant_id(strat.id, p), delay)
+        key = (variant_id(strat.id, p), delay, cache_tag)
         if key not in cache:
             cache[key] = run_variant(strat, frames, p, costs, delay=delay,
                                      expiry=cfg["execution"]["limit_expiry_bars"])

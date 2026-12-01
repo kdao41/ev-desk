@@ -35,8 +35,14 @@ def clean_candles(df: pd.DataFrame, symbol: str, source: str) -> tuple[pd.DataFr
     revert = (np.sign(lr) != np.sign(lr.shift(-1))) & ((lr.shift(-1) - med).abs() > 5 * mad)
     wick_up = (df["high"] - df[["open", "close"]].max(axis=1)) > 40 * mad * df["close"]
     wick_dn = (df[["open", "close"]].min(axis=1) - df["low"]) > 40 * mad * df["close"]
-    spike = (big & revert) | ((wick_up | wick_dn) & mad.notna() & (mad > 0))
+    extreme = (big & revert) | ((wick_up | wick_dn) & mad.notna() & (mad > 0))
+    # A real crash (2020-03-12, a liquidation cascade) comes with heavy volume; a bad print does not.
+    # Only extremes with no more than normal volume behind them are treated as bad prints.
+    vol_med = df["volume"].rolling(168, min_periods=48).median()
+    thin = df["volume"] <= vol_med
+    spike = extreme & thin
     rep["bad_prints_dropped"] = int(spike.sum())
+    rep["extremes_kept_high_volume"] = int((extreme & ~thin).sum())
     rep["bad_print_times"] = [t.isoformat() for t in df.index[spike][:20]]
     df = df[~spike]
     full = pd.date_range(df.index[0], df.index[-1], freq="1h", tz="UTC")
@@ -64,10 +70,10 @@ def write_integrity_log(reports: list[dict]) -> None:
             f.write("# Data integrity log\n\nGaps are never filled. Dropped bars become gaps, and a test "
                     "that needs them waits (section 5, rule 6).\n")
         f.write(f"\n## Check run {now_utc():%Y-%m-%d %H:%M} UTC\n\n")
-        f.write("| symbol | source | range | rows in | duplicates | bad OHLC | zero volume | bad prints | missing bars | largest gaps |\n")
-        f.write("|---|---|---|---|---|---|---|---|---|---|\n")
+        f.write("| symbol | source | range | rows in | duplicates | bad OHLC | zero volume | bad prints | extremes kept (real volume) | missing bars | largest gaps |\n")
+        f.write("|---|---|---|---|---|---|---|---|---|---|---|\n")
         for r in reports:
             f.write(f"| {r['symbol']} | {r['source']} | {r.get('range', '')} | {r['rows_in']} | "
                     f"{r.get('duplicates_dropped', 0)} | {r.get('bad_ohlc_dropped', 0)} | "
-                    f"{r.get('zero_volume_dropped', 0)} | {r.get('bad_prints_dropped', 0)} | "
+                    f"{r.get('zero_volume_dropped', 0)} | {r.get('bad_prints_dropped', 0)} | {r.get('extremes_kept_high_volume', 0)} | "
                     f"{r.get('missing_bars', 0)} | {'; '.join(r.get('largest_gaps', []))} |\n")

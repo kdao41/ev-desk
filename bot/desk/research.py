@@ -19,18 +19,20 @@ from .strategies.base import neighbours
 from .strategies.library import BY_ID, LIBRARY
 
 
-def load_research_frames(cfg: dict) -> tuple[dict, dict, pd.Series | None]:
-    uni, rob = {}, {}
-    for c in cfg["universe"]:
-        df = research_frame(c["symbol"])
-        if len(df) > 24 * 400:
-            uni[c["symbol"]] = add_features(df, cfg)
-    for c in cfg.get("robustness_coins", []):
+def load_research_frames(cfg: dict) -> tuple[dict, list, pd.Series | None]:
+    """The research pool: traded coins plus research coins (delisted ones included)."""
+    from .engine import clear_cache
+    clear_cache()
+    pool = {}
+    traded = [c["symbol"] for c in cfg["universe"]]
+    for c in list(cfg["universe"]) + list(cfg.get("research_coins", [])):
         df = research_frame(c["symbol"])
         if len(df) > 24 * 200:
-            rob[c["symbol"]] = add_features(df, cfg)
-    ph = phases_from(uni["BTC"], cfg) if "BTC" in uni else None
-    return uni, rob, ph
+            df = add_features(df, cfg)
+            df.attrs["slip_mult"] = float(c.get("slip_mult", 1.0))
+            pool[c["symbol"]] = df
+    ph = phases_from(pool["BTC"], cfg) if "BTC" in pool else None
+    return pool, [t for t in traded if t in pool], ph
 
 
 def _next_run_id(sid: str) -> str:
@@ -40,6 +42,11 @@ def _next_run_id(sid: str) -> str:
     while (paths().backtests / f"{base}-{n}").exists():
         n += 1
     return f"{base}-{n}"
+
+
+# Bumped whenever fills, costs or data cleaning change in a way that invalidates earlier verdicts.
+# v2 (2026-12-01): maker/taker fees, limits must trade through, crash candles restored, 17-coin pool.
+ENGINE_VERSION = 2
 
 
 def queue(cfg: dict, btc_regime: str) -> list:
@@ -54,6 +61,9 @@ def queue(cfg: dict, btc_regime: str) -> list:
         last = rec.get("last_tested")
         if status in ("paper", "challenger", "approval_pending", "paused", "demoted"):
             continue  # champions are re-run monthly; paused/demoted wait for a human
+        if last and rec.get("engine_version", 1) < ENGINE_VERSION:
+            q_new.append(s)  # judged by an older engine: that verdict doesn't stand, test again
+            continue
         if status == "killed":
             age = (now - pd.Timestamp(rec.get("killed_on", now.isoformat()))).days
             regime_changed = rec.get("killed_regime") not in (None, btc_regime)
@@ -109,7 +119,7 @@ def write_backtest_folder(res: dict, strat, cfg: dict) -> None:
         for _, t in sample.iterrows():
             lines.append(f"| {t['symbol']} | {'L' if t['side'] > 0 else 'S'} | {t['signal_time']:%Y-%m-%d %H:%M} | "
                          f"{t['entry_time']:%Y-%m-%d %H:%M} | {t['entry_px']:.6g} | {t['stop']:.6g} | "
-                         f"{t['target']:.6g} | {t['exit_time']:%Y-%m-%d %H:%M} | {t['exit_px']:.6g} | "
+                         f"{(format(t['target'], '.6g') if pd.notna(t['target']) else '–')} | {t['exit_time']:%Y-%m-%d %H:%M} | {t['exit_px']:.6g} | "
                          f"{t['exit_reason']} | {t['bars_held']} | {t['r_gross']:+.2f} | {t['cost_r']:.3f} | {t['r']:+.2f} |")
         if res.get("passed"):
             try:
@@ -166,13 +176,22 @@ def night(cfg: dict) -> dict:
     """Quant + Skeptic, inside the variant budget and the time box."""
     t0 = time.time()
     tally = {"tested": 0, "survived": 0, "killed": 0, "reasons": [], "runs": [], "deferred": []}
-    uni, rob, ph = load_research_frames(cfg)
-    if not uni or ph is None:
+    from .data.pipeline import needs_backfill
+    if needs_backfill(cfg):
+        tally["note"] = "research data not ready (history download still running): tests wait"
+        write_json(paths().state / "night.json", {**tally, "date": now_utc().isoformat()})
+        return tally
+    pool, traded, ph = load_research_frames(cfg)
+    if not traded or ph is None:
         tally["note"] = "research data not ready (backfill still running or blocked): tests wait"
         write_json(paths().state / "night.json", {**tally, "date": now_utc().isoformat()})
         return tally
+    uni = {s: pool[s] for s in traded}
     btc_regime = str(uni["BTC"]["regime"].iloc[-1])
     costs = Costs.from_cfg(cfg)
+    from .quant import walk_forward
+    yard = walk_forward(BY_ID["S00"], pool, costs, cfg, params_list=[BY_ID["S00"].defaults])["oos"]
+    tally["pool"] = sorted(pool)
     budget = cfg["research"]["daily_variant_budget"]
     for strat in queue(cfg, btc_regime):
         if time.time() - t0 > cfg["research"]["time_budget_minutes"] * 60:
@@ -181,7 +200,7 @@ def night(cfg: dict) -> dict:
         if not all(strat.has_data(df) for df in uni.values()):
             tally["deferred"].append(f"{strat.id} (waiting for data: {', '.join(strat.needs)})")
             continue
-        if strat.needs and not any(strat.has_data(df) for df in rob.values()):
+        if strat.needs and sum(strat.has_data(df) for s_, df in pool.items() if s_ not in traded) < 3:
             # the other-coins robustness check would be untestable: the test waits rather than kills
             tally["deferred"].append(f"{strat.id} (waiting for {', '.join(strat.needs)} history on other coins)")
             continue
@@ -191,7 +210,7 @@ def night(cfg: dict) -> dict:
             tally["deferred"].append(f"{strat.id} (variant budget: {used}/{budget} used, needs ~{need})")
             continue
         run_id = _next_run_id(strat.id)
-        res = run_gates(strat, uni, rob, ph, costs, cfg, run_id)
+        res = run_gates(strat, pool, traded, ph, costs, cfg, run_id, yardstick=yard)
         write_backtest_folder(res, strat, cfg)
         tally["tested"] += 1
         tally["runs"].append(run_id)
@@ -201,12 +220,14 @@ def night(cfg: dict) -> dict:
             tally["survived"] += 1
             book.set_status(strat.id, "survivor", backtest_id=run_id, params=res["modal_params"],
                             ev_stats=res["ev_stats"], gates_summary=gates_summary, passed_all=True,
+                            engine_version=ENGINE_VERSION,
                             last_tested=now_utc().isoformat(), note=f"passed 7 gates + Skeptic ({run_id})")
         else:
             tally["killed"] += 1
             tally["reasons"].append(res["failed_at"])
             book.set_status(strat.id, "killed", backtest_id=run_id, last_tested=now_utc().isoformat(),
                             killed_on=now_utc().isoformat(), killed_regime=btc_regime, passed_all=False,
+                            engine_version=ENGINE_VERSION,
                             note=f"failed {res['failed_at']} ({run_id})")
             append_killed(res, strat, cfg)
         write_strategy_card(strat, book.get(strat.id), res)
@@ -266,16 +287,18 @@ def rank(cfg: dict, live_regimes: dict) -> list[dict]:
 def monthly(cfg: dict) -> list[str]:
     """Re-run every champion on fresh data (section 13, rule 7)."""
     msgs = []
-    uni, rob, ph = load_research_frames(cfg)
-    if not uni or ph is None:
+    pool, traded, ph = load_research_frames(cfg)
+    if not traded or ph is None:
         return ["monthly re-run skipped: research data not ready"]
     costs = Costs.from_cfg(cfg)
+    from .quant import walk_forward
+    yard = walk_forward(BY_ID["S00"], pool, costs, cfg, params_list=[BY_ID["S00"].defaults])["oos"]
     for sid, rec in book.deployed().items():
         strat = BY_ID.get(sid)
         if strat is None:
             continue
         run_id = _next_run_id(sid)
-        res = run_gates(strat, uni, rob, ph, costs, cfg, run_id)
+        res = run_gates(strat, pool, traded, ph, costs, cfg, run_id, yardstick=yard)
         write_backtest_folder(res, strat, cfg)
         if res["passed"]:
             book.set_status(sid, "paper", backtest_id=run_id, ev_stats=res["ev_stats"],

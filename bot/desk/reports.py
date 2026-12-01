@@ -113,6 +113,9 @@ def weekly(cfg: dict, w: dict, scoreboard: list[str], actions: list[str], decisi
         f"Paper bankroll in R since start: {w.get('equity_r_total', 0):+.2f} R over {w['n_all']} trades. "
         f"Longest stretch below the previous high: {w['longest_below_high_h']}h",
         f"By strategy: {by}",
+        (f"Real-money readiness (paper record): {w['readiness']['trades']}/{w['readiness']['need_trades']} trades, "
+         f"{w['readiness']['days']}/{w['readiness']['need_days']} days. Real money stays your separate decision."
+         if w.get("readiness") else ""),
         f"Verdict: {w['verdict']}",
         "Action: " + ("; ".join(actions) if actions else "keep"),
         f"Decision needed: {decision or 'none'}",

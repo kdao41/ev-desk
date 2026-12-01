@@ -20,7 +20,7 @@ def _state_path():
 
 
 def all_coins(cfg: dict) -> list[dict]:
-    return list(cfg["universe"]) + list(cfg.get("robustness_coins", []))
+    return list(cfg["universe"]) + list(cfg.get("research_coins", []))
 
 
 def _replace_partitions(df: pd.DataFrame, base, freq: str) -> None:
@@ -32,9 +32,112 @@ def _replace_partitions(df: pd.DataFrame, base, freq: str) -> None:
         grp.to_csv(base / f"{k}.csv", index_label="time_utc", date_format="%Y-%m-%dT%H:%M:%SZ")
 
 
+CLEAN_VERSION = 2  # v2: extremes with real volume behind them are kept (v1 dropped real crash bars)
+
+
+def needs_backfill(cfg: dict) -> bool:
+    """True until every coin has history to the last complete month (new coins and new months too)."""
+    st = read_json(_state_path(), {})
+    if not st.get("complete") or st.get("clean_version") != CLEAN_VERSION:
+        return True
+    ly, lm = bn.last_complete_month(now_utc().date())
+    want = f"{ly}-{lm:02d}"
+    return any(st.get("done", {}).get(f"{c['symbol']}:candles") != want for c in all_coins(cfg))
+
+
+def _backfill_coin(cfg, coin, st, start, end_month, ly, lm, out_of_time, universe_syms) -> None:
+    sym = coin["symbol"]
+    # ---- candles
+    key = f"{sym}:candles"
+    if st["done"].get(key) != f"{ly}-{lm:02d}":
+        if st["binance_ok"] and coin.get("binance"):
+            last = st["done"].get(key)
+            first = start if not last else (date.fromisoformat(last + "-01") + timedelta(days=32)).replace(day=1)
+            chunks = []
+            for y, m in bn.months(first, end_month):
+                if out_of_time():
+                    break
+                try:
+                    chunks.append(bn.klines_month(coin["binance"], y, m))
+                except DataError as e:
+                    log_line(f"{sym} {y}-{m:02d} klines failed twice: {e}")
+                    break
+                st["done"][key] = f"{y}-{m:02d}"
+                write_json(_state_path(), st)
+            if chunks:
+                write_partitioned(pd.concat(chunks), research_dir(sym, "candles_1h"), "Y")
+        elif coin.get("coinbase"):
+            try:
+                have = read_partitioned(research_dir(sym, "candles_1h"))
+                s = have.index[-1].to_pydatetime() if len(have) else datetime(start.year, start.month, start.day, tzinfo=UTC)
+                e = datetime(ly, lm, 1, tzinfo=UTC) + timedelta(days=32)
+                e = e.replace(day=1)
+                df = cb.candles_1h(coin["coinbase"], s, min(e, now_utc()))
+                write_partitioned(df, research_dir(sym, "candles_1h"), "Y")
+                st["done"][key] = f"{ly}-{lm:02d}"
+            except DataError as e:
+                log_line(f"{sym} coinbase candles failed twice: {e}")
+        else:
+            log_source("none", "candles 1h", sym, "-", 0, "skipped: no reachable source", "-")
+            st["done"][key] = f"{ly}-{lm:02d}"
+        write_json(_state_path(), st)
+    if out_of_time():
+        return
+    # ---- funding (needed for funding strategies and their robustness check)
+    fkey = f"{sym}:funding"
+    if st["binance_ok"] and coin.get("binance") and st["done"].get(fkey) != f"{ly}-{lm:02d}":
+        last = st["done"].get(fkey)
+        first = start if not last else (date.fromisoformat(last + "-01") + timedelta(days=32)).replace(day=1)
+        chunks = []
+        for y, m in bn.months(first, end_month):
+            if out_of_time():
+                break
+            try:
+                chunks.append(bn.funding_month(coin["binance"], y, m))
+            except DataError as e:
+                log_line(f"{sym} funding {y}-{m:02d} failed twice: {e}")
+                break
+            st["done"][fkey] = f"{y}-{m:02d}"
+        if chunks:
+            write_partitioned(pd.concat(chunks), research_dir(sym, "funding"), "Y")
+        write_json(_state_path(), st)
+    # ---- open interest (universe only; daily files, resumable)
+    okey = f"{sym}:oi"
+    if st["binance_ok"] and sym in universe_syms and coin.get("binance") and not out_of_time():
+        last = st["done"].get(okey)
+        day = (date.fromisoformat(last) + timedelta(days=1)) if last else max(start, date(2021, 12, 1))
+        stop_day = now_utc().date() - timedelta(days=2)
+        chunks, fetched = [], 0
+        while day <= stop_day and fetched < 300 and not out_of_time():
+            try:
+                d = bn.metrics_day(coin["binance"], day)
+            except DataError as e:
+                log_line(f"{sym} metrics {day} failed twice: {e}")
+                break
+            if not d.empty:
+                chunks.append(d.resample("1h").last())
+            st["done"][okey] = day.isoformat()
+            day += timedelta(days=1)
+            fetched += 1
+        if chunks:
+            df = pd.concat(chunks)
+            write_partitioned(df, research_dir(sym, "oi"), "Y")
+            log_source("binance-archive", "um metrics (OI, hourly last)", coin["binance"],
+                       f"{df.index[0]:%Y-%m-%d}..{df.index[-1]:%Y-%m-%d}", len(df), "ok sha256",
+                       f"{bn.BASE}/daily/metrics/{coin['binance']}/")
+        write_json(_state_path(), st)
+
+
 def backfill(cfg: dict, budget_s: float = 1500) -> dict:
     t0 = time.time()
     st = read_json(_state_path(), {"done": {}, "binance_ok": None, "complete": False})
+    if st.get("clean_version") != CLEAN_VERSION:
+        # the cleaning rules changed: download candles again so bars dropped by older rules come back
+        st["done"] = {k: v for k, v in st.get("done", {}).items() if not k.endswith(":candles")}
+        st["clean_version"] = CLEAN_VERSION
+        st["complete"] = False
+        write_json(_state_path(), st)
+        log_line(f"data cleaning rules v{CLEAN_VERSION}: re-downloading research candles")
     out_of_time = lambda: time.time() - t0 > budget_s  # noqa: E731
     if st.get("binance_ok") is None:
         ok, why = bn.probe()
@@ -48,86 +151,14 @@ def backfill(cfg: dict, budget_s: float = 1500) -> dict:
     universe_syms = {c["symbol"] for c in cfg["universe"]}
 
     for coin in all_coins(cfg):
-        sym = coin["symbol"]
-        # ---- candles
-        key = f"{sym}:candles"
-        if st["done"].get(key) != f"{ly}-{lm:02d}":
-            if st["binance_ok"] and coin.get("binance"):
-                last = st["done"].get(key)
-                first = start if not last else (date.fromisoformat(last + "-01") + timedelta(days=32)).replace(day=1)
-                chunks = []
-                for y, m in bn.months(first, end_month):
-                    if out_of_time():
-                        break
-                    try:
-                        chunks.append(bn.klines_month(coin["binance"], y, m))
-                    except DataError as e:
-                        log_line(f"{sym} {y}-{m:02d} klines failed twice: {e}")
-                        break
-                    st["done"][key] = f"{y}-{m:02d}"
-                    write_json(_state_path(), st)
-                if chunks:
-                    write_partitioned(pd.concat(chunks), research_dir(sym, "candles_1h"), "Y")
-            elif coin.get("coinbase"):
-                try:
-                    have = read_partitioned(research_dir(sym, "candles_1h"))
-                    s = have.index[-1].to_pydatetime() if len(have) else datetime(start.year, start.month, start.day, tzinfo=UTC)
-                    e = datetime(ly, lm, 1, tzinfo=UTC) + timedelta(days=32)
-                    e = e.replace(day=1)
-                    df = cb.candles_1h(coin["coinbase"], s, min(e, now_utc()))
-                    write_partitioned(df, research_dir(sym, "candles_1h"), "Y")
-                    st["done"][key] = f"{ly}-{lm:02d}"
-                except DataError as e:
-                    log_line(f"{sym} coinbase candles failed twice: {e}")
-            else:
-                log_source("none", "candles 1h", sym, "-", 0, "skipped: no reachable source", "-")
-                st["done"][key] = f"{ly}-{lm:02d}"
-            write_json(_state_path(), st)
+        try:
+            _backfill_coin(cfg, coin, st, start, end_month, ly, lm, out_of_time, universe_syms)
+        except Exception as e:  # noqa: BLE001 - a malformed file or odd listing skips this coin only
+            log_line(f"{coin['symbol']} backfill error (skipped this run): {e!r}")
+            log_source("backfill", "coin", coin["symbol"], "-", 0, f"error: {e!r}"[:120], "-")
+        write_json(_state_path(), st)
         if out_of_time():
             break
-        # ---- funding (needed for funding strategies and their robustness check)
-        fkey = f"{sym}:funding"
-        if st["binance_ok"] and coin.get("binance") and st["done"].get(fkey) != f"{ly}-{lm:02d}":
-            last = st["done"].get(fkey)
-            first = start if not last else (date.fromisoformat(last + "-01") + timedelta(days=32)).replace(day=1)
-            chunks = []
-            for y, m in bn.months(first, end_month):
-                if out_of_time():
-                    break
-                try:
-                    chunks.append(bn.funding_month(coin["binance"], y, m))
-                except DataError as e:
-                    log_line(f"{sym} funding {y}-{m:02d} failed twice: {e}")
-                    break
-                st["done"][fkey] = f"{y}-{m:02d}"
-            if chunks:
-                write_partitioned(pd.concat(chunks), research_dir(sym, "funding"), "Y")
-            write_json(_state_path(), st)
-        # ---- open interest (universe only; daily files, resumable)
-        okey = f"{sym}:oi"
-        if st["binance_ok"] and sym in universe_syms and coin.get("binance") and not out_of_time():
-            last = st["done"].get(okey)
-            day = (date.fromisoformat(last) + timedelta(days=1)) if last else max(start, date(2021, 12, 1))
-            stop_day = now_utc().date() - timedelta(days=2)
-            chunks, fetched = [], 0
-            while day <= stop_day and fetched < 300 and not out_of_time():
-                try:
-                    d = bn.metrics_day(coin["binance"], day)
-                except DataError as e:
-                    log_line(f"{sym} metrics {day} failed twice: {e}")
-                    break
-                if not d.empty:
-                    chunks.append(d.resample("1h").last())
-                st["done"][okey] = day.isoformat()
-                day += timedelta(days=1)
-                fetched += 1
-            if chunks:
-                df = pd.concat(chunks)
-                write_partitioned(df, research_dir(sym, "oi"), "Y")
-                log_source("binance-archive", "um metrics (OI, hourly last)", coin["binance"],
-                           f"{df.index[0]:%Y-%m-%d}..{df.index[-1]:%Y-%m-%d}", len(df), "ok sha256",
-                           f"{bn.BASE}/daily/metrics/{coin['binance']}/")
-            write_json(_state_path(), st)
 
     # ---- Hyperliquid live history for the traded universe (5,000-bar limit: save it now)
     for coin in cfg["universe"]:
@@ -156,15 +187,16 @@ def backfill(cfg: dict, budget_s: float = 1500) -> dict:
     # ---- if the Binance archive is blocked, other coins' funding comes from Hyperliquid (2023+)
     #      so the funding strategies' "other coins" robustness check is still testable
     if not st["binance_ok"]:
-        for coin in cfg.get("robustness_coins", []):
+        for coin in cfg.get("research_coins", []):
             sym = coin["symbol"]
             if coin.get("delisted") or st["done"].get(f"{sym}:hl_funding_rob") or out_of_time():
                 continue
             try:
                 f = hl.funding_history(sym, datetime(2023, 5, 1, tzinfo=UTC))
                 write_partitioned(f, research_dir(sym, "funding"), "Y")
-            except DataError as e:
-                log_line(f"{sym} hyperliquid funding (robustness) failed twice: {e}")
+            except Exception as e:  # noqa: BLE001 - one coin (e.g. not listed there) never blocks the rest
+                log_line(f"{sym} hyperliquid funding (research pool) skipped: {e!r}")
+                log_source("hyperliquid", "fundingHistory", sym, "-", 0, f"skipped: {e!r}"[:120], "-")
             st["done"][f"{sym}:hl_funding_rob"] = now_utc().isoformat()
             write_json(_state_path(), st)
 

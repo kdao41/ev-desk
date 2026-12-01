@@ -152,7 +152,7 @@ class PaperAccount:
             if r == "invalid":
                 self._cancel(od, "invalid: bar opened beyond the stop")
             elif r is not None:
-                self._open(od, t, r[0], r[1], row)
+                self._open(od, t, r[0], r[1], row, maker=r[2])
             elif t >= pd.Timestamp(od["expires"]):
                 self._cancel(od, "limit not filled before expiry")
 
@@ -160,7 +160,7 @@ class PaperAccount:
         self.s["orders"].remove(od)
         log_event("cancel", why, od["symbol"], od["strategy"], od["order_id"])
 
-    def _open(self, od: dict, t, px: float, slip_amt: float, row) -> None:
+    def _open(self, od: dict, t, px: float, slip_amt: float, row, maker: bool = False) -> None:
         self.s["orders"].remove(od)
         self.s["seq"] += 1
         tid = f"{'P' if self.name == 'main' else 'X'}-{t:%Y%m%d}-{self.s['seq']:04d}"
@@ -168,7 +168,8 @@ class PaperAccount:
         risk_usd = size * abs(px - od["stop"])
         p = {"trade_id": tid, "strategy": od["strategy"], "symbol": od["symbol"], "side": od["side"],
              "entry_bar": _iso(t), "entry_px": px, "size": size, "stop": od["stop"], "target": od["target"],
-             "max_hold": od["max_hold"], "bars_held": 0, "fees": self.costs.fee * px * size,
+             "max_hold": od["max_hold"], "bars_held": 0,
+             "fees": (self.costs.fee_maker if maker else self.costs.fee_taker) * px * size,
              "slippage": slip_amt * size, "funding": 0.0, "risk_usd": risk_usd}
         self.s["positions"].append(p)
         self.s["trades"].append({
@@ -191,7 +192,7 @@ class PaperAccount:
         if p not in self.s["positions"]:
             return
         self.s["positions"].remove(p)
-        fees = p["fees"] + self.costs.fee * px * p["size"]
+        fees = p["fees"] + (self.costs.fee_maker if reason == "target" else self.costs.fee_taker) * px * p["size"]
         slippage = p["slippage"] + slip_amt * p["size"]
         gross = p["side"] * (px - p["entry_px"]) * p["size"]
         pnl = gross - fees - slippage - p["funding"]

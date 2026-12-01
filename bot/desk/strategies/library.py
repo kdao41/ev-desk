@@ -9,6 +9,9 @@ from ..engine import Signal
 from .base import Strategy
 
 
+_QCACHE: dict = {}
+
+
 def _mk(df, idx_list, side, kind, entry, stop, target, max_hold, tagcol, sid):
     out = []
     tag = df[tagcol].to_numpy(float) if tagcol in df else np.full(len(df), np.nan)
@@ -70,7 +73,12 @@ class SqueezeBreakout(Strategy):
         c = df["close"]
         mid = c.rolling(20, min_periods=20).mean()
         bw = 4 * c.rolling(20, min_periods=20).std() / mid
-        thr = bw.rolling(720, min_periods=360).quantile(p["q"])
+        key = (id(df), len(df), p["q"])
+        thr = _QCACHE.get(key)
+        if thr is None:  # a rolling quantile is slow; the same frame and q come back for every variant
+            if len(_QCACHE) > 128:
+                _QCACHE.clear()
+            thr = _QCACHE[key] = bw.rolling(720, min_periods=360).quantile(p["q"])
         squeeze_recent = (bw <= thr).astype(float).rolling(6, min_periods=1).max() > 0
         hh = df["high"].rolling(20, min_periods=20).max().shift(1)
         ll = df["low"].rolling(20, min_periods=20).min().shift(1)
@@ -152,7 +160,39 @@ class OIDivergence(Strategy):
         return sigs
 
 
+class TrendFollow(Strategy):
+    """Plain time-series momentum: hold the direction of the last N days, re-checked daily."""
+
+    def signals(self, df: pd.DataFrame, p: dict) -> list[Signal]:
+        g = df.resample("1D", label="left", closed="left")
+        dc = g["close"].last()
+        ret = dc / dc.shift(p["n"]) - 1.0
+        day = df.index.floor("1D")
+        r_h = ret.reindex(day).to_numpy(float)
+        is_last = (df.index.hour == 23)
+        a = df["atr_d"].to_numpy(float)
+        c = df["close"].to_numpy(float)
+        ok = is_last & np.isfinite(a) & np.isfinite(r_h)
+        sigs = []
+        for side, mask in ((1, r_h > 0), (-1, r_h < 0)):
+            ids = np.flatnonzero(ok & mask)
+            stop = c - side * p["stop_atr"] * a
+            sigs += _mk(df, ids, side, "market", c, stop, None, 24 * p["hold_days"], "ret24_z", self.id)
+        return sigs
+
+
 LIBRARY: list[Strategy] = [
+    TrendFollow(
+        id="S00", name="Plain trend-following (yardstick)", family="yardstick",
+        reason="Time-series momentum is the most documented effect in crypto under realistic costs; this is "
+               "the simplest version, used as the bar every other idea has to clear.",
+        who_pays="Slow money and late rebalancers who buy after rises and sell after falls.",
+        checkable="Holding the sign of the trailing N-day return earns a positive Sharpe net of costs across "
+                  "coins and years, out of sample.",
+        kill_if="Net Sharpe out of sample is no better than buy and hold, or it only works on one coin.",
+        regimes=("trend", "range", "volatile", "unknown"), style="slow_swing", needs=(),
+        grid={"n": [20, 60], "stop_atr": [3.0], "hold_days": [5, 10]},
+        defaults={"n": 20, "stop_atr": 3.0, "hold_days": 5}, fit_feature="ret24_z"),
     FundingFade(
         id="S01", name="Crowded-funding fade", family="funding",
         reason="When perp funding is far above its 30-day norm while price sits at a 24h extreme, "

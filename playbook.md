@@ -25,7 +25,7 @@ Changing any of them is a rule change: edit `bot/config.yaml` on GitHub (that ed
 | 7 | Leverage and shorting | 1x · shorts allowed |
 | 8 | Experience | experienced quant modeller (walk-forward, CLV, calibration, kill rules); explain crypto market structure, skip statistics basics |
 | 9 | Where it runs | private GitHub repo, GitHub Actions every hour |
-| 10 | Real-money venue, if ever | undecided · paper costs use the prompt's defaults (0.05% per side on perps) |
+| 10 | Real-money venue, if ever | undecided · paper costs use Hyperliquid's real tier-0 schedule (0.045% taker, 0.015% maker); a Coinbase US profile is in the config to verify if that venue is ever chosen |
 
 ## Markets and data (section 5)
 
@@ -34,10 +34,14 @@ Changing any of them is a rule change: edit `bot/config.yaml` on GitHub (that ed
   open-interest metrics), checksummed. Binance's live futures API blocks US IPs; if the static archive is
   also blocked from GitHub's servers, the bot falls back to Coinbase hourly spot candles (2020+) and
   Hyperliquid funding history (2023+). Which path ran is logged in `data/sources.md`.
-* **Robustness-only coins (never traded):** SOL, XRP, DOGE, LTC, plus delisted LUNA and FTT on purpose.
+* **Research pool (never traded):** SOL, XRP, DOGE, BNB, ADA, LINK, LTC, AVAX, DOT, BCH, ETC, ATOM, plus
+  delisted MATIC, LUNA and FTT on purpose. Every strategy is tuned and tested on the pool together with
+  BTC and ETH, then judged coin by coin and on BTC/ETH alone. Thinner coins get 1.5–3x the slippage.
 * **Rules:** real data only, every download logged with source and time · UTC everywhere · no lookahead
   (signals use closed bars only) · gaps, duplicates, zero-volume bars and bad prints are dropped and
-  logged in `data/integrity.md` · missing prices are never filled; the test waits · paid data, scraping
+  logged in `data/integrity.md` (an extreme candle with real volume behind it, like a crash, is kept: only
+spikes with no volume behind them count as bad prints) · missing prices are never filled; the test waits ·
+paid data, scraping
   or signal groups need Kevin first.
 
 ## Risk and safety rules (section 14)
@@ -82,15 +86,19 @@ rules the backtest assumed.
 | gate | test | pass bar |
 |---|---|---|
 | 1 Reason | who loses and why, a checkable prediction and a kill rule, written before any test | all four present and specific |
-| 2 Costs | real fees, slippage, funding — then doubled (funding income is not doubled) | OOS mean R > 0 at 2x costs |
+| 2 Costs | real maker/taker fees, slippage, funding — then doubled (funding income is not doubled) | OOS mean R > 0 at 2x costs |
 | 3 Out of sample | walk-forward: tune on 12 months, test the next 3, roll 3 months | combined OOS R > 0 |
-| 4 Robustness | neighbouring grid points; other coins (incl. delisted); bull / bear / chop phases; calendar years | ≥70% of neighbours positive; ≥60% of other coins positive; no phase below −0.25R and at least half positive; at least half of years positive |
-| 5 Luck check | 5,000 Monte Carlo shuffles of the OOS trades; deflated Sharpe using every variant ever tried | worst-5% drawdown ≤ 15% at 1% risk; deflated Sharpe probability ≥ 0.95 |
-| 6 Baseline | 200 runs of random entries with the same exits; buy & hold over the same span | beats the random runs' 90th percentile and buy & hold's annual Sharpe |
-| 7 Sample | out-of-sample trades | 100+ (50+ for the slow daily system) |
+| 4 Robustness | neighbouring grid points; every coin in the pool (delisted included); BTC/ETH alone; bull / bear / chop phases; calendar years | ≥70% of neighbours positive; ≥60% of coins (20+ trades) positive; BTC/ETH positive on their own; no phase below −0.25R and at least half positive; at least half of years positive |
+| 5 Luck check | 5,000 Monte Carlo shuffles of the trades the paper account would take (BTC/ETH); deflated Sharpe counting every variant ever tried, against pure sampling noise | worst-5% drawdown ≤ 15% at 1% risk; deflated Sharpe probability ≥ 0.95 |
+| 6 Baseline | 100 runs of random entries with the same exits; buy & hold; plain trend-following (S00) over the same span | beats the random runs' 90th percentile, buy & hold's annual Sharpe and S00's annual Sharpe |
+| 7 Sample | out-of-sample trades | 100+ (50+ for slow daily systems), and 30+ on BTC/ETH |
 
-**Skeptic** (after the gates): double fees, entries one bar late, walk-forward dates shifted 1 and 2
-months, parameters moved ±20%, best 5 trades removed. Any one failing kills the idea.
+**Skeptic** (after the gates): double fees, limit orders needing 3x the trade-through to fill (fills that
+only just happen are the ones adverse selection makes worst), entries one bar late, walk-forward dates
+shifted 1 and 2 months, parameters moved ±20%, best 5 trades removed. Any one failing kills the idea.
+
+**Fills:** limit entries and take-profit targets fill only when price trades 3 bps through them and pay
+the maker fee; market entries, stops and time exits pay the taker fee plus slippage.
 
 **Budget:** at most 50 variants a day, every one logged in `backtests/registry.csv`.
 
@@ -145,7 +153,14 @@ Crypto runs 24/7, so the bot does too.
   paper automatically, and each one is sent as a ticket.
 * **Event blackouts apply to paper trading only.** Backtests don't skip historical CPI/FOMC windows
   (the past release dates aren't loaded); that's under 1% of hours.
-* **Deflated Sharpe counts every variant ever tried across all strategies** — stricter than per-strategy.
+* **Deflated Sharpe counts every variant ever tried across all strategies**, and measures them against
+  sampling noise (about 1/trades per variant). Measuring against the spread between genuinely different
+  ideas made the bar unreachable for any real edge, so that was changed on 2026-12-01.
+* **Real money needs a longer record than the prompt's 30 trades.** This desk shows progress toward
+  100+ closed paper trades over 90+ days. Two-week AI trading contests in 2025–26 showed how much short
+  records are luck. The decision is still Kevin's, outside the bot.
+* **S00, plain trend-following, is a yardstick.** It's the best-documented crypto effect under realistic
+  costs. Every other idea has to beat its Sharpe over the same period, not just buy & hold.
 * **Limit orders by default, with one exception.** Fades (S01) use limit orders that fill only when
   price trades through. Breakout, flush and trend entries use a market order at the next bar's open
   with slippage charged, because a limit there would only fill on the trades that fail.

@@ -84,5 +84,5 @@ def slippage_vs_assumed(acct, cfg: dict) -> dict:
     fees = sum(float(t["fees"]) for t in closed)
     return {"n": len(closed), "slippage_bps": 1e4 * slip / notional if notional else 0.0,
             "fees_bps": 1e4 * fees / notional if notional else 0.0,
-            "assumed_fee_bps": 1e4 * cfg["costs"]["fee_per_side"],
+            "assumed_fee_bps": 1e4 * cfg["costs"]["venues"][cfg["costs"]["venue"]]["taker"],
             "assumed_slip_bps_market": 1e4 * cfg["costs"]["slippage_market"]}

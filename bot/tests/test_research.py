@@ -59,3 +59,20 @@ def test_scheduler_runs_each_task_once_per_slot():
     assert "morning_brief" in due and "rank" in due and "eod" not in due
     last = {k: now.isoformat() for k in due}
     assert due_tasks(cfg, {"last": last}, now) == []
+
+
+def test_cleaner_keeps_real_crashes_and_drops_thin_spikes():
+    from desk.data.integrity import clean_candles
+    idx = pd.date_range("2024-01-01", periods=400, freq="1h", tz="UTC")
+    rng = np.random.default_rng(0)
+    c = 100 * np.exp(np.cumsum(rng.normal(0, 0.002, 400)))
+    df = pd.DataFrame({"open": c, "high": c * 1.002, "low": c * 0.998, "close": c, "volume": 1000.0}, index=idx)
+    # bar 200: a real crash and bounce on 20x volume; bar 300: a spike and revert on thin volume
+    for i, vol in ((200, 20000.0), (300, 500.0)):
+        df.iloc[i, df.columns.get_loc("close")] = c[i] * 0.85
+        df.iloc[i, df.columns.get_loc("low")] = c[i] * 0.84
+        df.iloc[i, df.columns.get_loc("volume")] = vol
+    cleaned, rep = clean_candles(df, "TEST", "unit")
+    assert idx[200] in cleaned.index          # real volume behind it: kept
+    assert idx[300] not in cleaned.index      # no volume behind it: bad print
+    assert rep["extremes_kept_high_volume"] >= 1

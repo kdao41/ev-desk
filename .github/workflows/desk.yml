@@ -33,7 +33,11 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
+      # Always start from the newest commit on main, not the commit that queued this run:
+      # a queued run that checked out an older commit would redo work and then fail to save.
       - uses: actions/checkout@v4
+        with:
+          ref: main
 
       - uses: actions/setup-python@v5
         with:
@@ -68,7 +72,9 @@ jobs:
           fi
           git commit -q -m "desk: $(date -u +%Y-%m-%dT%H:%MZ) [paper]"
           for i in 1 2 3; do
-            git pull --rebase -q && git push -q && exit 0
+            # this run's fresh state wins any conflict on the bot's own files
+            git pull --rebase -X theirs -q origin main && git push -q origin HEAD:main && exit 0
+            git rebase --abort 2>/dev/null || true
             sleep 5
           done
           echo "push failed after 3 tries" && exit 1
