@@ -61,3 +61,50 @@ def test_mode_must_be_paper(root):
     p.write_text(p.read_text().replace("mode: PAPER", "mode: LIVE"))
     with pytest.raises(SystemExit):
         load_config()
+
+
+def _survivor(sid="S05"):
+    from desk import book
+    book.save_strategies({sid: {"status": "survivor", "params": {"n": 55}, "backtest_id": "BT-TEST",
+                                "ev_stats": {"n": 200, "wins": 90, "base_rate": 0.45, "avg_win_r": 1.8,
+                                             "avg_loss_r": 1.0, "avg_cost_r": 0.02, "mean_net_r": 0.12,
+                                             "mc_dd95_pct": 0.08, "trades_per_month": 4.0}}})
+
+
+def test_standing_yes_promotes_a_survivor_straight_to_paper(root):
+    from desk import book, research
+    from desk.core import ensure_dirs
+    ensure_dirs()
+    cfg = load_config()
+    assert cfg["approvals"]["auto_promote_to_paper"] is True
+    _survivor()
+    research.rank(cfg, {"BTC": "bull", "ETH": "bull"})
+    assert book.get("S05")["status"] == "paper"
+    assert book.approvals() == []                                   # no yes/no question was needed
+    notes = book.unsent_auto_promotions()
+    assert len(notes) == 1 and "S05" in notes[0]["text"] and "pause" in notes[0]["text"]
+    assert book.unsent_auto_promotions() == []                      # each note goes out once
+
+
+def test_without_standing_yes_a_survivor_still_waits_for_kevin(root):
+    from desk import book, research
+    from desk.core import ensure_dirs
+    ensure_dirs()
+    cfg = load_config()
+    cfg["approvals"]["auto_promote_to_paper"] = False
+    _survivor()
+    research.rank(cfg, {"BTC": "bull", "ETH": "bull"})
+    assert book.get("S05")["status"] == "approval_pending"
+    assert book.approvals()[0]["status"] == "pending"
+    cfg["approvals"]["auto_promote_to_paper"] = True                # turning it on approves the old ask
+    research.rank(cfg, {"BTC": "bull", "ETH": "bull"})
+    assert book.get("S05")["status"] == "paper"
+    assert book.approvals()[0]["status"] == "approved"
+
+
+def test_pause_list_stops_a_paper_strategy(root):
+    from desk import book
+    _survivor()
+    book.set_status("S05", "paper")
+    (root / "bot" / "approvals.yaml").write_text("approve: []\nreject: []\npause: [s05]\n")
+    assert book.manual_pauses() == ["S05"]

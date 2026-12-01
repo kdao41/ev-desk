@@ -33,6 +33,13 @@ research_coins:
 
 history_start: "2020-01-01"   # 4+ years for research
 
+# Approvals. Kevin's standing yes (2026-12-01): a strategy that passes all 7 gates and the
+# Skeptic goes straight to PAPER trading, with a Telegram note instead of a yes/no question.
+# Still asks first: restarting after the kill switch, replacing a champion with a challenger,
+# new markets, rule changes, and anything that touches real money (never automatic).
+approvals:
+  auto_promote_to_paper: true   # [false = ask "yes A-0001" for each strategy]
+
 account:
   paper_capital: 10000
   risk_per_trade: 0.01        # [1%]

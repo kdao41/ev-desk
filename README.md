@@ -47,7 +47,9 @@ can see the paper results; no secrets are ever written to it.
 
 | you want to | do this |
 |---|---|
-| approve a promotion or restart after the kill switch | reply `yes A-0001` in Telegram (or `no A-0001`) — or add the ID under `approve:` in `bot/approvals.yaml` |
+| approve a restart after the kill switch, or a challenger swap | reply `yes A-0001` in Telegram (or `no A-0001`) — or add the ID under `approve:` in `bot/approvals.yaml` |
+| new strategies | nothing to do: a strategy that passes all 7 gates starts paper trading on its own (your standing yes, `approvals.auto_promote_to_paper` in `bot/config.yaml`) and Telegram tells you |
+| stop a paper strategy | tell Claude, or add it under `pause:` in `bot/approvals.yaml` (e.g. `pause: [S05]`) |
 | see status now | send `status` to the bot (answered on the next hourly run) |
 | change a rule or limit | edit `bot/config.yaml` on GitHub; log it in `learning.md` (one change at a time) |
 | stop everything | Actions → desk → `···` → **Disable workflow** |

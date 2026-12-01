@@ -255,10 +255,29 @@ def rank(cfg: dict, live_regimes: dict) -> list[dict]:
         rows.append({"sid": sid, "name": strat.name, "status": rec["status"], "ev": card.get("ev"),
                      "p": card.get("p"), "n": e.get("n", 0), "fits": fits, "backtest": rec.get("backtest_id"),
                      "dd95": e.get("mc_dd95_pct"), "tpm": e.get("trades_per_month")})
+        auto = bool((cfg.get("approvals") or {}).get("auto_promote_to_paper"))
+        if rec["status"] == "approval_pending" and auto:
+            # asks made before the standing yes was turned on are approved by it
+            for a in book.approvals():
+                if a["kind"] == "promote" and a["subject"] == sid and a["status"] == "pending":
+                    book.decide(a["id"], True, "standing yes (config approvals)")
+            rec["status"] = "survivor"
         if rec["status"] == "survivor":
             champ = [k for k, v in st.items() if v.get("status") == "paper" and BY_ID.get(k) and BY_ID[k].family == strat.family]
             if champ:
                 book.set_status(sid, "challenger", note=f"shadow-testing against champion {champ[0]}")
+            elif auto:
+                book.set_status(sid, "paper", approved_on=now_utc().isoformat(),
+                                note="auto-promoted: passed all 7 gates (Kevin's standing yes, config approvals)")
+                st[sid] = {**rec, "status": "paper"}   # a second survivor in the same family becomes its challenger
+                rows[-1]["status"] = "paper"
+                book.auto_promoted(sid, f"{sid} {strat.name} passed all 7 gates and is now paper trading "
+                                        f"(params {json.dumps(rec.get('params'))}).\n"
+                                        f"Backtest {rec.get('backtest_id')}: {e.get('n')} OOS trades, "
+                                        f"{e.get('mean_net_r', 0):+.3f}R avg after costs, worst-5% drawdown "
+                                        f"{e.get('mc_dd95_pct', 0):.1%}, about {e.get('trades_per_month', 0):.1f} trades a month.\n"
+                                        f"Each setup still needs a score of {cfg['ev']['min_score']}+ and room in every risk limit.\n"
+                                        f"To stop it, tell Claude or add it under pause: in bot/approvals.yaml.")
             else:
                 item = book.request_approval(
                     "promote", sid,

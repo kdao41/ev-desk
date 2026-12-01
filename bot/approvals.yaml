@@ -2,3 +2,5 @@
 # The bot reads this file every hour. IDs appear in the approval messages and bot/state/approvals.json.
 approve: []
 reject: []
+# Stop a paper strategy without a Claude session, e.g. pause: [S05]
+pause: []

@@ -1,6 +1,7 @@
 """Strategy statuses (research -> survivor -> paper, or killed) and the approvals queue.
-"Ask me first: any new market, rule change or anything that touches real money." Promotions,
-demotions and restarting after the kill switch all wait for Kevin's "yes"."""
+"Ask me first: any new market, rule change or anything that touches real money." Restarting after
+the kill switch and challenger swaps wait for Kevin's "yes". Promotions to PAPER wait too unless
+config approvals.auto_promote_to_paper is on (Kevin's standing yes, 2026-12-01)."""
 from __future__ import annotations
 
 import os
@@ -69,6 +70,35 @@ def request_approval(kind: str, subject: str, change: str, impact: str) -> dict 
     save_approvals(a)
     log_event("approval_requested", f"{kind}: {change}", ref=item["id"])
     return item
+
+
+def auto_promoted(sid: str, text: str) -> None:
+    """Record an automatic promotion; the hourly run sends each one to Telegram once."""
+    p = paths().state / "auto_promotions.json"
+    a = read_json(p, [])
+    a.append({"strategy": sid, "text": text, "time": now_utc().isoformat(timespec="seconds"), "sent": False})
+    write_json(p, a)
+    log_event("approval_approved", f"auto-promoted {sid} to paper (standing yes)", strategy=sid)
+
+
+def unsent_auto_promotions() -> list[dict]:
+    p = paths().state / "auto_promotions.json"
+    a = read_json(p, [])
+    out = [dict(x) for x in a if not x.get("sent")]
+    if out:
+        for x in a:
+            x["sent"] = True
+        write_json(p, a)
+    return out
+
+
+def manual_pauses() -> list[str]:
+    """bot/approvals.yaml can also hold `pause: [S05]` to stop a paper strategy without a Claude session."""
+    p = paths().bot / "approvals.yaml"
+    if not p.exists():
+        return []
+    raw = yaml.safe_load(p.read_text()) or {}
+    return [str(x).upper() for x in raw.get("pause", []) or []]
 
 
 def decide(aid: str, yes: bool, via: str) -> dict | None:

@@ -446,7 +446,7 @@
       { h: "R", cls: "r", f: function (t) { return sr(t.r); } }, { h: "P&L", cls: "r", f: function (t) { return smoney(t.pnl); } },
       { h: "Exit", f: function (t) { return t.reason; } }
     ], tr.slice().reverse(), "No closed paper trades yet."));
-    if (!tr.length) { box.appendChild(el("div", { cls: "empty", text: "No closed paper trades yet. Trades start once a strategy passes all 7 gates and you approve it." })); return; }
+    if (!tr.length) { box.appendChild(el("div", { cls: "empty", text: "No closed paper trades yet. Trades start once a strategy passes all 7 gates (it then paper-trades automatically under your standing yes)." })); return; }
     var W = box.clientWidth || 600, H = 240, m = { l: 44, r: 10, t: 12, b: 24 };
     var vals = tr.map(function (t) { return t.r; });
     var ticks = niceTicks(Math.min(0, Math.min.apply(null, vals)), Math.max(0, Math.max.apply(null, vals)), 4);
@@ -573,7 +573,7 @@
     var info = document.getElementById("banner-info");
     var onPaper = (DATA.strategies || []).filter(function (s) { return s.status === "paper"; }).length;
     var msg = "";
-    if (!(DATA.data || {}).backfill_complete) msg = "Downloading 4+ years of history. Research starts once it's in; no paper trades until a strategy passes all 7 gates and you approve it.";
+    if (!(DATA.data || {}).backfill_complete) msg = "Downloading 4+ years of history. Research starts once it's in; no paper trades until a strategy passes all 7 gates (then it starts on its own).";
     else if (!onPaper) msg = "No strategy is on paper yet. That's normal: most ideas die at the gates. \"No trade now\" is a valid result.";
     info.className = "banner info" + (msg ? " show" : "");
     info.textContent = msg ? "ℹ " + msg : "";

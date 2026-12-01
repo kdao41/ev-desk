@@ -74,8 +74,11 @@ rules the backtest assumed.
    exit, stop and size rules (`bot/desk/strategies/`).
 2. The overnight pipeline backtests it on 4+ years with fees, spread, slippage and funding, then runs
    the 7 gates and the Skeptic. Most ideas die; they go to `killed.md` with the gate they failed.
-3. A survivor is ranked, and Kevin gets one approval message: the exact change and its expected impact.
-4. After "yes", the hourly bot watches for that strategy's signal on the latest closed bar. A signal
+3. A survivor is ranked at 5:00 a.m. Under Kevin's standing yes (2026-12-01, `approvals.auto_promote_to_paper`)
+   it goes straight to paper and Kevin gets a Telegram note with its backtest numbers; with the setting off
+   he gets one approval message instead. A survivor in a family that already has a paper strategy
+   shadow-tests as a challenger, and replacing the champion still asks first.
+4. Once it's on paper, the hourly bot watches for that strategy's signal on the latest closed bar. A signal
    becomes a paper order only if the regime matches, the score is 8+ out of 10, EV is above +0.15R after
    costs from 50+ real analogs, no event blackout applies, and every risk limit has room.
 5. The order goes live one bar later. Limits fill only when price trades through them. Stops fill at
@@ -149,8 +152,10 @@ Crypto runs 24/7, so the bot does too.
   The heartbeat bar is "newest closed bar under 2 hours old", not 2 minutes.
 * **Ideas come from Kevin + Claude sessions**, not an unattended agent. The bot scans, tests, ranks
   and reports on its own; writing a new idea and coding it happens in a session, which keeps Gate 1 honest.
-* **Approval is per strategy, not per trade.** Once Kevin approves a strategy, its 8+ setups trade on
-  paper automatically, and each one is sent as a ticket.
+* **Approval is per strategy, not per trade, and new strategies are pre-approved.** Kevin gave a standing
+  yes on 2026-12-01: anything that passes all 7 gates paper-trades automatically, each setup is sent as a
+  ticket, and `pause: [Sxx]` in `bot/approvals.yaml` stops one. Kill-switch restarts, challenger swaps,
+  new markets and rule changes still ask. Real money is never automatic.
 * **Event blackouts apply to paper trading only.** Backtests don't skip historical CPI/FOMC windows
   (the past release dates aren't loaded); that's under 1% of hours.
 * **Deflated Sharpe counts every variant ever tried across all strategies**, and measures them against

@@ -111,6 +111,10 @@ def apply_decisions(cfg, acct: PaperAccount) -> list[str]:
                                   f"positions {len(s['positions'])} orders {len(s['orders'])} halted {s['halted']}\n"
                                   f"deployed {', '.join(book.deployed()) or 'none'}")
     pairs += [(y, a, "approvals.yaml") for y, a in book.manual_decisions()]
+    for sid in book.manual_pauses():
+        if book.get(sid).get("status") in ("paper", "challenger", "survivor", "approval_pending"):
+            book.set_status(sid, "paused", note="paused via approvals.yaml")
+            msgs.append(f"{sid} paused (approvals.yaml)")
     for yes, aid, via in pairs:
         item = book.decide(aid, yes, via)
         if not item:
@@ -262,7 +266,9 @@ def run(cfg: dict, force: list[str] | None = None) -> None:
         sched = {"last": {k: now.isoformat() for k in TASK_ORDER if k not in ("research", "scan")},
                  "first_run": now.isoformat()}
         notify.send("alerts", "EV Desk is live in PAPER mode. First run: downloading history, then the first scan "
-                              "and research night. No paper trades until a strategy passes all 7 gates and you approve it.\n"
+                              "and research night. No paper trades until a strategy passes all 7 gates"
+                              + (" (it then starts paper trading on its own, per your standing yes).\n"
+                                 if (cfg.get("approvals") or {}).get("auto_promote_to_paper") else " and you approve it.\n")
                               + selftest(cfg))
     acct = PaperAccount(cfg)
     alerts: list[str] = []
@@ -354,6 +360,8 @@ def run(cfg: dict, force: list[str] | None = None) -> None:
             if task == "rank":
                 regimes = {s: str(df["regime"].iloc[-1]) for s, df in frames.items()}
                 research.rank(cfg, regimes)
+                for x in book.unsent_auto_promotions():
+                    notify.send("alerts", f"NOW PAPER TRADING {x['strategy']}\n{x['text']}")
                 for a in book.approvals():
                     if a["status"] == "pending" and not a.get("sent"):
                         notify.send("alerts", f"APPROVAL {a['id']}\n{a['change']}\nImpact: {a['impact']}\n"

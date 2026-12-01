@@ -96,7 +96,7 @@ def run(cfg: dict, live: dict, research: dict, ctx: dict, coinbase_px=None, reas
     lines += ["", "## Candidate cards", ""]
     lines += [f"```\n{c}\n```" for c in cards] or ["No extremes beyond thresholds. Nothing to card."]
     lines += ["", "Candidates are observations. One only becomes a trade after a coded strategy built on it "
-              "passes all 7 gates and Kevin approves it."]
+              "passes all 7 gates (it then paper-trades under Kevin's standing yes)."]
     text = "\n".join(lines) + "\n"
     (paths().root / "scan.md").write_text(text)
     return text
