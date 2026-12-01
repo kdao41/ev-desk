@@ -243,7 +243,7 @@ def selftest(cfg) -> str:
         except Exception as e:  # noqa: BLE001
             lines.append(f"FAIL {name}: {e!r}")
     import os
-    lines.append("Telegram: " + ("configured" if os.environ.get("TELEGRAM_BOT_TOKEN") else "not configured (reports/ only)"))
+    lines.append("Telegram: " + notify.telegram_status())
     return "\n".join(lines)
 
 
@@ -265,6 +265,13 @@ def run(cfg: dict, force: list[str] | None = None) -> None:
                               + selftest(cfg))
     acct = PaperAccount(cfg)
     alerts: list[str] = []
+    # 0. Telegram pairing (once): the first message to the newly paired chat says so
+    try:
+        if notify.pair_if_needed():
+            notify.send("alerts", "Paired: this chat now gets the EV Desk brief, tickets, reports and alerts. "
+                                  "Reply 'yes A-0001' to approve requests, or 'status' any time.\n" + selftest(cfg))
+    except Exception as e:  # noqa: BLE001
+        alerts.append("telegram pairing: " + log_exception("pairing", e))
     # 1. Kevin's decisions
     try:
         for m in apply_decisions(cfg, acct):

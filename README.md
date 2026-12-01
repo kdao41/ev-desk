@@ -12,11 +12,13 @@ setups that still look positive after costs, and checks every week whether its p
    private repos; the bot is sized to use roughly 1,500–1,800 (hourly runs plus a 20-minute research
    night). Public repos have no minute cap, but your research would be public.
 2. **Telegram (for the brief, tickets, alerts and your "yes" replies).**
-   * In Telegram, message **@BotFather** → `/newbot` → copy the token.
-   * Send your new bot any message, then open
-     `https://api.telegram.org/bot<TOKEN>/getUpdates` in a browser and copy `"chat":{"id": ...}`.
-   * In the repo: **Settings → Secrets and variables → Actions → New repository secret**:
-     `TELEGRAM_BOT_TOKEN` and `TELEGRAM_CHAT_ID`.
+   * Create a bot with **@BotFather** (`/newbot`) and copy its token.
+   * In the repo: **Settings → Secrets and variables → Actions → New repository secret**, name
+     `TELEGRAM_BOT_TOKEN`, value = the token. Never put the token in a file: the repo is public.
+   * Send your bot one message: `pair <code>`. The code is the first 6 characters of the token's
+     SHA-256 (the selftest run prints the exact message to send). The next hourly run pairs that chat
+     and confirms in Telegram. The chat ID is stored encrypted with the token, so it isn't public.
+     (Setting a `TELEGRAM_CHAT_ID` secret instead also works.)
    * Skip this and everything still lands in `reports/` and each run's summary page.
 3. **Start.** Actions tab → **desk** → **Run workflow** with command `selftest` to check every data
    source, then run it once with no inputs. After that it runs itself every hour at :07.

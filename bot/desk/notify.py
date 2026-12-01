@@ -1,8 +1,9 @@
 """Delivery: every message is saved under reports/ and shown in the GitHub run summary.
-If TELEGRAM_BOT_TOKEN and TELEGRAM_CHAT_ID are set, it also goes to Telegram, and Kevin's
-"yes A-0001" replies come back the same way."""
+With the TELEGRAM_BOT_TOKEN secret set, it also goes to Telegram once the chat is paired
+(TELEGRAM_CHAT_ID secret, or one "pair <code>" message), and Kevin's "yes A-0001" replies come back."""
 from __future__ import annotations
 
+import hashlib
 import html
 import os
 
@@ -13,9 +14,67 @@ from .core import log_event, now_utc, paths, read_json, write_json
 API = "https://api.telegram.org/bot{token}/{method}"
 
 
+def pair_code(tok: str) -> str:
+    """Kevin sends "pair <code>" to the bot once. The code comes from the secret token, so it never
+    appears in this public repo, and only someone holding the token can know it."""
+    return hashlib.sha256(tok.encode()).hexdigest()[:6]
+
+
+def _key(tok: str) -> int:
+    return int(hashlib.sha256((tok + "|chat").encode()).hexdigest()[:15], 16)
+
+
+def _stored_chat(tok: str) -> str | None:
+    """The paired chat ID is kept encrypted with a key derived from the token (the repo is public)."""
+    enc = read_json(paths().state / "telegram.json", {}).get("chat_enc")
+    return str(int(enc, 16) ^ _key(tok)) if enc else None
+
+
 def _tg():
     tok, chat = os.environ.get("TELEGRAM_BOT_TOKEN"), os.environ.get("TELEGRAM_CHAT_ID")
+    if tok and not chat:
+        chat = _stored_chat(tok)
     return (tok, chat) if tok and chat else (None, None)
+
+
+def telegram_status() -> str:
+    tok = os.environ.get("TELEGRAM_BOT_TOKEN")
+    if not tok:
+        return "not configured (reports/ only): add the TELEGRAM_BOT_TOKEN secret"
+    if _tg()[1]:
+        return "configured and paired"
+    return f"token set, not paired yet: send the bot the message 'pair {pair_code(tok)}'"
+
+
+def pair_if_needed() -> str | None:
+    """With a token but no chat ID, adopt the private chat that sends the pairing message."""
+    tok = os.environ.get("TELEGRAM_BOT_TOKEN")
+    if not tok or _tg()[1]:
+        return None
+    st_path = paths().state / "telegram.json"
+    st = read_json(st_path, {"offset": 0})
+    try:
+        r = requests.get(API.format(token=tok, method="getUpdates"), timeout=20,
+                         params={"offset": st.get("offset", 0), "timeout": 0})
+        r.raise_for_status()
+        updates = r.json().get("result", [])
+    except Exception as e:  # noqa: BLE001
+        log_event("error", f"telegram pairing poll failed: {e!r}")
+        return None
+    want = f"pair {pair_code(tok)}"
+    found = None
+    for u in updates:
+        st["offset"] = max(st.get("offset", 0), u["update_id"] + 1)
+        msg = u.get("message") or {}
+        chat = msg.get("chat", {})
+        if chat.get("type") == "private" and str(msg.get("text", "")).strip().lower() == want and chat.get("id", 0) > 0:
+            found = int(chat["id"])
+    if found:
+        st["chat_enc"] = format(found ^ _key(tok), "x")
+        st["paired_at"] = now_utc().isoformat(timespec="seconds")
+        log_event("telegram_paired", "chat paired (ID stored encrypted)")
+    write_json(st_path, st)
+    return str(found) if found else None
 
 
 def save_report(kind: str, text: str) -> None:
