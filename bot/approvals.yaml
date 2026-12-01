@@ -1,0 +1,4 @@
+# Fallback to Telegram: approve or reject requests by ID here (edit on GitHub, commit).
+# The bot reads this file every hour. IDs appear in the approval messages and bot/state/approvals.json.
+approve: []
+reject: []

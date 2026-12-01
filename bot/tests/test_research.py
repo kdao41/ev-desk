@@ -1,0 +1,61 @@
+from datetime import datetime, timezone
+
+import numpy as np
+import pandas as pd
+
+from desk.core import load_config
+from desk.features import add_features
+from desk.quant import make_windows
+from tests.fixtures import synthetic_frame
+
+
+def test_walk_forward_windows_do_not_overlap_tests():
+    s = datetime(2020, 1, 15, tzinfo=timezone.utc)
+    e = datetime(2024, 6, 1, tzinfo=timezone.utc)
+    w = make_windows(s, e, 12, 3)
+    for (tr0, tr1, te0, te1) in w:
+        assert tr1 == te0 and tr0 < tr1 < te1          # tune on 12 months, test the next 3
+    for a, b in zip(w, w[1:]):
+        assert a[3] == b[2]                            # test windows tile, never overlap
+
+
+def test_features_have_no_lookahead():
+    cfg = load_config()
+    full = synthetic_frame(hours=24 * 200)
+    cut = full.iloc[: 24 * 150]
+    f_full = add_features(full, cfg)
+    f_cut = add_features(cut, cfg)
+    t = cut.index[-1]
+    for col in ["atr", "funding_z", "vol_ratio", "regime", "trend_dir", "atr_d", "ret24_z"]:
+        a, b = f_full.loc[t, col], f_cut.loc[t, col]
+        assert (a == b) or (isinstance(a, float) and np.isclose(a, b, equal_nan=True)), col
+
+
+def test_strategy_signals_have_no_lookahead():
+    from desk.strategies.library import LIBRARY
+    cfg = load_config()
+    full = add_features(synthetic_frame(hours=24 * 300, seed=3), cfg)
+    cut_n = 24 * 240
+    cut = add_features(synthetic_frame(hours=24 * 300, seed=3).iloc[:cut_n], cfg)
+    for s in LIBRARY:
+        a = {(x.i, x.side) for x in s.signals(full, s.defaults) if x.i < cut_n}
+        b = {(x.i, x.side) for x in s.signals(cut, s.defaults)}
+        assert a == b, s.id
+
+
+def test_gate1_rejects_vague_ideas():
+    from desk.strategies.base import Strategy
+    s = Strategy(id="X", name="x", family="x", reason="it goes up", who_pays="", checkable="", kill_if="",
+                 regimes=("range",), style="intraday")
+    ok, why = s.gate1_ok()
+    assert not ok and "who_pays" in why
+
+
+def test_scheduler_runs_each_task_once_per_slot():
+    from desk.cli import due_tasks
+    cfg = load_config()
+    now = datetime(2026, 12, 1, 13, 10, tzinfo=timezone.utc)    # 07:10 Central
+    due = due_tasks(cfg, {"last": {}}, now)
+    assert "morning_brief" in due and "rank" in due and "eod" not in due
+    last = {k: now.isoformat() for k in due}
+    assert due_tasks(cfg, {"last": last}, now) == []

@@ -1,0 +1,224 @@
+"""The first coded strategies. Each one names who loses and why before any test (Gate 1).
+They are hypotheses. None has passed the gates until a backtest folder says so."""
+from __future__ import annotations
+
+import numpy as np
+import pandas as pd
+
+from ..engine import Signal
+from .base import Strategy
+
+
+def _mk(df, idx_list, side, kind, entry, stop, target, max_hold, tagcol, sid):
+    out = []
+    tag = df[tagcol].to_numpy(float) if tagcol in df else np.full(len(df), np.nan)
+    for i in idx_list:
+        tgt = None if target is None else float(target[i])
+        out.append(Signal(int(i), side, kind, float(entry[i]), float(stop[i]), tgt, int(max_hold),
+                          {"value": float(tag[i]), "strategy": sid}))
+    return out
+
+
+class FundingFade(Strategy):
+    def signals(self, df: pd.DataFrame, p: dict) -> list[Signal]:
+        if not self.has_data(df):
+            return []
+        a = df["atr"].to_numpy(float)
+        c = df["close"].to_numpy(float)
+        z = df["funding_z"].to_numpy(float)
+        hi = (df["close"] >= df["close"].rolling(24, min_periods=24).max()).to_numpy()
+        lo = (df["close"] <= df["close"].rolling(24, min_periods=24).min()).to_numpy()
+        ok = df["regime"].isin(self.regimes).to_numpy() & np.isfinite(a) & np.isfinite(z)
+        short_i = np.flatnonzero(ok & (z >= p["z"]) & hi)
+        long_i = np.flatnonzero(ok & (z <= -p["z"]) & lo)
+        sigs = []
+        for side, ids in ((-1, short_i), (1, long_i)):
+            entry = c - side * 0.25 * a          # fade: ask for a slightly better price
+            stop = entry - side * p["stop_atr"] * a
+            target = entry + side * p["target_r"] * p["stop_atr"] * a
+            sigs += _mk(df, ids, side, "limit", entry, stop, target, 48, "funding_z", self.id)
+        return sigs
+
+
+class FlushReversal(Strategy):
+    def signals(self, df: pd.DataFrame, p: dict) -> list[Signal]:
+        o, h, l, c = (df[k].to_numpy(float) for k in ("open", "high", "low", "close"))
+        a_prev = df["atr"].shift(1).to_numpy(float)
+        vr = df["vol_ratio"].to_numpy(float)
+        body = (c - o) / a_prev
+        rng = np.where(h - l > 0, h - l, np.nan)
+        pos = (c - l) / rng                     # where the bar closed inside its range
+        ok = df["regime"].isin(self.regimes).to_numpy() & np.isfinite(body) & np.isfinite(vr)
+        if "oi_chg1" in df and df["oi_chg1"].notna().sum() > 0 and p.get("oi_drop", 0) > 0:
+            oi_ok = (df["oi_chg1"].to_numpy(float) <= -p["oi_drop"])
+        else:
+            oi_ok = np.ones(len(df), bool)
+        long_i = np.flatnonzero(ok & oi_ok & (body <= -p["move_atr"]) & (vr >= p["vol_mult"]) & (pos <= 0.3))
+        short_i = np.flatnonzero(ok & oi_ok & (body >= p["move_atr"]) & (vr >= p["vol_mult"]) & (pos >= 0.7))
+        sigs = []
+        for side, ids in ((1, long_i), (-1, short_i)):
+            extreme = l if side > 0 else h
+            stop = extreme - side * 0.5 * a_prev
+            entry = c
+            target = entry + side * p["target_r"] * np.abs(entry - stop)
+            sigs += _mk(df, ids, side, "market", entry, stop, target, 24, "vol_ratio", self.id)
+        return sigs
+
+
+class SqueezeBreakout(Strategy):
+    def signals(self, df: pd.DataFrame, p: dict) -> list[Signal]:
+        c = df["close"]
+        mid = c.rolling(20, min_periods=20).mean()
+        bw = 4 * c.rolling(20, min_periods=20).std() / mid
+        thr = bw.rolling(720, min_periods=360).quantile(p["q"])
+        squeeze_recent = (bw <= thr).astype(float).rolling(6, min_periods=1).max() > 0
+        hh = df["high"].rolling(20, min_periods=20).max().shift(1)
+        ll = df["low"].rolling(20, min_periods=20).min().shift(1)
+        a = df["atr"].to_numpy(float)
+        cc = c.to_numpy(float)
+        ok = (df["regime"].isin(self.regimes) & squeeze_recent).to_numpy() & np.isfinite(a)
+        long_i = np.flatnonzero(ok & (cc > hh.to_numpy(float)))
+        short_i = np.flatnonzero(ok & (cc < ll.to_numpy(float)))
+        df = df.assign(bw_pct=bw / thr)
+        sigs = []
+        for side, ids in ((1, long_i), (-1, short_i)):
+            stop = cc - side * p["stop_atr"] * a
+            target = cc + side * p["target_r"] * p["stop_atr"] * a
+            sigs += _mk(df, ids, side, "market", cc, stop, target, 72, "bw_pct", self.id)
+        return sigs
+
+
+class TrendPullback(Strategy):
+    def signals(self, df: pd.DataFrame, p: dict) -> list[Signal]:
+        ema = df["close"].ewm(span=p["ema"], adjust=False, min_periods=p["ema"]).mean().to_numpy(float)
+        l, h, c = (df[k].to_numpy(float) for k in ("low", "high", "close"))
+        a = df["atr"].to_numpy(float)
+        d = df["trend_dir"].fillna(0).to_numpy(float)
+        ok = df["regime"].isin(self.regimes).to_numpy() & np.isfinite(a) & np.isfinite(ema)
+        long_i = np.flatnonzero(ok & (d > 0) & (l <= ema) & (c > ema))
+        short_i = np.flatnonzero(ok & (d < 0) & (h >= ema) & (c < ema))
+        dist = (c - ema) / a
+        df = df.assign(ema_dist=dist)
+        sigs = []
+        for side, ids in ((1, long_i), (-1, short_i)):
+            stop = c - side * p["stop_atr"] * a
+            target = c + side * p["target_r"] * p["stop_atr"] * a
+            sigs += _mk(df, ids, side, "market", c, stop, target, 120, "ema_dist", self.id)
+        return sigs
+
+
+class DonchianTrend(Strategy):
+    def signals(self, df: pd.DataFrame, p: dict) -> list[Signal]:
+        # daily breakout, decided on the last hourly bar of each UTC day (23:00 bar closes the day)
+        g = df.resample("1D", label="left", closed="left")
+        dh, dl, dc = g["high"].max(), g["low"].min(), g["close"].last()
+        n = p["n"]
+        up = dc > dh.rolling(n, min_periods=n).max().shift(1)
+        dn = dc < dl.rolling(n, min_periods=n).min().shift(1)
+        is_last = (df.index.hour == 23)
+        day = df.index.floor("1D")
+        up_h = up.reindex(day).to_numpy(bool) & is_last
+        dn_h = dn.reindex(day).to_numpy(bool) & is_last
+        a = df["atr_d"].to_numpy(float)
+        c = df["close"].to_numpy(float)
+        ok = df["regime"].isin(self.regimes).to_numpy() & np.isfinite(a)
+        sigs = []
+        for side, mask in ((1, up_h), (-1, dn_h)):
+            ids = np.flatnonzero(ok & mask)
+            stop = c - side * p["stop_atr"] * a
+            target = c + side * p["target_r"] * p["stop_atr"] * a
+            sigs += _mk(df, ids, side, "market", c, stop, target, 24 * 20, "range_ratio_d", self.id)
+        return sigs
+
+
+class OIDivergence(Strategy):
+    def signals(self, df: pd.DataFrame, p: dict) -> list[Signal]:
+        if not self.has_data(df) or "oi_chg24" not in df:
+            return []
+        z = df["ret24_z"].to_numpy(float)
+        oi = df["oi_chg24"].to_numpy(float)
+        a = df["atr"].to_numpy(float)
+        c = df["close"].to_numpy(float)
+        ok = df["regime"].isin(self.regimes).to_numpy() & np.isfinite(z) & np.isfinite(oi) & np.isfinite(a)
+        # rally on falling OI = short covering, no new buyers -> fade it
+        short_i = np.flatnonzero(ok & (z >= p["ret_z"]) & (oi <= -p["oi_thr"]))
+        # dump on falling OI = forced long liquidation exhausting -> buy it
+        long_i = np.flatnonzero(ok & (z <= -p["ret_z"]) & (oi <= -p["oi_thr"]))
+        sigs = []
+        for side, ids in ((-1, short_i), (1, long_i)):
+            stop = c - side * 2.0 * a
+            target = c + side * p["target_r"] * 2.0 * a
+            sigs += _mk(df, ids, side, "market", c, stop, target, 48, "oi_chg24", self.id)
+        return sigs
+
+
+LIBRARY: list[Strategy] = [
+    FundingFade(
+        id="S01", name="Crowded-funding fade", family="funding",
+        reason="When perp funding is far above its 30-day norm while price sits at a 24h extreme, "
+               "late leveraged traders are paying to hold a crowded position; small moves force them out.",
+        who_pays="Late leveraged longs (or shorts) paying extreme funding who get squeezed out on reversal.",
+        checkable="After funding z-scores beyond +/-2 at a 24h price extreme, the next 48h return leans "
+                  "against the crowd more often than unconditional 48h returns do.",
+        kill_if="Win rate after extreme funding is no better than the random-entry base rate with the same exits.",
+        regimes=("range", "volatile"), style="intraday", needs=("funding_level",),
+        grid={"z": [1.5, 2.0, 2.5], "stop_atr": [1.5, 2.5], "target_r": [1.5, 2.0]},
+        defaults={"z": 2.0, "stop_atr": 2.5, "target_r": 2.0}, fit_feature="funding_z"),
+    FlushReversal(
+        id="S02", name="Liquidation flush reversal", family="liquidations",
+        reason="A one-hour candle of 3+ ATR on 3x normal volume that closes near its extreme is usually forced "
+               "selling (liquidations, stop cascades), which pushes price past fair value for a short time.",
+        who_pays="Liquidated and stopped-out traders who must sell (or buy) at any price.",
+        checkable="Bars that move 3+ ATR on 3x volume and close in the outer 30% of their range "
+                  "retrace part of the move within 24h more often than random bars do.",
+        kill_if="Forward 24h returns after flushes match random entries, or continuation beats reversal.",
+        regimes=("volatile", "range"), style="intraday", needs=(),
+        grid={"move_atr": [2.5, 3.0, 3.5], "vol_mult": [2.0, 3.0], "target_r": [1.5, 2.0]},
+        defaults={"move_atr": 3.0, "vol_mult": 3.0, "target_r": 1.5}, fit_feature="vol_ratio"),
+    SqueezeBreakout(
+        id="S03", name="Volatility squeeze breakout", family="volatility",
+        reason="Long low-volatility ranges collect short-volatility positions and tight stops just outside the "
+               "range; a break triggers those stops and pulls in momentum traders.",
+        who_pays="Range sellers and short-volatility positions stopped out when the range breaks.",
+        checkable="Breakouts that follow a bottom-decile Bollinger bandwidth travel further in the breakout "
+                  "direction over 72h than breakouts without a squeeze.",
+        kill_if="Squeeze breakouts fail back into the range as often as non-squeeze breakouts.",
+        regimes=("range",), style="intraday", needs=(),
+        grid={"q": [0.10, 0.20], "stop_atr": [1.5, 2.0], "target_r": [2.0, 3.0]},
+        defaults={"q": 0.10, "stop_atr": 1.5, "target_r": 2.0}, fit_feature="bw_pct"),
+    TrendPullback(
+        id="S04", name="Trend pullback continuation", family="momentum",
+        reason="In a confirmed daily trend, dips to the hourly moving average are bought (or rallies sold) by "
+               "slower money that under-reacts to the trend.",
+        who_pays="Counter-trend traders fading strength, and slow capital that adjusts late.",
+        checkable="In daily trend regimes, hourly bars that wick through the EMA and close back on the trend "
+                  "side have better 5-day forward returns in the trend direction than random trend-regime bars.",
+        kill_if="Pullback entries do no better than random entries inside the same trend regime.",
+        regimes=("trend",), style="intraday", needs=(),
+        grid={"ema": [20, 50], "stop_atr": [1.5, 2.5], "target_r": [2.0, 3.0]},
+        defaults={"ema": 50, "stop_atr": 2.5, "target_r": 2.0}, fit_feature="ema_dist"),
+    DonchianTrend(
+        id="S05", name="Daily breakout trend", family="momentum",
+        reason="Time-series momentum: assets breaking multi-week highs keep drifting because information "
+               "spreads slowly and trend followers add as the move extends.",
+        who_pays="Traders who sell strength early and investors who rebalance late.",
+        checkable="Days closing above the prior N-day high have positive average 20-day forward returns "
+                  "net of costs across coins and years.",
+        kill_if="Breakout days show no forward drift versus random days, or the drift lives in one coin only.",
+        regimes=("trend",), style="slow_swing", needs=(),
+        grid={"n": [20, 55], "stop_atr": [2.0, 3.0], "target_r": [2.0, 3.0]},
+        defaults={"n": 20, "stop_atr": 3.0, "target_r": 3.0}, fit_feature="range_ratio_d"),
+    OIDivergence(
+        id="S06", name="Open-interest divergence", family="positioning",
+        reason="A big 24h move while open interest falls is positions closing, not new conviction; once the "
+               "forced closing ends, price tends to give back part of the move.",
+        who_pays="Shorts forced to cover in a squeeze (or longs liquidated in a dump) at bad prices.",
+        checkable="24h moves beyond 2 standard deviations with OI down 3%+ mean-revert over the next 48h "
+                  "more often than similar moves with OI rising.",
+        kill_if="Reversal rates are the same whether OI fell or rose during the move.",
+        regimes=("range", "volatile", "trend"), style="intraday", needs=("oi",),
+        grid={"ret_z": [1.5, 2.0], "oi_thr": [0.03, 0.06], "target_r": [1.5, 2.0]},
+        defaults={"ret_z": 2.0, "oi_thr": 0.03, "target_r": 1.5}, fit_feature="oi_chg24"),
+]
+
+BY_ID = {s.id: s for s in LIBRARY}

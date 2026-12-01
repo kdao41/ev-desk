@@ -1,0 +1,25 @@
+name: tests
+
+# Runs the mechanics tests (fills, stops, kill switch, crash restart, no lookahead) when code changes.
+on:
+  push:
+    paths:
+      - "bot/desk/**"
+      - "bot/tests/**"
+      - "bot/config.yaml"
+  workflow_dispatch:
+
+jobs:
+  pytest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: bot/requirements.txt
+      - run: pip install -r bot/requirements.txt
+      - working-directory: bot
+        run: python -m pytest -q tests

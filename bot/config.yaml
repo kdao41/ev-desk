@@ -1,0 +1,128 @@
+# EV Desk configuration. Every [BRACKETED] value from the setup prompt lives here.
+# Changing anything in this file is a rule change: Kevin edits it himself (that is the approval).
+
+lab_name: EV Desk
+mode: PAPER                 # the bot refuses to start with anything else
+timezone: America/Chicago   # Kevin's time zone; all stored data stays in UTC
+
+# Markets the paper bot may trade (section 1). Adding one is a new market: ask first.
+universe:
+  - {symbol: BTC, binance: BTCUSDT, coinbase: BTC-USD}
+  - {symbol: ETH, binance: ETHUSDT, coinbase: ETH-USD}
+
+# Extra coins used only for the robustness gate (never traded). Delisted coins are kept on
+# purpose: testing only today's survivors inflates every result (section 5, rule 2).
+robustness_coins:
+  - {symbol: SOL, binance: SOLUSDT, coinbase: SOL-USD}
+  - {symbol: XRP, binance: XRPUSDT, coinbase: XRP-USD}
+  - {symbol: DOGE, binance: DOGEUSDT, coinbase: DOGE-USD}
+  - {symbol: LTC, binance: LTCUSDT, coinbase: LTC-USD}
+  - {symbol: LUNA, binance: LUNAUSDT, coinbase: null, delisted: "2022-05-13"}
+  - {symbol: FTT, binance: FTTUSDT, coinbase: null, delisted: "2022-11-15"}
+
+history_start: "2020-01-01"   # 4+ years for research
+
+account:
+  paper_capital: 10000
+  risk_per_trade: 0.01        # [1%]
+  daily_loss_limit: 0.03      # [-3%], UTC day
+  kill_switch_drawdown: 0.15  # [15%] from the paper account's high
+  max_leverage: 1.0           # [2x] ceiling in the prompt; default answer was 1x
+  allow_short: true
+  max_trades_per_day: 3
+  max_setups_per_brief: 3     # [3]
+  max_open_risk: 0.03         # [3%] correlated positions count as one bet
+  correlation_threshold: 0.7
+  correlation_lookback_hours: 720
+  kelly_fraction: 0.25        # [25%] of Kelly, never above risk_per_trade
+  min_order_value_usd: 10
+
+costs:
+  # "Use my real tier. If unknown, assume 0.10% per side on spot and 0.05% on perps."
+  fee_per_side: 0.0005
+  slippage_market: 0.0002     # market and time exits
+  slippage_stop: 0.0005       # stops can fill worse than the stop
+  include_funding: true
+
+execution:
+  signal_delay_bars: 1        # signal on a closed bar, order live from the next bar
+  limit_expiry_bars: 3
+  same_bar_policy: stop_first # if stop and target are both inside one bar, assume the stop
+
+ev:
+  threshold_r: 0.15           # [0.15R] after costs
+  min_analogs: 50             # [50]
+  shrink_prior_n: 50          # pseudo-trades pulling win rate toward the base rate
+  min_score: 8                # "Only setups scoring 8+ go in the brief"
+
+research:
+  daily_variant_budget: 50    # [50]
+  time_budget_minutes: 20    # keeps a private repo inside GitHub Free's 2,000 Actions minutes
+  train_months: 12
+  test_months: 3
+  min_train_trades: 20
+  gates:
+    cost_multiplier: 2.0
+    neighbour_pass_share: 0.70
+    other_coin_pass_share: 0.60
+    phase_min_trades: 10
+    phase_floor_r: -0.25
+    mc_runs: 5000
+    dsr_min: 0.95
+    random_entry_runs: 200
+    random_entry_pctile: 90
+    min_oos_trades: 100
+    min_oos_trades_swing: 50
+  skeptic:
+    late_entry_bars: 2
+    date_shifts_months: [1, 2]
+    param_shift: 0.20
+    remove_best: 5
+
+regime:
+  sma_days: 50
+  slope_lookback_days: 10
+  flat_slope: 0.02            # |SMA change over 10 days| below 2% = flat (range)
+  vol_lookback_days: 30
+  vol_multiple: 1.75          # daily range above 1.75x its 30-day norm = high volatility
+  stable_days_for_fit: 3
+
+events:
+  blackout_before_min: 30     # [30]
+  blackout_after_min: 30      # [30]
+  resume_wait_min: 15         # [15]
+  post_event_size: 0.5
+  two_source_tolerance: 0.003 # Hyperliquid vs Coinbase must agree within 0.3%
+  gap_multiple: 2.0           # assume a release can gap 2x past the stop
+
+monitor:
+  heartbeat_max_age_hours: 2  # [2] minutes in the prompt; hourly runs make 2 hours the honest bar
+  drift_window: 20            # [20]
+  drift_percentile: 5
+
+calibration:
+  buckets: [0.4, 0.5, 0.6, 0.7, 1.01]
+  overconfidence_points: 8    # [8]
+  min_bucket_trades: 30       # [30]
+  closing_hours: [4, 24]      # [4] and [24]
+  edge_decay_weeks: 4         # [4]
+
+learning:
+  min_trades_for_verdict: 30  # [30]
+  cut_after_weeks: 4          # [4]
+  challenger_weeks: 2         # [2]
+  graveyard_days: 30
+
+schedule:                     # local times (America/Chicago)
+  rank: "05:00"
+  morning_brief: "07:00"
+  scans: ["08:00", "20:00"]   # [08:00] and [20:00]
+  afternoon_drift: "15:00"
+  eod: "18:00"
+  research: "21:00"
+  weekly: {weekday: 6, time: "18:00"}   # Sunday [18:00]; Monday = 0
+  monthly: {day: 1, time: "03:00"}
+  big_move_multiple: 3.0      # [3x] the normal hourly range triggers an extra scan
+
+notify:
+  channel: telegram           # telegram if secrets exist; reports/ folder always
