@@ -206,8 +206,8 @@
       "utc": "2027-03-10T13:30:00+00:00"
     }
   ],
-  "generated_local": "2026-12-01 16:11 UTC / Tue Dec 01 10:11 AM CST",
-  "generated_utc": "2026-12-01T16:11:38+00:00",
+  "generated_local": "2026-12-01 16:12 UTC / Tue Dec 01 10:12 AM CST",
+  "generated_utc": "2026-12-01T16:12:19+00:00",
   "lab": "EV Desk",
   "markets": [
     {
@@ -637,7 +637,7 @@
   ],
   "run": {
     "alerts": 0,
-    "duration_s": 288,
+    "duration_s": 1,
     "first_run": "2026-12-01T05:59:47.560091+00:00",
     "health_ok": true,
     "last_tasks": {
@@ -672,13 +672,8 @@
         "weekday": 6
       }
     },
-    "started_utc": "2026-12-01T16:06:51+00:00",
-    "tasks": [
-      "rank",
-      "morning_brief",
-      "scan",
-      "monthly"
-    ]
+    "started_utc": "2026-12-01T16:12:17+00:00",
+    "tasks": []
   },
   "stats": {
     "n_closed": 0

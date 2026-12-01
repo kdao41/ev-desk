@@ -3514,3 +3514,8 @@ downloaded_utc,source,dataset,symbol,range,rows,status,url
 2026-12-01T16:11:33+00:00,hyperliquid,fundingHistory,BTC,2026-12-01..2026-12-01,12,ok,https://api.hyperliquid.xyz/info
 2026-12-01T16:11:33+00:00,hyperliquid,candleSnapshot 1h,ETH,2026-12-01 03:00..2026-12-01 15:00,13,ok,https://api.hyperliquid.xyz/info
 2026-12-01T16:11:33+00:00,hyperliquid,fundingHistory,ETH,2026-12-01..2026-12-01,12,ok,https://api.hyperliquid.xyz/info
+2026-12-01T16:12:18+00:00,hyperliquid,metaAndAssetCtxs,BTC+ETH,2026-12-01 16:12,2,ok,https://api.hyperliquid.xyz/info
+2026-12-01T16:12:18+00:00,hyperliquid,candleSnapshot 1h,BTC,2026-12-01 12:00..2026-12-01 15:00,4,ok,https://api.hyperliquid.xyz/info
+2026-12-01T16:12:18+00:00,hyperliquid,fundingHistory,BTC,2026-12-01..2026-12-01,3,ok,https://api.hyperliquid.xyz/info
+2026-12-01T16:12:18+00:00,hyperliquid,candleSnapshot 1h,ETH,2026-12-01 12:00..2026-12-01 15:00,4,ok,https://api.hyperliquid.xyz/info
+2026-12-01T16:12:19+00:00,hyperliquid,fundingHistory,ETH,2026-12-01..2026-12-01,3,ok,https://api.hyperliquid.xyz/info
