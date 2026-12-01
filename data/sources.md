@@ -3583,3 +3583,32 @@ All timestamps are UTC.
 | 2026-12-01T17:11:18+00:00 | hyperliquid | fundingHistory | ETC | 2026-12-01..2026-12-01 | 4 | ok | https://api.hyperliquid.xyz/info |
 | 2026-12-01T17:11:18+00:00 | hyperliquid | candleSnapshot 1h | ATOM | 2026-12-01 12:00..2026-12-01 16:00 | 5 | ok | https://api.hyperliquid.xyz/info |
 | 2026-12-01T17:11:18+00:00 | hyperliquid | fundingHistory | ATOM | 2026-12-01..2026-12-01 | 4 | ok | https://api.hyperliquid.xyz/info |
+| 2026-12-01T18:09:55+00:00 | binance-archive | um metrics (OI, hourly last) | BTCUSDT | 2026-01-09..2026-11-04 | 7200 | ok sha256 | https://data.binance.vision/data/futures/um/daily/metrics/BTCUSDT/ |
+| 2026-12-01T18:11:27+00:00 | binance-archive | um metrics (OI, hourly last) | ETHUSDT | 2025-09-01..2026-02-16 | 4056 | ok sha256 | https://data.binance.vision/data/futures/um/daily/metrics/ETHUSDT/ |
+| 2026-12-01T18:11:27+00:00 | hyperliquid | metaAndAssetCtxs | BTC+ETH+SOL+XRP+DOGE+ADA+LINK+LTC+AVAX+DOT+BCH+ETC+ATOM | 2026-12-01 18:11 | 13 | ok | https://api.hyperliquid.xyz/info |
+| 2026-12-01T18:11:27+00:00 | hyperliquid | candleSnapshot 1h | BTC | 2026-12-01 13:00..2026-12-01 17:00 | 5 | ok | https://api.hyperliquid.xyz/info |
+| 2026-12-01T18:11:28+00:00 | hyperliquid | fundingHistory | BTC | 2026-12-01..2026-12-01 | 4 | ok | https://api.hyperliquid.xyz/info |
+| 2026-12-01T18:11:28+00:00 | hyperliquid | candleSnapshot 1h | ETH | 2026-12-01 13:00..2026-12-01 17:00 | 5 | ok | https://api.hyperliquid.xyz/info |
+| 2026-12-01T18:11:28+00:00 | hyperliquid | fundingHistory | ETH | 2026-12-01..2026-12-01 | 4 | ok | https://api.hyperliquid.xyz/info |
+| 2026-12-01T18:11:28+00:00 | hyperliquid | candleSnapshot 1h | SOL | 2026-12-01 13:00..2026-12-01 17:00 | 5 | ok | https://api.hyperliquid.xyz/info |
+| 2026-12-01T18:11:28+00:00 | hyperliquid | fundingHistory | SOL | 2026-12-01..2026-12-01 | 4 | ok | https://api.hyperliquid.xyz/info |
+| 2026-12-01T18:11:29+00:00 | hyperliquid | candleSnapshot 1h | XRP | 2026-12-01 13:00..2026-12-01 17:00 | 5 | ok | https://api.hyperliquid.xyz/info |
+| 2026-12-01T18:11:29+00:00 | hyperliquid | fundingHistory | XRP | 2026-12-01..2026-12-01 | 4 | ok | https://api.hyperliquid.xyz/info |
+| 2026-12-01T18:11:29+00:00 | hyperliquid | candleSnapshot 1h | DOGE | 2026-12-01 13:00..2026-12-01 17:00 | 5 | ok | https://api.hyperliquid.xyz/info |
+| 2026-12-01T18:11:29+00:00 | hyperliquid | fundingHistory | DOGE | 2026-12-01..2026-12-01 | 4 | ok | https://api.hyperliquid.xyz/info |
+| 2026-12-01T18:11:29+00:00 | hyperliquid | candleSnapshot 1h | ADA | 2026-12-01 13:00..2026-12-01 17:00 | 5 | ok | https://api.hyperliquid.xyz/info |
+| 2026-12-01T18:11:29+00:00 | hyperliquid | fundingHistory | ADA | 2026-12-01..2026-12-01 | 4 | ok | https://api.hyperliquid.xyz/info |
+| 2026-12-01T18:11:29+00:00 | hyperliquid | candleSnapshot 1h | LINK | 2026-12-01 13:00..2026-12-01 17:00 | 5 | ok | https://api.hyperliquid.xyz/info |
+| 2026-12-01T18:11:30+00:00 | hyperliquid | fundingHistory | LINK | 2026-12-01..2026-12-01 | 4 | ok | https://api.hyperliquid.xyz/info |
+| 2026-12-01T18:11:30+00:00 | hyperliquid | candleSnapshot 1h | LTC | 2026-12-01 13:00..2026-12-01 17:00 | 5 | ok | https://api.hyperliquid.xyz/info |
+| 2026-12-01T18:11:30+00:00 | hyperliquid | fundingHistory | LTC | 2026-12-01..2026-12-01 | 4 | ok | https://api.hyperliquid.xyz/info |
+| 2026-12-01T18:11:30+00:00 | hyperliquid | candleSnapshot 1h | AVAX | 2026-12-01 13:00..2026-12-01 17:00 | 5 | ok | https://api.hyperliquid.xyz/info |
+| 2026-12-01T18:11:30+00:00 | hyperliquid | fundingHistory | AVAX | 2026-12-01..2026-12-01 | 4 | ok | https://api.hyperliquid.xyz/info |
+| 2026-12-01T18:11:30+00:00 | hyperliquid | candleSnapshot 1h | DOT | 2026-12-01 13:00..2026-12-01 17:00 | 5 | ok | https://api.hyperliquid.xyz/info |
+| 2026-12-01T18:11:31+00:00 | hyperliquid | fundingHistory | DOT | 2026-12-01..2026-12-01 | 4 | ok | https://api.hyperliquid.xyz/info |
+| 2026-12-01T18:11:31+00:00 | hyperliquid | candleSnapshot 1h | BCH | 2026-12-01 13:00..2026-12-01 17:00 | 5 | ok | https://api.hyperliquid.xyz/info |
+| 2026-12-01T18:11:31+00:00 | hyperliquid | fundingHistory | BCH | 2026-12-01..2026-12-01 | 4 | ok | https://api.hyperliquid.xyz/info |
+| 2026-12-01T18:11:31+00:00 | hyperliquid | candleSnapshot 1h | ETC | 2026-12-01 13:00..2026-12-01 17:00 | 5 | ok | https://api.hyperliquid.xyz/info |
+| 2026-12-01T18:11:31+00:00 | hyperliquid | fundingHistory | ETC | 2026-12-01..2026-12-01 | 4 | ok | https://api.hyperliquid.xyz/info |
+| 2026-12-01T18:11:31+00:00 | hyperliquid | candleSnapshot 1h | ATOM | 2026-12-01 13:00..2026-12-01 17:00 | 5 | ok | https://api.hyperliquid.xyz/info |
+| 2026-12-01T18:11:31+00:00 | hyperliquid | fundingHistory | ATOM | 2026-12-01..2026-12-01 | 4 | ok | https://api.hyperliquid.xyz/info |
