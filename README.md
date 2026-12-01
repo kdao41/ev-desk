@@ -8,20 +8,25 @@ setups that still look positive after costs, and checks every week whether its p
 
 ## Turn it on (about 10 minutes)
 
-1. **Repo.** This should be a **private** repo. GitHub Free includes 2,000 Actions minutes a month for
-   private repos; the bot is sized to use roughly 1,500–1,800 (hourly runs plus a 20-minute research
-   night). Public repos have no minute cap, but your research would be public.
+1. **Repo.** This must be a **public** repo. The bot keeps one GitHub Actions job running around the
+   clock (see "How it stays on" below); public repos have no minute cap, while a private repo would use
+   up GitHub Free's 2,000 minutes in about two days. Your research and paper results are public.
 2. **Telegram (for the brief, tickets, alerts and your "yes" replies).**
    * Create a bot with **@BotFather** (`/newbot`) and copy its token.
    * In the repo: **Settings → Secrets and variables → Actions → New repository secret**, name
      `TELEGRAM_BOT_TOKEN`, value = the token. Never put the token in a file: the repo is public.
    * Send your bot one message: `pair <code>`. The code is the first 6 characters of the token's
-     SHA-256 (the selftest run prints the exact message to send). The next hourly run pairs that chat
+     SHA-256 (the selftest run prints the exact message to send). Within a minute the bot pairs that chat
      and confirms in Telegram. The chat ID is stored encrypted with the token, so it isn't public.
      (Setting a `TELEGRAM_CHAT_ID` secret instead also works.)
    * Skip this and everything still lands in `reports/` and each run's summary page.
 3. **Start.** Actions tab → **desk** → **Run workflow** with command `selftest` to check every data
-   source, then run it once with no inputs. After that it runs itself every hour at :07.
+   source, then run it once with no inputs. After that it keeps itself running.
+
+**How it stays on.** GitHub's hourly cron never fired for this new repo, so each run is a ~4.5-hour
+stretch (`bot/loop.sh`): the full desk run at :07 past every hour, Telegram answered every minute in
+between, then it starts the next stretch itself. The cron stays as a backup. To stop everything,
+disable the **desk** workflow (Actions tab → desk → ⋯ → Disable workflow).
 
 The first few runs download 4+ years of history (resumable; about an hour of wall-clock). You get a
 message when it's done, with the source used and the integrity results. The first research night
@@ -50,7 +55,7 @@ can see the paper results; no secrets are ever written to it.
 | approve a restart after the kill switch, or a challenger swap | reply `yes A-0001` in Telegram (or `no A-0001`) — or add the ID under `approve:` in `bot/approvals.yaml` |
 | new strategies | nothing to do: a strategy that passes all 7 gates starts paper trading on its own (your standing yes, `approvals.auto_promote_to_paper` in `bot/config.yaml`) and Telegram tells you |
 | stop a paper strategy | tell Claude, or add it under `pause:` in `bot/approvals.yaml` (e.g. `pause: [S05]`) |
-| see status now | send `status` to the bot (answered on the next hourly run) |
+| see status now | send `status` to the bot (answered within a minute) |
 | change a rule or limit | edit `bot/config.yaml` on GitHub; log it in `learning.md` (one change at a time) |
 | stop everything | Actions → desk → `···` → **Disable workflow** |
 | force a task now | Run workflow with `task` = `scan`, `research`, `morning_brief`, `weekly`, … |

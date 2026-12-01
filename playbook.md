@@ -24,7 +24,7 @@ Changing any of them is a rule change: edit `bot/config.yaml` on GitHub (that ed
 | 6 | Setups per morning | up to 3 |
 | 7 | Leverage and shorting | 1x · shorts allowed |
 | 8 | Experience | experienced quant modeller (walk-forward, CLV, calibration, kill rules); explain crypto market structure, skip statistics basics |
-| 9 | Where it runs | private GitHub repo, GitHub Actions every hour |
+| 9 | Where it runs | public GitHub repo, GitHub Actions: a self-restarting job that runs the desk at :07 every hour |
 | 10 | Real-money venue, if ever | undecided · paper costs use Hyperliquid's real tier-0 schedule (0.045% taker, 0.015% maker); a Coinbase US profile is in the config to verify if that venue is ever chosen |
 
 ## Markets and data (section 5)
@@ -146,7 +146,7 @@ Crypto runs 24/7, so the bot does too.
 
 ## Where this build differs from the prompt, and why
 
-* **Hourly, not streaming.** GitHub Actions wakes the bot hourly. Resting stops, targets and limit
+* **Hourly, not streaming.** The desk runs once an hour at :07 (Telegram is answered every minute in between). Resting stops, targets and limit
   orders are simulated against every closed bar, so nothing is missed between runs; but a *new* signal
   is only acted on if it's from the latest closed bar (a late run skips it rather than back-trading).
   The heartbeat bar is "newest closed bar under 2 hours old", not 2 minutes.

@@ -410,6 +410,27 @@ def run(cfg: dict, force: list[str] | None = None) -> None:
     log_line(f"run end in {time.time() - t0:.0f}s; tasks {due}; alerts {len(alerts)}")
 
 
+def listen(cfg) -> None:
+    """Between hourly runs (every minute): pair Telegram, answer 'status', apply yes/no replies and pauses.
+    No market data, no orders: trading only happens in the hourly run."""
+    try:
+        if notify.pair_if_needed():
+            notify.send("alerts", "Paired: this chat now gets the EV Desk brief, tickets, reports and alerts. "
+                                  "Reply 'yes A-0001' to approve requests, or 'status' any time.\n" + selftest(cfg))
+    except Exception as e:  # noqa: BLE001
+        log_exception("pairing", e)
+    if not notify._tg()[1]:
+        return
+    acct = PaperAccount(cfg)
+    try:
+        msgs = apply_decisions(cfg, acct)
+    except Exception as e:  # noqa: BLE001
+        msgs = ["approvals: " + log_exception("approvals", e)]
+    if msgs:
+        acct.save()
+        notify.send("alerts", "\n".join(msgs))
+
+
 def main(argv: list[str]) -> int:
     cfg = load_config()
     ensure_dirs()
@@ -419,11 +440,13 @@ def main(argv: list[str]) -> int:
         run(cfg, force)
     elif cmd == "selftest":
         print(selftest(cfg))
+    elif cmd == "listen":
+        listen(cfg)
     elif cmd == "backfill":
         print(json.dumps({k: v for k, v in backfill(cfg).items() if k != "reports"}, indent=2))
     elif cmd == "research":
         print(json.dumps(research.night(cfg), indent=2, default=str))
     else:
-        print("usage: python -m desk [run [task...]|selftest|backfill|research]")
+        print("usage: python -m desk [run [task...]|listen|selftest|backfill|research]")
         return 2
     return 0

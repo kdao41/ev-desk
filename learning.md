@@ -17,6 +17,7 @@ See `playbook.md` (mandate, limits, gates, scoring) and `bot/config.yaml` (every
 | 2026-12-01 | Data cleaner keeps extreme candles with real volume; candles re-downloaded | v1 deleted real crash bars (e.g. 2020-03-13), the very events S02 trades | Kevin |
 | 2026-12-01 | Research pool widened to 17 coins incl. delisted MATIC/LUNA/FTT; robustness judged coin by coin and on BTC/ETH alone | 2 coins gave too few trades for honest statistics | Kevin |
 | 2026-12-01 | Standing yes: strategies that pass all 7 gates go straight to paper (`approvals.auto_promote_to_paper: true`); Telegram note instead of a yes/no question; `pause:` list in approvals.yaml | Paper money only; saves a round trip | Kevin |
+| 2026-12-01 | Bot keeps itself running: ~4.5-hour Actions stretches that run the desk at :07 hourly, answer Telegram every minute, then start the next stretch; cron kept as backup | GitHub's cron never fired for the new repo (0 scheduled runs in 10 hours) | Claude (fix) |
 | 2026-12-01 | S00 plain trend-following added as the yardstick in Gate 6; Skeptic attacks marginal limit fills | Most-documented crypto effect is the fair bar | Kevin |
 | 2026-12-01 | Luck check variance = sampling noise across all variants tried | Cross-idea spread made the bar unreachable | Kevin |
 | 2026-12-01 | Readiness bar shown: 100+ paper trades and 90+ days | AI trading contests showed short records are noise | Kevin |

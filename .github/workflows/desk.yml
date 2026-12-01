@@ -1,12 +1,15 @@
 name: desk
 
-# The paper bot. Wakes every hour at :07 (bars close on the hour), does what the clock says,
-# and commits its state, logs and reports back to the repo. Disable this workflow to stop everything.
+# The paper bot. Each run is a ~4.5-hour stretch (bot/loop.sh): the full desk run at :07 past every
+# hour (bars close on the hour), Telegram answered every minute in between, state committed back to
+# the repo. At the end of a stretch the run starts the next one, so the bot doesn't depend on GitHub's
+# cron (which never fired for this new repo). The cron stays as a backup that restarts the chain if it
+# ever stops. Disable this workflow to stop everything.
 on:
   schedule:
     - cron: "7 * * * *"
-  # Changing .github/run-now (e.g. from a Claude session) starts a run immediately.
-  # The bot's own hourly commits never touch it, so this can't loop.
+  # Changing .github/run-now (e.g. from a Claude session) starts a run immediately, or, while a
+  # stretch is running, makes that stretch run early. The bot's own commits never touch it.
   push:
     branches: [main]
     paths: [".github/run-now"]
@@ -20,10 +23,17 @@ on:
         description: "run (default) or selftest"
         required: false
         default: "run"
+      chain:
+        description: "Set by the bot itself when one stretch starts the next (waits for :07 instead of running at once)"
+        required: false
+        default: ""
 
 permissions:
   contents: write
+  actions: write   # lets a stretch start the next one
 
+# One stretch at a time. A run queued while a stretch is going waits; when the stretch starts the
+# next one, the newer queued run replaces any older queued one, so there is never more than one chain.
 concurrency:
   group: desk
   cancel-in-progress: false
@@ -31,10 +41,9 @@ concurrency:
 jobs:
   tick:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 355
     steps:
-      # Always start from the newest commit on main, not the commit that queued this run:
-      # a queued run that checked out an older commit would redo work and then fail to save.
+      # Always start from the newest commit on main, not the commit that queued this run.
       - uses: actions/checkout@v4
         with:
           ref: main
@@ -48,33 +57,29 @@ jobs:
       - name: Install
         run: pip install -r bot/requirements.txt
 
-      - name: Run the desk (MODE PAPER)
+      - name: Self-test only
+        if: ${{ github.event.inputs.command == 'selftest' }}
         working-directory: bot
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
-        run: |
-          if [ "${{ github.event.inputs.command }}" = "selftest" ]; then
-            python -m desk selftest | tee -a "$GITHUB_STEP_SUMMARY"
-          else
-            python -m desk run ${{ github.event.inputs.task }}
-          fi
+        run: python -m desk selftest | tee -a "$GITHUB_STEP_SUMMARY"
 
-      - name: Save state, logs and reports
-        if: always()
+      - name: Run the desk (MODE PAPER), hourly for this stretch
+        if: ${{ github.event.inputs.command != 'selftest' }}
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          TASK: ${{ github.event.inputs.task }}
+          FIRST_RUN: ${{ github.event.inputs.chain == 'yes' && 'wait' || 'now' }}
+          LOOP_MINUTES: "270"
         run: |
           git config user.name "ev-desk-bot"
           git config user.email "ev-desk-bot@users.noreply.github.com"
-          git add -A
-          if git diff --cached --quiet; then
-            echo "nothing to commit"
-            exit 0
-          fi
-          git commit -q -m "desk: $(date -u +%Y-%m-%dT%H:%MZ) [paper]"
-          for i in 1 2 3; do
-            # this run's fresh state wins any conflict on the bot's own files
-            git pull --rebase -X theirs -q origin main && git push -q origin HEAD:main && exit 0
-            git rebase --abort 2>/dev/null || true
-            sleep 5
-          done
-          echo "push failed after 3 tries" && exit 1
+          bash bot/loop.sh
+
+      - name: Start the next stretch
+        if: ${{ !cancelled() && github.event.inputs.command != 'selftest' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run desk.yml --ref main -f chain=yes -R "${{ github.repository }}"

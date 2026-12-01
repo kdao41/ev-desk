@@ -63,12 +63,24 @@ def pair_if_needed() -> str | None:
         return None
     want = f"pair {pair_code(tok)}"
     found = None
+    others: set[int] = set()
     for u in updates:
         st["offset"] = max(st.get("offset", 0), u["update_id"] + 1)
         msg = u.get("message") or {}
         chat = msg.get("chat", {})
-        if chat.get("type") == "private" and str(msg.get("text", "")).strip().lower() == want and chat.get("id", 0) > 0:
-            found = int(chat["id"])
+        if chat.get("type") == "private" and chat.get("id", 0) > 0:
+            if str(msg.get("text", "")).strip().lower() == want:
+                found = int(chat["id"])
+            else:
+                others.add(int(chat["id"]))
+    for cid in others - {found}:
+        # say the bot is alive without revealing the code (anyone can message a bot)
+        try:
+            requests.post(API.format(token=tok, method="sendMessage"), timeout=20,
+                          json={"chat_id": cid, "text": "EV Desk here. This chat isn't paired yet: send the exact "
+                                                        "pairing message Claude gave you ('pair' plus 6 characters)."})
+        except Exception:  # noqa: BLE001
+            pass
     if found:
         st["chat_enc"] = format(found ^ _key(tok), "x")
         st["paired_at"] = now_utc().isoformat(timespec="seconds")
