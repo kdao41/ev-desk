@@ -388,6 +388,13 @@ def run(cfg: dict, force: list[str] | None = None) -> None:
     ev_mod.write_calendar_md(cfg, now)
     sched["last_run"] = now.isoformat()
     write_json(sched_path, sched)
+    try:  # the public dashboard's data (docs/data.json); never holds secrets
+        from . import dashboard
+        dashboard.build(cfg, acct, frames, ctx, h, {"started_utc": now.isoformat(timespec="seconds"),
+                                                    "duration_s": round(time.time() - t0), "tasks": due,
+                                                    "alerts": len(alerts)})
+    except Exception as e:  # noqa: BLE001
+        log_exception("dashboard", e)
     log_line(f"run end in {time.time() - t0:.0f}s; tasks {due}; alerts {len(alerts)}")
 
 

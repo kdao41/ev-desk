@@ -27,6 +27,22 @@ The first few runs download 4+ years of history (resumable; about an hour of wal
 message when it's done, with the source used and the integrity results. The first research night
 then runs at 9:00 p.m. Central.
 
+## Dashboard
+
+A live page of everything the bot is doing: paper equity and drawdown against the kill switch, R per
+trade, the four desks (Scout, Quant, Skeptic, Builder), every strategy against the 7 gates, BTC/ETH
+regimes and funding, open positions and orders, calibration, the latest brief, decisions waiting for
+you, the event calendar, alerts and bot health. The bot rewrites `docs/data.json` at the end of every
+hourly run; the page (`docs/index.html`) refreshes itself every 5 minutes.
+
+To publish it (GitHub Pages needs a public repo on the free plan):
+1. **Settings → General → Danger Zone → Change visibility → Public.**
+2. **Settings → Pages → Build and deployment → Source: Deploy from a branch → Branch `main`, folder
+   `/docs` → Save.**
+
+It appears at `https://<your-username>.github.io/ev-desk/` within a few minutes. Anyone with the link
+can see the paper results; no secrets are ever written to it.
+
 ## Talking to it
 
 | you want to | do this |
