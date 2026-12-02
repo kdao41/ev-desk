@@ -59,7 +59,7 @@ def queue(cfg: dict, btc_regime: str) -> list:
         rec = st.get(s.id, {"status": "research"})
         status = rec.get("status", "research")
         last = rec.get("last_tested")
-        if status in ("paper", "challenger", "approval_pending", "paused", "demoted"):
+        if status in ("paper", "challenger", "approval_pending", "paused", "demoted", "permutation"):
             continue  # champions are re-run monthly; paused/demoted wait for a human
         if last and rec.get("engine_version", 1) < ENGINE_VERSION:
             q_new.append(s)  # judged by an older engine: that verdict doesn't stand, test again
@@ -218,10 +218,14 @@ def night(cfg: dict) -> dict:
                          "dsr": (res.get("dsr") or {}).get("dsr", 0)}
         if res["passed"]:
             tally["survived"] += 1
-            book.set_status(strat.id, "survivor", backtest_id=run_id, params=res["modal_params"],
-                            ev_stats=res["ev_stats"], gates_summary=gates_summary, passed_all=True,
-                            engine_version=ENGINE_VERSION,
-                            last_tested=now_utc().isoformat(), note=f"passed 7 gates + Skeptic ({run_id})")
+            perm = (cfg["research"].get("permutation") or {}).get("enabled", False)
+            book.set_status(strat.id, "permutation" if perm else "survivor", backtest_id=run_id,
+                            params=res["modal_params"], ev_stats=res["ev_stats"], gates_summary=gates_summary,
+                            passed_all=True, engine_version=ENGINE_VERSION, last_tested=now_utc().isoformat(),
+                            note=f"passed 7 gates + Skeptic ({run_id})" + ("; permutation test next" if perm else ""))
+            if perm:
+                from .permutation import request
+                request(strat.id, run_id, cfg)
         else:
             tally["killed"] += 1
             tally["reasons"].append(res["failed_at"])

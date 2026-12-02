@@ -87,7 +87,7 @@ rules the backtest assumed.
 5. The order goes live one bar later. Limits fill only when price trades through them. Stops fill at
    the next available price, which can be worse than the stop.
 
-## The 7 gates (section 6) as coded
+## The 7 gates (section 6) as coded, plus gate 8
 
 | gate | test | pass bar |
 |---|---|---|
@@ -102,6 +102,14 @@ rules the backtest assumed.
 **Skeptic** (after the gates): double fees, limit orders needing 3x the trade-through to fill (fills that
 only just happen are the ones adverse selection makes worst), entries one bar late, walk-forward dates
 shifted 1 and 2 months, parameters moved ±20%, best 5 trades removed. Any one failing kills the idea.
+
+**Gate 8, permutation (after the Skeptic, added 2026-12-02):** Timothy Masters' test. Each coin's history
+is shuffled bar by bar (bar shapes and gaps shuffled separately; same start, end and distribution of
+moves, every time pattern destroyed) and the whole grid is re-tuned on it, 200 times: pass if p < 1%.
+Then the first 12-month training window is kept, the rest shuffled, and the full walk-forward re-run,
+200 times: pass if p < 1%. p = (shuffles at least as good as the real result + 1) / (shuffles + 1).
+It runs in the idle minutes between hourly runs and stops as soon as the answer is clear. A strategy
+waiting for it shows as "Final luck test"; only a pass makes it a survivor.
 
 **Fills:** limit entries and take-profit targets fill only when price trades 3 bps through them and pay
 the maker fee; market entries, stops and time exits pay the taker fee plus slippage.

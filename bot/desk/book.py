@@ -11,7 +11,7 @@ import yaml
 
 from .core import log_event, now_utc, paths, read_json, write_json
 
-STATUSES = ("research", "killed", "survivor", "approval_pending", "paper", "challenger", "paused", "demoted")
+STATUSES = ("research", "killed", "permutation", "survivor", "approval_pending", "paper", "challenger", "paused", "demoted")
 
 
 def strategies_state() -> dict:

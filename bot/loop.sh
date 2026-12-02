@@ -50,6 +50,13 @@ while :; do
     sleep 60
     (cd bot && timeout 120 python -m desk listen) || true
     save || true
+    # Gate 8 permutation work (only when a strategy is waiting for it), in chunks that end before :05
+    left=$(( next - $(date +%s) - 150 ))
+    if [ "$left" -gt 120 ] && [ -f bot/state/permutation_jobs.json ] && grep -q '"pending"' bot/state/permutation_jobs.json; then
+      chunk=$(( left < 420 ? left : 420 ))
+      (cd bot && timeout $(( chunk + 300 )) python -m desk deep "$chunk") || true
+      save || true
+    fi
     if git fetch -q origin main 2>/dev/null && [ "$(runnow FETCH_HEAD)" != "$LAST_RUNNOW" ]; then
       echo "run-now changed: running early"
       break

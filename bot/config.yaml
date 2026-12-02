@@ -85,6 +85,16 @@ ev:
 research:
   daily_variant_budget: 50    # [50]
   time_budget_minutes: 20    # keeps a private repo inside GitHub Free's 2,000 Actions minutes
+  # Gate 8 (Masters' permutation tests), only for strategies that pass gates 1-7 and the Skeptic.
+  # Runs in chunks between hourly desk runs; stops early once the answer is clear.
+  permutation:
+    enabled: true
+    in_sample_runs: 200       # shuffled histories, full grid re-tuned on each
+    in_sample_p: 0.01         # [1%] pass if (shuffles >= real + 1) / (runs + 1) is below this
+    walk_forward_runs: 200    # first training window kept, the rest shuffled, full walk-forward
+    walk_forward_p: 0.01      # [1%] our out-of-sample spans 2+ years
+    chunk_seconds: 420        # longest single stretch of work between Telegram checks
+    workers: 0                # 0 = every CPU core
   train_months: 12
   test_months: 3
   min_train_trades: 20

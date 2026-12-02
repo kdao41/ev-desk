@@ -466,6 +466,12 @@ def main(argv: list[str]) -> int:
         print(selftest(cfg))
     elif cmd == "listen":
         listen(cfg)
+    elif cmd == "deep":  # permutation-test work between hourly runs; exit 3 = more work remains
+        from .permutation import pending, step
+        if not pending():
+            return 0
+        budget = float(argv[2]) if len(argv) > 2 else float(cfg["research"]["permutation"]["chunk_seconds"])
+        return 3 if step(cfg, budget) else 0
     elif cmd == "backfill":
         print(json.dumps({k: v for k, v in backfill(cfg).items() if k != "reports"}, indent=2))
     elif cmd == "research":
