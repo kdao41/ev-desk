@@ -50,6 +50,9 @@ def live_frames(cfg) -> dict:
     return fr
 
 
+RUN_NOW_BUDGET: dict = {}
+
+
 def run_now_tasks() -> list[str]:
     """A push to .github/run-now that says e.g. "task: research" forces that task once."""
     import hashlib
@@ -59,6 +62,9 @@ def run_now_tasks() -> list[str]:
     asked = [t for t in re.findall(r"task[:=]\s*([a-z_]+)", txt) if t in TASK_ORDER]
     if not asked:
         return []
+    b = re.search(r"budget[:=]\s*(\d+)", txt)
+    if b:  # one-off: every variant still counts toward the deflated-Sharpe trial total
+        RUN_NOW_BUDGET["value"] = min(int(b.group(1)), 150)
     key = hashlib.sha1(txt.encode()).hexdigest()[:12]
     p = paths().state / "run_now.json"
     if read_json(p, {}).get("done") == key:
@@ -374,6 +380,9 @@ def run(cfg: dict, force: list[str] | None = None) -> None:
     write_json(paths().state / "tickets.json", tk[-50:])
     # 6. the 24-hour rhythm
     force = list(force or []) + run_now_tasks()
+    if RUN_NOW_BUDGET.get("value"):
+        cfg = {**cfg, "research": {**cfg["research"], "daily_variant_budget": RUN_NOW_BUDGET.pop("value")}}
+        log_line(f"variant budget for this run: {cfg['research']['daily_variant_budget']} (run-now request)")
     due = due_tasks(cfg, sched, now) + [t for t in force if t in TASK_ORDER]
     big = [s for s, df in frames.items() if len(df) and float(df["range_ratio_1h"].iloc[-1] or 0) >= cfg["schedule"]["big_move_multiple"]]
     last_scan = sched["last"].get("scan")
