@@ -27,3 +27,8 @@ See `playbook.md` (mandate, limits, gates, scoring) and `bot/config.yaml` (every
 
 Daily reviews (best and worst trade, paper versus expected R, one lesson) and weekly reviews are
 appended below by the bot.
+
+### Daily review 2026-12-01
+
+- No closed paper trades.
+- Lesson: No trade is a valid result: nothing cleared score 8+ and +0.15R after costs. (auto)
