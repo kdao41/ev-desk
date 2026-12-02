@@ -76,3 +76,16 @@ def test_cleaner_keeps_real_crashes_and_drops_thin_spikes():
     assert idx[200] in cleaned.index          # real volume behind it: kept
     assert idx[300] not in cleaned.index      # no volume behind it: bad print
     assert rep["extremes_kept_high_volume"] >= 1
+
+
+def test_test_budget_resets_per_research_night(tmp_path, monkeypatch):
+    # 40 variants run by hand at 00:17 Chicago on Dec 1 must not eat the 9 p.m. Dec 1 research night
+    import pandas as pd
+    from desk import gates
+    monkeypatch.setattr(gates, "read_registry", lambda: pd.DataFrame({
+        "time_utc": ["2026-12-01T06:17:28+00:00"] * 40, "date_local": ["2026-12-01"] * 40}))
+    cfg = {"timezone": "America/Chicago"}
+    monkeypatch.setattr(gates, "now_utc", lambda: pd.Timestamp("2026-12-02T03:07:00Z").to_pydatetime())
+    assert gates.variants_used_today(cfg) == 0
+    monkeypatch.setattr(gates, "now_utc", lambda: pd.Timestamp("2026-12-01T07:00:00Z").to_pydatetime())
+    assert gates.variants_used_today(cfg) == 40      # same night, an hour later

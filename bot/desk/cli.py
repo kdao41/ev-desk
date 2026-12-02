@@ -50,6 +50,23 @@ def live_frames(cfg) -> dict:
     return fr
 
 
+def run_now_tasks() -> list[str]:
+    """A push to .github/run-now that says e.g. "task: research" forces that task once."""
+    import hashlib
+    import re
+    f = paths().root / ".github" / "run-now"
+    txt = f.read_text() if f.exists() else ""
+    asked = [t for t in re.findall(r"task[:=]\s*([a-z_]+)", txt) if t in TASK_ORDER]
+    if not asked:
+        return []
+    key = hashlib.sha1(txt.encode()).hexdigest()[:12]
+    p = paths().state / "run_now.json"
+    if read_json(p, {}).get("done") == key:
+        return []
+    write_json(p, {"done": key, "tasks": asked, "at": now_utc().isoformat(timespec="seconds")})
+    return asked
+
+
 def due_tasks(cfg: dict, sched: dict, now: datetime) -> list[str]:
     tz = local_tz(cfg)
     loc = now.astimezone(tz)
@@ -356,7 +373,8 @@ def run(cfg: dict, force: list[str] | None = None) -> None:
         tk.append({**json.loads(json.dumps(item, default=str)), "placed": now.isoformat()})
     write_json(paths().state / "tickets.json", tk[-50:])
     # 6. the 24-hour rhythm
-    due = due_tasks(cfg, sched, now) + [t for t in (force or []) if t in TASK_ORDER]
+    force = list(force or []) + run_now_tasks()
+    due = due_tasks(cfg, sched, now) + [t for t in force if t in TASK_ORDER]
     big = [s for s, df in frames.items() if len(df) and float(df["range_ratio_1h"].iloc[-1] or 0) >= cfg["schedule"]["big_move_multiple"]]
     last_scan = sched["last"].get("scan")
     if big and "scan" not in due and (not last_scan or now - pd.Timestamp(last_scan).to_pydatetime() > timedelta(hours=3)):

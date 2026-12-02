@@ -47,8 +47,12 @@ def variants_used_today(cfg: dict) -> int:
     reg = read_registry()
     if reg.empty:
         return 0
-    today = now_utc().astimezone(local_tz(cfg)).date().isoformat()
-    return int((reg["date_local"].astype(str) == today).sum())
+    # A "research day" runs noon to noon local, so the 9 p.m. night and anything run by hand after
+    # midnight share one budget, and a manual run the night before doesn't eat tonight's.
+    tz = local_tz(cfg)
+    night = lambda t: (t.astimezone(tz) - pd.Timedelta(hours=12)).date()  # noqa: E731
+    when = pd.to_datetime(reg["time_utc"], utc=True, errors="coerce")
+    return int((when.map(lambda t: night(t) if pd.notna(t) else None) == night(pd.Timestamp(now_utc()))).sum())
 
 
 def trial_stats() -> tuple[int, float]:
