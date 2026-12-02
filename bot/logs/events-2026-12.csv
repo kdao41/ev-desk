@@ -6,3 +6,7 @@ time_utc,mode,kind,symbol,strategy,ref,detail
 2026-12-01T16:06:51+00:00,PAPER,telegram_paired,,,,chat paired (ID stored encrypted)
 2026-12-01T16:30:40+00:00,PAPER,error,,,,"telegram poll failed: ConnectionError(ProtocolError('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer')))"
 2026-12-02T01:12:40+00:00,PAPER,error,,,,"telegram poll failed: ReadTimeout(ReadTimeoutError(""HTTPSConnectionPool(host='api.telegram.org', port=443): Read timed out. (read timeout=20)""))"
+2026-12-02T06:48:58+00:00,PAPER,status,,S00,,research -> killed failed 5. Luck check (BT-20261202-S00-1)
+2026-12-02T06:49:31+00:00,PAPER,status,,S01,,killed -> killed failed 2. Costs (BT-20261202-S01-1)
+2026-12-02T06:50:02+00:00,PAPER,status,,S02,,killed -> killed failed 2. Costs (BT-20261202-S02-1)
+2026-12-02T06:51:06+00:00,PAPER,status,,S03,,killed -> killed failed 2. Costs (BT-20261202-S03-1)

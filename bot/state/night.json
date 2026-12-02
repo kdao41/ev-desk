@@ -1,15 +1,11 @@
 {
-  "date": "2026-12-02T03:07:15.693617+00:00",
+  "date": "2026-12-02T06:51:06.561275+00:00",
   "deferred": [
-    "S00 (variant budget: 40/50 used, needs ~12)",
-    "S01 (variant budget: 40/50 used, needs ~20)",
-    "S02 (variant budget: 40/50 used, needs ~20)",
-    "S03 (variant budget: 40/50 used, needs ~16)",
-    "S04 (variant budget: 40/50 used, needs ~16)",
-    "S05 (variant budget: 40/50 used, needs ~16)",
+    "S04 (variant budget: 36/50 used, needs ~16)",
+    "S05 (variant budget: 36/50 used, needs ~16)",
     "S06 (waiting for data: oi)"
   ],
-  "killed": 0,
+  "killed": 4,
   "pool": [
     "ADA",
     "ATOM",
@@ -29,9 +25,20 @@
     "SOL",
     "XRP"
   ],
-  "reasons": [],
-  "runs": [],
+  "reasons": [
+    "5. Luck check",
+    "2. Costs",
+    "2. Costs",
+    "2. Costs"
+  ],
+  "runs": [
+    "BT-20261202-S00-1",
+    "BT-20261202-S01-1",
+    "BT-20261202-S02-1",
+    "BT-20261202-S03-1"
+  ],
   "survived": 0,
-  "tested": 0,
-  "variants_used_today": 40
+  "tested": 4,
+  "top_reason": "2. Costs",
+  "variants_used_today": 36
 }

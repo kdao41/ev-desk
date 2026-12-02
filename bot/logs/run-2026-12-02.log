@@ -14,3 +14,6 @@ MODE: PAPER
 2026-12-02T05:07:22+00:00 run end in 11s; tasks []; alerts 0
 2026-12-02T06:07:34+00:00 run start (MODE: PAPER) force=[]
 2026-12-02T06:07:45+00:00 run end in 11s; tasks []; alerts 0
+2026-12-02T06:47:35+00:00 run start (MODE: PAPER) force=[]
+2026-12-02T06:51:06+00:00 research night: {'tested': 4, 'survived': 0, 'killed': 4, 'reasons': ['5. Luck check', '2. Costs', '2. Costs', '2. Costs'], 'runs': ['BT-20261202-S00-1', 'BT-20261202-S01-1', 'BT-20261202-S02-1', 'BT-20261202-S03-1'], 'deferred': ['S04 (variant budget: 36/50 used, needs ~16)', 'S05 (variant budget: 36/50 used, needs ~16)', 'S06 (waiting for data: oi)'], 'pool': ['ADA', 'ATOM', 'AVAX', 'BCH', 'BNB', 'BTC', 'DOGE', 'DOT', 'ETC', 'ETH', 'FTT', 'LINK', 'LTC', 'LUNA', 'MATIC', 'SOL', 'XRP'], 'top_reason': '2. Costs'}
+2026-12-02T06:51:06+00:00 run end in 211s; tasks ['research']; alerts 0

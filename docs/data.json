@@ -22,6 +22,30 @@
   },
   "alerts": [
     {
+      "detail": "killed -> killed failed 2. Costs (BT-20261202-S03-1)",
+      "kind": "status",
+      "strategy": "S03",
+      "time_utc": "2026-12-02T06:51:06+00:00"
+    },
+    {
+      "detail": "killed -> killed failed 2. Costs (BT-20261202-S02-1)",
+      "kind": "status",
+      "strategy": "S02",
+      "time_utc": "2026-12-02T06:50:02+00:00"
+    },
+    {
+      "detail": "killed -> killed failed 2. Costs (BT-20261202-S01-1)",
+      "kind": "status",
+      "strategy": "S01",
+      "time_utc": "2026-12-02T06:49:31+00:00"
+    },
+    {
+      "detail": "research -> killed failed 5. Luck check (BT-20261202-S00-1)",
+      "kind": "status",
+      "strategy": "S00",
+      "time_utc": "2026-12-02T06:48:58+00:00"
+    },
+    {
       "detail": "telegram poll failed: ReadTimeout(ReadTimeoutError(\"HTTPSConnectionPool(host='api.telegram.org', port=443): Read timed out. (read timeout=20)\"))",
       "kind": "error",
       "strategy": "",
@@ -268,44 +292,44 @@
   },
   "events": [
     {
-      "hours": 180.9,
+      "hours": 180.1,
       "local": "Wed Dec 09, 01:00 PM CST",
       "name": "FOMC statement",
       "utc": "2026-12-09T19:00:00+00:00"
     },
     {
-      "hours": 199.4,
+      "hours": 198.6,
       "local": "Thu Dec 10, 07:30 AM CST",
       "name": "CPI (Nov 2026 data)",
       "utc": "2026-12-10T13:30:00+00:00"
     },
     {
-      "hours": 1015.4,
+      "hours": 1014.6,
       "local": "Wed Jan 13, 07:30 AM CST",
       "name": "CPI (Dec 2026 data)",
       "utc": "2027-01-13T13:30:00+00:00"
     },
     {
-      "hours": 1356.9,
+      "hours": 1356.1,
       "local": "Wed Jan 27, 01:00 PM CST",
       "name": "FOMC statement (tentative)",
       "utc": "2027-01-27T19:00:00+00:00"
     },
     {
-      "hours": 1711.4,
+      "hours": 1710.6,
       "local": "Thu Feb 11, 07:30 AM CST",
       "name": "CPI (Jan 2027 data)",
       "utc": "2027-02-11T13:30:00+00:00"
     },
     {
-      "hours": 2359.4,
+      "hours": 2358.6,
       "local": "Wed Mar 10, 07:30 AM CST",
       "name": "CPI (Feb 2027 data)",
       "utc": "2027-03-10T13:30:00+00:00"
     }
   ],
-  "generated_local": "2026-12-02 06:07 UTC / Wed Dec 02 12:07 AM CST",
-  "generated_utc": "2026-12-02T06:07:45+00:00",
+  "generated_local": "2026-12-02 06:51 UTC / Wed Dec 02 12:51 AM CST",
+  "generated_utc": "2026-12-02T06:51:06+00:00",
   "lab": "EV Desk",
   "markets": [
     {
@@ -2739,26 +2763,27 @@
   },
   "research": {
     "budget": 50,
-    "distinct_variants": 40,
+    "distinct_variants": 44,
     "night": {
-      "date": "2026-12-02T03:07:15.693617+00:00",
+      "date": "2026-12-02T06:51:06.561275+00:00",
       "deferred": [
-        "S00 (variant budget: 40/50 used, needs ~12)",
-        "S01 (variant budget: 40/50 used, needs ~20)",
-        "S02 (variant budget: 40/50 used, needs ~20)",
-        "S03 (variant budget: 40/50 used, needs ~16)",
-        "S04 (variant budget: 40/50 used, needs ~16)",
-        "S05 (variant budget: 40/50 used, needs ~16)",
+        "S04 (variant budget: 36/50 used, needs ~16)",
+        "S05 (variant budget: 36/50 used, needs ~16)",
         "S06 (waiting for data: oi)"
       ],
-      "killed": 0,
+      "killed": 4,
       "note": null,
-      "runs": [],
+      "runs": [
+        "BT-20261202-S00-1",
+        "BT-20261202-S01-1",
+        "BT-20261202-S02-1",
+        "BT-20261202-S03-1"
+      ],
       "survived": 0,
-      "tested": 0,
-      "top_reason": null
+      "tested": 4,
+      "top_reason": "2. Costs"
     },
-    "variants_today": 0
+    "variants_today": 36
   },
   "research_pool": [
     "BTC",
@@ -2781,7 +2806,7 @@
   ],
   "run": {
     "alerts": 0,
-    "duration_s": 11,
+    "duration_s": 211,
     "first_run": "2026-12-01T05:59:47.560091+00:00",
     "health_ok": true,
     "last_tasks": {
@@ -2790,7 +2815,7 @@
       "monthly": "2026-12-01T16:06:51.061753+00:00",
       "morning_brief": "2026-12-01T16:06:51.061753+00:00",
       "rank": "2026-12-01T16:06:51.061753+00:00",
-      "research": "2026-12-02T03:07:03.420026+00:00",
+      "research": "2026-12-02T06:47:35.180260+00:00",
       "scan": "2026-12-02T02:07:43.755622+00:00",
       "weekly": "2026-12-01T05:59:47.560091+00:00"
     },
@@ -2816,54 +2841,87 @@
         "weekday": 6
       }
     },
-    "started_utc": "2026-12-02T06:07:34+00:00",
-    "tasks": []
+    "started_utc": "2026-12-02T06:47:35+00:00",
+    "tasks": [
+      "research"
+    ]
   },
   "stats": {
     "n_closed": 0
   },
   "strategies": [
     {
-      "backtest_id": null,
+      "backtest_id": "BT-20261202-S00-1",
+      "dd95": 0.3098,
+      "dsr": 0.0,
       "ev_mean_r": null,
+      "failed_at": "5. Luck check",
       "family": "yardstick",
+      "gate_detail": {
+        "1. Reason": "reason, losing side, checkable prediction and kill rule written before testing",
+        "2. Costs": "OOS mean +0.024R at 1x costs, +0.005R at 2.0x (avg cost 0.015R/trade: fees 0.006, slippage 0.005, funding +0.005; venue hyperliquid)",
+        "3. Out of sample": "14 walk-forward windows (train 12m, test 3m) on 17 coins. Combined OOS +46.5R over 1960 trades; 9/14 test windows positive",
+        "4. Robustness": "neighbours positive 100% (2 tested); coins positive 73% of 15 with 20+ trades; traded coins (BTC+ETH+SOL+XRP+DOGE+ADA+LINK+LTC+AVAX+DOT+BCH+ETC+ATOM) +0.026R over 1771 trades; phases {\"bull\": 0.105, \"bear\": 0.014, \"chop\": -0.017}; years {\"2",
+        "5. Luck check": "worst-5% shuffled drawdown 31.0% of account on the traded coins (limit 15%); deflated Sharpe probability 0.000 after 44 variants tried (need 0.95)",
+        "6. Baseline": "OOS mean +0.024R vs random-entry 90th pct +0.099R; annual Sharpe 0.55 vs buy & hold 0.41",
+        "7. Sample": "1960 out-of-sample trades (need 50); 1771 on the traded coins (need 30)"
+      },
+      "gates": {
+        "1. Reason": true,
+        "2. Costs": true,
+        "3. Out of sample": true,
+        "4. Robustness": true,
+        "5. Luck check": false,
+        "6. Baseline": false,
+        "7. Sample": true
+      },
       "id": "S00",
-      "last_change": null,
+      "last_change": {
+        "from": "research",
+        "note": "failed 5. Luck check (BT-20261202-S00-1)",
+        "time": "2026-12-02T06:48:58+00:00",
+        "to": "killed"
+      },
       "name": "Plain trend-following (yardstick)",
       "needs": [],
+      "oos_mean_r": 0.0237,
+      "oos_total_r": 46.55,
+      "oos_trades": 1960,
       "paper_avg_r": null,
       "paper_n": 0,
+      "passed": false,
       "regimes": [
         "trend",
         "range",
         "volatile",
         "unknown"
       ],
-      "status": "research",
+      "skeptic": {},
+      "status": "killed",
       "style": "slow_swing",
       "trades_per_month": null,
       "who_pays": "Slow money and late rebalancers who buy after rises and sell after falls."
     },
     {
-      "backtest_id": "BT-20261201-S01-1",
-      "dd95": 0.2494,
-      "dsr": 0.1819,
+      "backtest_id": "BT-20261202-S01-1",
+      "dd95": 0.3613,
+      "dsr": 0.0154,
       "ev_mean_r": null,
       "failed_at": "2. Costs",
       "family": "funding",
       "gate_detail": {
         "1. Reason": "reason, losing side, checkable prediction and kill rule written before testing",
-        "2. Costs": "OOS mean -0.000R at 1x costs, -0.089R at 2.0x (avg cost 0.083R/trade: fees 0.064, slippage 0.022, funding -0.004)",
-        "3. Out of sample": "23 walk-forward windows (train 12m, test 3m). Combined OOS -0.0R over 147 trades; 8/19 test windows positive",
-        "4. Robustness": "neighbours positive 33% (3 tested); other coins positive 0% {\"SOL\": -0.031, \"XRP\": -0.136, \"DOGE\": -0.239, \"LTC\": -0.095}; phases {\"chop\": -0.019}; years {\"2022\": 0.275, \"2023\": -0.077, \"2024\": -0.063, \"2025\": -0.085, \"2026\": 0.271}",
-        "5. Luck check": "worst-5% shuffled drawdown 24.9% of account (limit 15%); deflated Sharpe probability 0.182 after 12 variants tried (need 0.95)",
-        "6. Baseline": "OOS mean -0.000R vs random-entry 90th pct -0.061R; annual Sharpe -0.00 vs buy & hold 0.46",
-        "7. Sample": "147 out-of-sample trades (need 100)"
+        "2. Costs": "OOS mean +0.005R at 1x costs, -0.049R at 2.0x (avg cost 0.042R/trade: fees 0.026, slippage 0.027, funding -0.010; venue hyperliquid)",
+        "3. Out of sample": "14 walk-forward windows (train 12m, test 3m) on 17 coins. Combined OOS +2.7R over 492 trades; 7/14 test windows positive",
+        "4. Robustness": "neighbours positive 67% (3 tested); coins positive 50% of 14 with 20+ trades; traded coins (BTC+ETH+SOL+XRP+DOGE+ADA+LINK+LTC+AVAX+DOT+BCH+ETC+ATOM) +0.038R over 432 trades; phases {\"bull\": -0.003, \"bear\": -0.53, \"chop\": 0.031}; years {\"202",
+        "5. Luck check": "worst-5% shuffled drawdown 36.1% of account on the traded coins (limit 15%); deflated Sharpe probability 0.015 after 44 variants tried (need 0.95)",
+        "6. Baseline": "OOS mean +0.005R vs random-entry 90th pct -0.067R; annual Sharpe 0.04 vs buy & hold 0.41 vs plain trend-following 0.53",
+        "7. Sample": "492 out-of-sample trades (need 100); 432 on the traded coins (need 30)"
       },
       "gates": {
         "1. Reason": true,
         "2. Costs": false,
-        "3. Out of sample": false,
+        "3. Out of sample": true,
         "4. Robustness": false,
         "5. Luck check": false,
         "6. Baseline": false,
@@ -2871,18 +2929,18 @@
       },
       "id": "S01",
       "last_change": {
-        "from": "research",
-        "note": "failed 2. Costs (BT-20261201-S01-1)",
-        "time": "2026-12-01T06:15:21+00:00",
+        "from": "killed",
+        "note": "failed 2. Costs (BT-20261202-S01-1)",
+        "time": "2026-12-02T06:49:31+00:00",
         "to": "killed"
       },
       "name": "Crowded-funding fade",
       "needs": [
         "funding_level"
       ],
-      "oos_mean_r": -0.0003,
-      "oos_total_r": -0.05,
-      "oos_trades": 147,
+      "oos_mean_r": 0.0055,
+      "oos_total_r": 2.7,
+      "oos_trades": 492,
       "paper_avg_r": null,
       "paper_n": 0,
       "passed": false,
@@ -2897,20 +2955,20 @@
       "who_pays": "Late leveraged longs (or shorts) paying extreme funding who get squeezed out on reversal."
     },
     {
-      "backtest_id": "BT-20261201-S02-1",
-      "dd95": 1.1524,
+      "backtest_id": "BT-20261202-S02-1",
+      "dd95": 1.7435,
       "dsr": 0.0,
       "ev_mean_r": null,
       "failed_at": "2. Costs",
       "family": "liquidations",
       "gate_detail": {
         "1. Reason": "reason, losing side, checkable prediction and kill rule written before testing",
-        "2. Costs": "OOS mean -0.540R at 1x costs, -0.801R at 2.0x (avg cost 0.260R/trade: fees 0.165, slippage 0.096, funding -0.001)",
-        "3. Out of sample": "23 walk-forward windows (train 12m, test 3m). Combined OOS -108.5R over 201 trades; 1/22 test windows positive",
-        "4. Robustness": "neighbours positive 0% (3 tested); other coins positive 0% {\"SOL\": -0.544, \"XRP\": -0.15, \"DOGE\": -0.417, \"LTC\": -0.436}; phases {\"bull\": -0.675, \"bear\": -0.636, \"chop\": -0.517}; years {\"2021\": -0.099, \"2022\": -0.377, \"2023\": -0.631, \"2024\":",
-        "5. Luck check": "worst-5% shuffled drawdown 115.2% of account (limit 15%); deflated Sharpe probability 0.000 after 24 variants tried (need 0.95)",
-        "6. Baseline": "OOS mean -0.540R vs random-entry 90th pct -0.209R; annual Sharpe -2.15 vs buy & hold 0.46",
-        "7. Sample": "201 out-of-sample trades (need 100)"
+        "2. Costs": "OOS mean -0.474R at 1x costs, -0.719R at 2.0x (avg cost 0.242R/trade: fees 0.116, slippage 0.127, funding -0.002; venue hyperliquid)",
+        "3. Out of sample": "14 walk-forward windows (train 12m, test 3m) on 17 coins. Combined OOS -177.4R over 374 trades; 0/14 test windows positive",
+        "4. Robustness": "neighbours positive 0% (3 tested); coins positive 0% of 11 with 20+ trades; traded coins (BTC+ETH+SOL+XRP+DOGE+ADA+LINK+LTC+AVAX+DOT+BCH+ETC+ATOM) -0.485R over 343 trades; phases {\"bull\": -0.538, \"bear\": 0.118, \"chop\": -0.485}; years {\"2023",
+        "5. Luck check": "worst-5% shuffled drawdown 174.4% of account on the traded coins (limit 15%); deflated Sharpe probability 0.000 after 44 variants tried (need 0.95)",
+        "6. Baseline": "OOS mean -0.474R vs random-entry 90th pct -0.213R; annual Sharpe -2.10 vs buy & hold 0.41 vs plain trend-following 0.53",
+        "7. Sample": "374 out-of-sample trades (need 100); 343 on the traded coins (need 30)"
       },
       "gates": {
         "1. Reason": true,
@@ -2923,16 +2981,16 @@
       },
       "id": "S02",
       "last_change": {
-        "from": "research",
-        "note": "failed 2. Costs (BT-20261201-S02-1)",
-        "time": "2026-12-01T06:16:19+00:00",
+        "from": "killed",
+        "note": "failed 2. Costs (BT-20261202-S02-1)",
+        "time": "2026-12-02T06:50:02+00:00",
         "to": "killed"
       },
       "name": "Liquidation flush reversal",
       "needs": [],
-      "oos_mean_r": -0.5397,
-      "oos_total_r": -108.48,
-      "oos_trades": 201,
+      "oos_mean_r": -0.4744,
+      "oos_total_r": -177.41,
+      "oos_trades": 374,
       "paper_avg_r": null,
       "paper_n": 0,
       "passed": false,
@@ -2947,20 +3005,20 @@
       "who_pays": "Liquidated and stopped-out traders who must sell (or buy) at any price."
     },
     {
-      "backtest_id": "BT-20261201-S03-1",
-      "dd95": 0.7366,
+      "backtest_id": "BT-20261202-S03-1",
+      "dd95": 2.1619,
       "dsr": 0.0,
       "ev_mean_r": null,
       "failed_at": "2. Costs",
       "family": "volatility",
       "gate_detail": {
         "1. Reason": "reason, losing side, checkable prediction and kill rule written before testing",
-        "2. Costs": "OOS mean -0.049R at 1x costs, -0.213R at 2.0x (avg cost 0.159R/trade: fees 0.101, slippage 0.056, funding +0.001)",
-        "3. Out of sample": "23 walk-forward windows (train 12m, test 3m). Combined OOS -23.6R over 480 trades; 10/23 test windows positive",
-        "4. Robustness": "neighbours positive 0% (3 tested); other coins positive 67% {\"SOL\": 0.108, \"XRP\": -0.033, \"DOGE\": 0.016, \"LTC\": -0.027, \"LUNA\": 0.08, \"FTT\": 0.313}; phases {\"bull\": 0.068, \"bear\": -0.021, \"chop\": -0.063}; years {\"2021\": -0.291, \"2022\": -0.0",
-        "5. Luck check": "worst-5% shuffled drawdown 73.7% of account (limit 15%); deflated Sharpe probability 0.000 after 32 variants tried (need 0.95)",
-        "6. Baseline": "OOS mean -0.049R vs random-entry 90th pct -0.001R; annual Sharpe -0.24 vs buy & hold 0.46",
-        "7. Sample": "480 out-of-sample trades (need 100)"
+        "2. Costs": "OOS mean -0.065R at 1x costs, -0.222R at 2.0x (avg cost 0.152R/trade: fees 0.070, slippage 0.079, funding +0.003; venue hyperliquid)",
+        "3. Out of sample": "14 walk-forward windows (train 12m, test 3m) on 17 coins. Combined OOS -144.0R over 2217 trades; 6/14 test windows positive",
+        "4. Robustness": "neighbours positive 0% (3 tested); coins positive 40% of 15 with 20+ trades; traded coins (BTC+ETH+SOL+XRP+DOGE+ADA+LINK+LTC+AVAX+DOT+BCH+ETC+ATOM) -0.072R over 2000 trades; phases {\"bull\": -0.059, \"bear\": -0.243, \"chop\": -0.051}; years {\"2",
+        "5. Luck check": "worst-5% shuffled drawdown 216.2% of account on the traded coins (limit 15%); deflated Sharpe probability 0.000 after 44 variants tried (need 0.95)",
+        "6. Baseline": "OOS mean -0.065R vs random-entry 90th pct -0.033R; annual Sharpe -0.59 vs buy & hold 0.41 vs plain trend-following 0.53",
+        "7. Sample": "2217 out-of-sample trades (need 100); 2000 on the traded coins (need 30)"
       },
       "gates": {
         "1. Reason": true,
@@ -2973,16 +3031,16 @@
       },
       "id": "S03",
       "last_change": {
-        "from": "research",
-        "note": "failed 2. Costs (BT-20261201-S03-1)",
-        "time": "2026-12-01T06:17:28+00:00",
+        "from": "killed",
+        "note": "failed 2. Costs (BT-20261202-S03-1)",
+        "time": "2026-12-02T06:51:06+00:00",
         "to": "killed"
       },
       "name": "Volatility squeeze breakout",
       "needs": [],
-      "oos_mean_r": -0.0491,
-      "oos_total_r": -23.59,
-      "oos_trades": 480,
+      "oos_mean_r": -0.065,
+      "oos_total_r": -144.01,
+      "oos_trades": 2217,
       "paper_avg_r": null,
       "paper_n": 0,
       "passed": false,

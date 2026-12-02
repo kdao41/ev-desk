@@ -8,3 +8,7 @@ The graveyard. Each entry names the gate it failed. No retest within a month unl
 | 2026-12-01 | S02 Liquidation flush reversal | 2. Costs | OOS mean -0.540R at 1x costs, -0.801R at 2.0x (avg cost 0.260R/trade: fees 0.165, slippage 0.096, funding -0.001) | BT-20261201-S02-1 |
 | 2026-12-01 | S03 Volatility squeeze breakout | 2. Costs | OOS mean -0.049R at 1x costs, -0.213R at 2.0x (avg cost 0.159R/trade: fees 0.101, slippage 0.056, funding +0.001) | BT-20261201-S03-1 |
 | 2026-12-01 | S04 Trend pullback continuation | 2. Costs | OOS mean -0.037R at 1x costs, -0.143R at 2.0x (avg cost 0.103R/trade: fees 0.058, slippage 0.032, funding +0.013) | BT-20261201-S04-1 |
+| 2026-12-02 | S00 Plain trend-following (yardstick) | 5. Luck check | worst-5% shuffled drawdown 31.0% of account on the traded coins (limit 15%); deflated Sharpe probability 0.000 after 44 variants tried (need 0.95) | BT-20261202-S00-1 |
+| 2026-12-02 | S01 Crowded-funding fade | 2. Costs | OOS mean +0.005R at 1x costs, -0.049R at 2.0x (avg cost 0.042R/trade: fees 0.026, slippage 0.027, funding -0.010; venue hyperliquid) | BT-20261202-S01-1 |
+| 2026-12-02 | S02 Liquidation flush reversal | 2. Costs | OOS mean -0.474R at 1x costs, -0.719R at 2.0x (avg cost 0.242R/trade: fees 0.116, slippage 0.127, funding -0.002; venue hyperliquid) | BT-20261202-S02-1 |
+| 2026-12-02 | S03 Volatility squeeze breakout | 2. Costs | OOS mean -0.065R at 1x costs, -0.222R at 2.0x (avg cost 0.152R/trade: fees 0.070, slippage 0.079, funding +0.003; venue hyperliquid) | BT-20261202-S03-1 |
