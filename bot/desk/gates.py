@@ -173,8 +173,12 @@ def run_gates(strat: Strategy, frames: dict, traded: list[str], phases: pd.Serie
          f"by coin {json.dumps({k: round(v, 3) for k, v in sorted(coin_res.items())})}")
 
     # Gate 5: luck check — deflated Sharpe over every variant tried (whole pool), and Monte Carlo
-    # drawdown on the trades the paper account would actually take (traded coins, 1% risk each)
-    base_r = rt if len(rt) >= 20 else r
+    # drawdown on the trades the paper account would actually take (traded coins, 1% risk each,
+    # one bet per direction at a time, the daily cap)
+    from .quant import account_view
+    taken = account_view(on_traded, acct["max_trades_per_day"],
+                         int(round(acct["max_open_risk"] / acct["risk_per_trade"])))["r"].to_numpy()
+    base_r = taken if len(taken) >= 20 else (rt if len(rt) >= 20 else r)
     dd = stats.mc_drawdowns(base_r, g["mc_runs"])
     dd95_pct = float(np.percentile(dd, 95)) * acct["risk_per_trade"]
     n_trials, var_sr = trial_stats()
@@ -182,7 +186,7 @@ def run_gates(strat: Strategy, frames: dict, traded: list[str], phases: pd.Serie
     res["mc_dd95_pct"] = dd95_pct
     res["dsr"] = dsr
     gate("5. Luck check", dd95_pct <= acct["kill_switch_drawdown"] and dsr["dsr"] >= g["dsr_min"],
-         f"worst-5% shuffled drawdown {dd95_pct:.1%} of account on the traded coins (limit "
+         f"worst-5% shuffled drawdown {dd95_pct:.1%} of account on the {len(base_r)} trades the account would take (limit "
          f"{acct['kill_switch_drawdown']:.0%}); deflated Sharpe probability {dsr['dsr']:.3f} after {n_trials} "
          f"variants tried (need {g['dsr_min']})")
 

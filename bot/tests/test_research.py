@@ -89,3 +89,19 @@ def test_test_budget_resets_per_research_night(tmp_path, monkeypatch):
     assert gates.variants_used_today(cfg) == 0
     monkeypatch.setattr(gates, "now_utc", lambda: pd.Timestamp("2026-12-01T07:00:00Z").to_pydatetime())
     assert gates.variants_used_today(cfg) == 40      # same night, an hour later
+
+
+def test_account_view_takes_one_bet_per_direction_and_caps_the_day():
+    import pandas as pd
+    from desk.quant import account_view
+    t = pd.DataFrame({
+        "symbol": ["BTC", "SOL", "ETH", "XRP", "ADA", "DOT"],
+        "side": [1, 1, -1, -1, 1, 1],
+        "entry_time": pd.to_datetime(["2026-01-01 01:00", "2026-01-01 02:00", "2026-01-01 03:00",
+                                      "2026-01-01 04:00", "2026-01-01 09:00", "2026-01-01 10:00"], utc=True),
+        "exit_time": pd.to_datetime(["2026-01-01 08:00", "2026-01-01 05:00", "2026-01-01 05:00",
+                                     "2026-01-01 06:00", "2026-01-01 12:00", "2026-01-01 13:00"], utc=True),
+        "r": [1.0, 1.0, -1.0, -1.0, 2.0, 2.0]})
+    kept = account_view(t, max_per_day=3, max_open=3)
+    # SOL skipped (long BTC open), XRP skipped (short ETH open), DOT skipped (3 entries already that day)
+    assert list(kept["symbol"]) == ["BTC", "ETH", "ADA"]

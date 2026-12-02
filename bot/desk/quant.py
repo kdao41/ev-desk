@@ -155,6 +155,29 @@ def random_entry_baseline(oos: pd.DataFrame, frames: dict[str, pd.DataFrame], co
             "base_rate": float(np.mean(winrates)) if winrates else 0.5}
 
 
+def account_view(trades: pd.DataFrame, max_per_day: int = 3, max_open: int = 3) -> pd.DataFrame:
+    """The trades the paper account would actually have taken, for drawdown checks on many coins.
+    Crypto coins mostly move together (correlation above 0.7), and the account counts correlated
+    same-direction positions as one 1% bet, so a signal is skipped while a same-direction trade is
+    open on any traded coin. Also at most `max_per_day` entries per UTC day and `max_open` at once."""
+    if trades.empty:
+        return trades
+    t = trades.sort_values("entry_time")
+    entry = pd.to_datetime(t["entry_time"], utc=True)
+    exit_ = pd.to_datetime(t["exit_time"], utc=True)
+    keep, open_ = [], []          # open_: (exit_time, side)
+    per_day: dict = {}
+    for i, (en, ex, side) in enumerate(zip(entry, exit_, t["side"].to_numpy())):
+        open_ = [(x, s) for x, s in open_ if x > en]
+        day = en.floor("1D")
+        if per_day.get(day, 0) >= max_per_day or len(open_) >= max_open or any(s == side for _, s in open_):
+            continue
+        keep.append(i)
+        open_.append((ex, side))
+        per_day[day] = per_day.get(day, 0) + 1
+    return t.iloc[keep]
+
+
 def daily_r_series(trades: pd.DataFrame, span) -> pd.Series:
     days = pd.date_range(pd.Timestamp(span[0]).floor("1D"), pd.Timestamp(span[1]).floor("1D"),
                          freq="1D", tz=UTC)
