@@ -1,0 +1,385 @@
+{
+  "run_id": "BT-20261202-S08-1",
+  "strategy": "S08",
+  "name": "Daily trend pullback",
+  "gates": {
+    "1. Reason": {
+      "pass": true,
+      "detail": "reason, losing side, checkable prediction and kill rule written before testing"
+    },
+    "2. Costs": {
+      "pass": false,
+      "detail": "OOS mean -0.065R at 1x costs, -0.102R at 2.0x (avg cost 0.030R/trade: fees 0.009, slippage 0.009, funding +0.012; venue hyperliquid)"
+    },
+    "3. Out of sample": {
+      "pass": false,
+      "detail": "14 walk-forward windows (train 12m, test 3m) on 17 coins. Combined OOS -26.2R over 405 trades; 5/14 test windows positive"
+    },
+    "4. Robustness": {
+      "pass": false,
+      "detail": "neighbours positive 100% (3 tested); coins positive 21% of 14 with 20+ trades; traded coins (BTC+ETH+SOL+XRP+DOGE+ADA+LINK+LTC+AVAX+DOT+BCH+ETC+ATOM) -0.093R over 364 trades; phases {\"bull\": -0.211, \"bear\": -0.212, \"chop\": 0.126}; years {\"2023\": 0.056, \"2024\": -0.14, \"2025\": -0.027, \"2026\": -0.112}; by coin {\"ADA\": -0.009, \"ATOM\": -0.025, \"AVAX\": 0.245, \"BCH\": -0.162, \"BNB\": 0.123, \"BTC\": -0.622, \"DOGE\": -0.05, \"DOT\": -0.061, \"ETC\": 0.024, \"ETH\": -0.091, \"LINK\": -0.224, \"LTC\": -0.223, \"SOL\": -0.029, \"XRP\": -0.043}"
+    },
+    "5. Luck check": {
+      "pass": false,
+      "detail": "worst-5% shuffled drawdown 16.0% of account on the 80 trades the account would take (limit 15%); deflated Sharpe probability 0.007 after 68 variants tried (need 0.95)"
+    },
+    "6. Baseline": {
+      "pass": false,
+      "detail": "OOS mean -0.065R vs random-entry 90th pct +0.232R; annual Sharpe -0.44 vs buy & hold 0.41 vs plain trend-following 0.53"
+    },
+    "7. Sample": {
+      "pass": true,
+      "detail": "405 out-of-sample trades (need 50); 364 on the traded coins (need 30)"
+    }
+  },
+  "skeptic": {},
+  "passed": false,
+  "failed_at": "2. Costs",
+  "pool": [
+    "ADA",
+    "ATOM",
+    "AVAX",
+    "BCH",
+    "BNB",
+    "BTC",
+    "DOGE",
+    "DOT",
+    "ETC",
+    "ETH",
+    "FTT",
+    "LINK",
+    "LTC",
+    "LUNA",
+    "MATIC",
+    "SOL",
+    "XRP"
+  ],
+  "traded": [
+    "BTC",
+    "ETH",
+    "SOL",
+    "XRP",
+    "DOGE",
+    "ADA",
+    "LINK",
+    "LTC",
+    "AVAX",
+    "DOT",
+    "BCH",
+    "ETC",
+    "ATOM"
+  ],
+  "choices": [
+    {
+      "window": 0,
+      "train": "2022-07..2023-07",
+      "test": "2023-07..2023-10",
+      "variant": "S08-f06c5123",
+      "params": {
+        "ema": 20,
+        "stop_atr": 1.5,
+        "target_r": 3.0
+      },
+      "train_t": -1.73,
+      "test_trades": 33,
+      "test_r": -15.06
+    },
+    {
+      "window": 1,
+      "train": "2022-10..2023-10",
+      "test": "2023-10..2024-01",
+      "variant": "S08-6842f66d",
+      "params": {
+        "ema": 20,
+        "stop_atr": 2.5,
+        "target_r": 3.0
+      },
+      "train_t": -1.7,
+      "test_trades": 35,
+      "test_r": 18.85
+    },
+    {
+      "window": 2,
+      "train": "2023-01..2024-01",
+      "test": "2024-01..2024-04",
+      "variant": "S08-6842f66d",
+      "params": {
+        "ema": 20,
+        "stop_atr": 2.5,
+        "target_r": 3.0
+      },
+      "train_t": 0.37,
+      "test_trades": 42,
+      "test_r": -9.11
+    },
+    {
+      "window": 3,
+      "train": "2023-04..2024-04",
+      "test": "2024-04..2024-07",
+      "variant": "S08-6842f66d",
+      "params": {
+        "ema": 20,
+        "stop_atr": 2.5,
+        "target_r": 3.0
+      },
+      "train_t": 0.81,
+      "test_trades": 36,
+      "test_r": -1.66
+    },
+    {
+      "window": 4,
+      "train": "2023-07..2024-07",
+      "test": "2024-07..2024-10",
+      "variant": "S08-6842f66d",
+      "params": {
+        "ema": 20,
+        "stop_atr": 2.5,
+        "target_r": 3.0
+      },
+      "train_t": 0.2,
+      "test_trades": 34,
+      "test_r": 0.48
+    },
+    {
+      "window": 5,
+      "train": "2023-10..2024-10",
+      "test": "2024-10..2025-01",
+      "variant": "S08-dd0757ac",
+      "params": {
+        "ema": 50,
+        "stop_atr": 1.5,
+        "target_r": 2.0
+      },
+      "train_t": 1.08,
+      "test_trades": 20,
+      "test_r": -8.25
+    },
+    {
+      "window": 6,
+      "train": "2024-01..2025-01",
+      "test": "2025-01..2025-04",
+      "variant": "S08-71ce0d6c",
+      "params": {
+        "ema": 50,
+        "stop_atr": 2.5,
+        "target_r": 3.0
+      },
+      "train_t": 0.86,
+      "test_trades": 15,
+      "test_r": 7.14
+    },
+    {
+      "window": 7,
+      "train": "2024-04..2025-04",
+      "test": "2025-04..2025-07",
+      "variant": "S08-f06c5123",
+      "params": {
+        "ema": 20,
+        "stop_atr": 1.5,
+        "target_r": 3.0
+      },
+      "train_t": 2.48,
+      "test_trades": 31,
+      "test_r": -21.62
+    },
+    {
+      "window": 8,
+      "train": "2024-07..2025-07",
+      "test": "2025-07..2025-10",
+      "variant": "S08-f06c5123",
+      "params": {
+        "ema": 20,
+        "stop_atr": 1.5,
+        "target_r": 3.0
+      },
+      "train_t": 1.29,
+      "test_trades": 44,
+      "test_r": -0.85
+    },
+    {
+      "window": 9,
+      "train": "2024-10..2025-10",
+      "test": "2025-10..2026-01",
+      "variant": "S08-f06c5123",
+      "params": {
+        "ema": 20,
+        "stop_atr": 1.5,
+        "target_r": 3.0
+      },
+      "train_t": 0.87,
+      "test_trades": 45,
+      "test_r": 11.68
+    },
+    {
+      "window": 10,
+      "train": "2025-01..2026-01",
+      "test": "2026-01..2026-04",
+      "variant": "S08-e1de7d86",
+      "params": {
+        "ema": 20,
+        "stop_atr": 1.5,
+        "target_r": 2.0
+      },
+      "train_t": 1.4,
+      "test_trades": 34,
+      "test_r": -12.28
+    },
+    {
+      "window": 11,
+      "train": "2025-04..2026-04",
+      "test": "2026-04..2026-07",
+      "variant": "S08-dd0757ac",
+      "params": {
+        "ema": 50,
+        "stop_atr": 1.5,
+        "target_r": 2.0
+      },
+      "train_t": 0.61,
+      "test_trades": 10,
+      "test_r": -7.36
+    },
+    {
+      "window": 12,
+      "train": "2025-07..2026-07",
+      "test": "2026-07..2026-10",
+      "variant": "S08-dd0757ac",
+      "params": {
+        "ema": 50,
+        "stop_atr": 1.5,
+        "target_r": 2.0
+      },
+      "train_t": 1.27,
+      "test_trades": 14,
+      "test_r": 17.69
+    },
+    {
+      "window": 13,
+      "train": "2025-10..2026-10",
+      "test": "2026-10..2026-10",
+      "variant": "S08-dd0757ac",
+      "params": {
+        "ema": 50,
+        "stop_atr": 1.5,
+        "target_r": 2.0
+      },
+      "train_t": 2.96,
+      "test_trades": 12,
+      "test_r": -5.87
+    }
+  ],
+  "modal_params": {
+    "ema": 20,
+    "stop_atr": 1.5,
+    "target_r": 3.0
+  },
+  "oos_trades": 405,
+  "span": [
+    "2023-07-01 00:00:00+00:00",
+    "2026-10-31 23:00:00+00:00"
+  ],
+  "oos_mean_r": -0.06472319277540399,
+  "oos_total_r": -26.212893074038618,
+  "oos_trades_traded": 364,
+  "oos_mean_r_traded": -0.09278746662553461,
+  "window_share_positive": 0.35714285714285715,
+  "mc_dd95_pct": 0.16041433068168076,
+  "dsr": {
+    "sr": -0.054231805797864435,
+    "sr0": 0.07071442101222801,
+    "dsr": 0.007224553986036386,
+    "n_trials": 68,
+    "skew": 0.9759439720485215,
+    "kurtosis": 2.8210468030969196
+  },
+  "base_rate": 0.45601203168623966,
+  "sharpe_annual": -0.4399934019153549,
+  "buyhold_sharpe": 0.41059655425479047,
+  "yardstick_sharpe": 0.5267509805803113,
+  "settings": {
+    "costs": {
+      "venue": "hyperliquid",
+      "venues": {
+        "hyperliquid": {
+          "taker": 0.00045,
+          "maker": 0.00015,
+          "source": "Hyperliquid perps tier 0 (published fee tiers, checked 2026-12-01)"
+        },
+        "prompt_default": {
+          "taker": 0.0005,
+          "maker": 0.0005,
+          "source": "prompt default when the tier is unknown"
+        },
+        "coinbase_us": {
+          "taker": 0.0002,
+          "maker": 0.0002,
+          "source": "PLACEHOLDER: Coinbase launch PR said 'as low as 0.02%'; verify before using"
+        }
+      },
+      "slippage_market": 0.0002,
+      "slippage_stop": 0.0005,
+      "limit_through": 0.0003,
+      "include_funding": true
+    },
+    "execution": {
+      "signal_delay_bars": 1,
+      "limit_expiry_bars": 3,
+      "same_bar_policy": "stop_first"
+    },
+    "research": {
+      "daily_variant_budget": 100,
+      "time_budget_minutes": 20,
+      "permutation": {
+        "enabled": true,
+        "in_sample_runs": 200,
+        "in_sample_p": 0.01,
+        "walk_forward_runs": 200,
+        "walk_forward_p": 0.01,
+        "chunk_seconds": 420,
+        "workers": 0
+      },
+      "train_months": 12,
+      "test_months": 3,
+      "min_train_trades": 20,
+      "gates": {
+        "cost_multiplier": 2.0,
+        "neighbour_pass_share": 0.7,
+        "other_coin_pass_share": 0.6,
+        "phase_min_trades": 10,
+        "phase_floor_r": -0.25,
+        "mc_runs": 5000,
+        "dsr_min": 0.95,
+        "random_entry_runs": 100,
+        "beat_trend_yardstick": true,
+        "random_entry_pctile": 90,
+        "min_oos_trades": 100,
+        "min_oos_trades_swing": 50,
+        "min_traded_oos_trades": 30
+      },
+      "skeptic": {
+        "deeper_limit_mult": 3,
+        "late_entry_bars": 2,
+        "date_shifts_months": [
+          1,
+          2
+        ],
+        "param_shift": 0.2,
+        "remove_best": 5
+      }
+    },
+    "universe": [
+      "BTC",
+      "ETH",
+      "SOL",
+      "XRP",
+      "DOGE",
+      "ADA",
+      "LINK",
+      "LTC",
+      "AVAX",
+      "DOT",
+      "BCH",
+      "ETC",
+      "ATOM"
+    ]
+  }
+}

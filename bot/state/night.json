@@ -1,8 +1,6 @@
 {
-  "date": "2026-12-02T06:51:06.561275+00:00",
+  "date": "2026-12-02T07:40:56.371012+00:00",
   "deferred": [
-    "S04 (variant budget: 36/50 used, needs ~16)",
-    "S05 (variant budget: 36/50 used, needs ~16)",
     "S06 (waiting for data: oi)"
   ],
   "killed": 4,
@@ -26,19 +24,19 @@
     "XRP"
   ],
   "reasons": [
-    "5. Luck check",
+    "2. Costs",
     "2. Costs",
     "2. Costs",
     "2. Costs"
   ],
   "runs": [
-    "BT-20261202-S00-1",
-    "BT-20261202-S01-1",
-    "BT-20261202-S02-1",
-    "BT-20261202-S03-1"
+    "BT-20261202-S04-1",
+    "BT-20261202-S05-1",
+    "BT-20261202-S07-1",
+    "BT-20261202-S08-1"
   ],
   "survived": 0,
   "tested": 4,
   "top_reason": "2. Costs",
-  "variants_used_today": 36
+  "variants_used_today": 68
 }

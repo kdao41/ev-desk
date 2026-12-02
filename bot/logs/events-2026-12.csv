@@ -10,3 +10,7 @@ time_utc,mode,kind,symbol,strategy,ref,detail
 2026-12-02T06:49:31+00:00,PAPER,status,,S01,,killed -> killed failed 2. Costs (BT-20261202-S01-1)
 2026-12-02T06:50:02+00:00,PAPER,status,,S02,,killed -> killed failed 2. Costs (BT-20261202-S02-1)
 2026-12-02T06:51:06+00:00,PAPER,status,,S03,,killed -> killed failed 2. Costs (BT-20261202-S03-1)
+2026-12-02T07:38:58+00:00,PAPER,status,,S04,,killed -> killed failed 2. Costs (BT-20261202-S04-1)
+2026-12-02T07:39:35+00:00,PAPER,status,,S05,,research -> killed failed 2. Costs (BT-20261202-S05-1)
+2026-12-02T07:40:13+00:00,PAPER,status,,S07,,research -> killed failed 2. Costs (BT-20261202-S07-1)
+2026-12-02T07:40:56+00:00,PAPER,status,,S08,,research -> killed failed 2. Costs (BT-20261202-S08-1)

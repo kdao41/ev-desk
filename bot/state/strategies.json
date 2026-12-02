@@ -90,19 +90,80 @@
     "status": "killed"
   },
   "S04": {
-    "backtest_id": "BT-20261201-S04-1",
+    "backtest_id": "BT-20261202-S04-1",
+    "engine_version": 2,
     "history": [
       {
         "from": "research",
         "note": "failed 2. Costs (BT-20261201-S04-1)",
         "time": "2026-12-01T06:18:47+00:00",
         "to": "killed"
+      },
+      {
+        "from": "killed",
+        "note": "failed 2. Costs (BT-20261202-S04-1)",
+        "time": "2026-12-02T07:38:58+00:00",
+        "to": "killed"
       }
     ],
-    "killed_on": "2026-12-01T06:18:47.467466+00:00",
+    "killed_on": "2026-12-02T07:38:58.237375+00:00",
     "killed_regime": "range",
-    "last_tested": "2026-12-01T06:18:47.467458+00:00",
-    "note": "failed 2. Costs (BT-20261201-S04-1)",
+    "last_tested": "2026-12-02T07:38:58.237365+00:00",
+    "note": "failed 2. Costs (BT-20261202-S04-1)",
+    "passed_all": false,
+    "status": "killed"
+  },
+  "S05": {
+    "backtest_id": "BT-20261202-S05-1",
+    "engine_version": 2,
+    "history": [
+      {
+        "from": "research",
+        "note": "failed 2. Costs (BT-20261202-S05-1)",
+        "time": "2026-12-02T07:39:35+00:00",
+        "to": "killed"
+      }
+    ],
+    "killed_on": "2026-12-02T07:39:35.408345+00:00",
+    "killed_regime": "range",
+    "last_tested": "2026-12-02T07:39:35.408336+00:00",
+    "note": "failed 2. Costs (BT-20261202-S05-1)",
+    "passed_all": false,
+    "status": "killed"
+  },
+  "S07": {
+    "backtest_id": "BT-20261202-S07-1",
+    "engine_version": 2,
+    "history": [
+      {
+        "from": "research",
+        "note": "failed 2. Costs (BT-20261202-S07-1)",
+        "time": "2026-12-02T07:40:13+00:00",
+        "to": "killed"
+      }
+    ],
+    "killed_on": "2026-12-02T07:40:13.885711+00:00",
+    "killed_regime": "range",
+    "last_tested": "2026-12-02T07:40:13.885703+00:00",
+    "note": "failed 2. Costs (BT-20261202-S07-1)",
+    "passed_all": false,
+    "status": "killed"
+  },
+  "S08": {
+    "backtest_id": "BT-20261202-S08-1",
+    "engine_version": 2,
+    "history": [
+      {
+        "from": "research",
+        "note": "failed 2. Costs (BT-20261202-S08-1)",
+        "time": "2026-12-02T07:40:56+00:00",
+        "to": "killed"
+      }
+    ],
+    "killed_on": "2026-12-02T07:40:56.369106+00:00",
+    "killed_regime": "range",
+    "last_tested": "2026-12-02T07:40:56.369098+00:00",
+    "note": "failed 2. Costs (BT-20261202-S08-1)",
     "passed_all": false,
     "status": "killed"
   }
