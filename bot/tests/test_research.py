@@ -105,3 +105,21 @@ def test_account_view_takes_one_bet_per_direction_and_caps_the_day():
     kept = account_view(t, max_per_day=3, max_open=3)
     # SOL skipped (long BTC open), XRP skipped (short ETH open), DOT skipped (3 entries already that day)
     assert list(kept["symbol"]) == ["BTC", "ETH", "ADA"]
+
+
+def test_slow_versions_signal_only_at_their_bar_closes():
+    from desk.core import load_config
+    from desk.features import add_features
+    from desk.strategies.library import BY_ID
+    from tests.fixtures import synthetic_frame
+    cfg = load_config()
+    df = add_features(synthetic_frame(hours=24 * 400, seed=5, start="2024-01-01", price=100), cfg)
+    s7 = [s for v in BY_ID["S07"].variants() for s in BY_ID["S07"].signals(df, v)]
+    s8 = [s for v in BY_ID["S08"].variants() for s in BY_ID["S08"].signals(df, v)]
+    assert s7 and s8
+    assert all(df.index[s.i].hour % 4 == 3 for s in s7)     # closes of 4-hour bars only
+    assert all(df.index[s.i].hour == 23 for s in s8)        # closes of daily bars only
+    # stops are wider than the hourly versions', so costs are a smaller share of each trade
+    h7 = sum(abs(s.entry - s.stop) for s in s7) / len(s7)
+    s3 = [s for v in BY_ID["S03"].variants() for s in BY_ID["S03"].signals(df, v)]
+    assert h7 > 1.5 * sum(abs(s.entry - s.stop) for s in s3) / len(s3)

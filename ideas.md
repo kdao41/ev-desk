@@ -2,7 +2,7 @@
 
 Hypotheses waiting for tests (Night 3). Each one names the losing side before any test, because
 **no reason, no test**. None of these is evidence. An idea only becomes a strategy after it is coded
-with exact rules, and only trades after it passes all 7 gates and Kevin approves it.
+with exact rules, and only trades after it passes all 7 gates, the Skeptic and the permutation test (Kevin's standing yes covers paper).
 
 Status: **coded** (in `bot/desk/strategies/library.py`, queued for the research night) ·
 **needs data** (can't be tested honestly yet) · **needs a second leg** (the paper bot is single-leg) ·
@@ -17,6 +17,8 @@ Status: **coded** (in `bot/desk/strategies/library.py`, queued for the research 
 | 4 | Trend pullback continuation (S04) | momentum | counter-trend faders and slow capital under-reacting to an established trend | in daily trends, EMA wick-and-reclaim bars beat random trend-regime bars over 5 days | candles | **coded** |
 | 5 | Daily breakout trend (S05) | momentum | early profit-takers and late rebalancers (time-series momentum) | days closing above the prior N-day high have positive 20-day forward drift net of costs across coins and years | candles | **coded** |
 | 6 | Open-interest divergence (S06) | positioning | shorts forced to cover (or longs liquidated) at bad prices while OI falls | big 24h moves with OI down 3%+ mean-revert over 48h more than similar moves with OI up | candles + hourly OI | **coded** (waits for OI history) |
+| 6a | 4-hour squeeze breakout (S07) | volatility | range sellers and short-vol positions stopped out when a multi-day range breaks | 4h breakouts after bottom-decile 4h bandwidth travel further over a week than breakouts without a squeeze, net of costs | candles (have) | coded (2026-12-02: S03 made ~+0.09R/trade before costs but paid 0.15R; on 4h bars the cost is ~0.08R) |
+| 6b | Daily trend pullback (S08) | momentum | counter-trend faders and slow capital adding late | in daily trends, days that dip through the daily EMA and close back beat random trend days over 20 days, net of costs | candles (have) | coded (2026-12-02: daily bars cut cost per trade from ~0.07R to ~0.03R) |
 | 7 | Premium-index extreme fade | funding | takers paying a large perp premium over the oracle to get in now | Hyperliquid premium beyond its 95th percentile reverts within 8h | Hyperliquid premium history (collecting since day one) | needs data |
 | 8 | Cross-venue gap reversion | cross-venue | impatient takers on one venue moving it away from the other | Hyperliquid mid vs Coinbase spot gaps over 0.2% close within 2h | both feeds, hourly (collecting) | needs data |
 | 9 | Long/short ratio contrarian | positioning | the retail crowd when Binance's account long/short ratio is extreme | top-decile long/short ratio days precede below-average 3-day returns | Binance metrics (long/short columns, add to downloader) | needs data |

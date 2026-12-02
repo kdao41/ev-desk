@@ -181,6 +181,72 @@ class TrendFollow(Strategy):
         return sigs
 
 
+def _blocks(df: pd.DataFrame, rule: str):
+    """OHLC bars of a slower timeframe built from the hourly frame, and an ATR on those bars."""
+    g = df.resample(rule, label="left", closed="left")
+    bh, bl, bc = g["high"].max(), g["low"].min(), g["close"].last()
+    prev = bc.shift(1)
+    tr = pd.concat([bh - bl, (bh - prev).abs(), (bl - prev).abs()], axis=1).max(axis=1)
+    return bh, bl, bc, tr.rolling(14, min_periods=14).mean()
+
+
+class SqueezeBreakout4h(Strategy):
+    """S03's idea on 4-hour bars: same squeeze-then-break logic, stops sized on 4-hour ATR, so each
+    trade risks more price distance and the same fees and slippage are a smaller share of it."""
+
+    def signals(self, df: pd.DataFrame, p: dict) -> list[Signal]:
+        bh, bl, bc, atr4 = _blocks(df, "4h")
+        mid = bc.rolling(20, min_periods=20).mean()
+        bw = 4 * bc.rolling(20, min_periods=20).std() / mid
+        key = (id(df), len(df), p["q"], "4h")
+        thr = _QCACHE.get(key)
+        if thr is None:
+            if len(_QCACHE) > 128:
+                _QCACHE.clear()
+            thr = _QCACHE[key] = bw.rolling(180, min_periods=90).quantile(p["q"])   # 30 days of 4h bars
+        squeeze_recent = (bw <= thr).astype(float).rolling(2, min_periods=1).max() > 0
+        up = (bc > bh.rolling(20, min_periods=20).max().shift(1)) & squeeze_recent
+        dn = (bc < bl.rolling(20, min_periods=20).min().shift(1)) & squeeze_recent
+        blk = df.index.floor("4h")
+        is_last = (df.index.hour % 4 == 3)          # the hourly bar that closes each 4-hour bar
+        a = atr4.reindex(blk).to_numpy(float)
+        c = df["close"].to_numpy(float)
+        ok = df["regime"].isin(self.regimes).to_numpy() & np.isfinite(a) & is_last
+        df = df.assign(bw_pct=(bw / thr).reindex(blk).to_numpy(float))
+        sigs = []
+        for side, mask in ((1, up), (-1, dn)):
+            ids = np.flatnonzero(ok & mask.reindex(blk, fill_value=False).to_numpy(bool))
+            stop = c - side * p["stop_atr"] * a
+            target = c + side * p["target_r"] * p["stop_atr"] * a
+            sigs += _mk(df, ids, side, "market", c, stop, target, 24 * 7, "bw_pct", self.id)
+        return sigs
+
+
+class DailyPullback(Strategy):
+    """S04's idea on daily bars: in a daily trend, a day that dips through its daily EMA and closes back
+    on the trend side. Decided on the 23:00 bar; stops sized on daily ATR."""
+
+    def signals(self, df: pd.DataFrame, p: dict) -> list[Signal]:
+        dh, dl, dc, _ = _blocks(df, "1D")
+        ema = dc.ewm(span=p["ema"], adjust=False, min_periods=p["ema"]).mean()
+        long_d = (dl <= ema) & (dc > ema)
+        short_d = (dh >= ema) & (dc < ema)
+        day = df.index.floor("1D")
+        is_last = (df.index.hour == 23)
+        d = df["trend_dir"].fillna(0).to_numpy(float)
+        a = df["atr_d"].to_numpy(float)
+        c = df["close"].to_numpy(float)
+        ok = df["regime"].isin(self.regimes).to_numpy() & np.isfinite(a) & is_last
+        df = df.assign(ema_dist_d=((dc - ema) / dc).reindex(day).to_numpy(float))
+        sigs = []
+        for side, mask, trend in ((1, long_d, d > 0), (-1, short_d, d < 0)):
+            ids = np.flatnonzero(ok & trend & mask.reindex(day, fill_value=False).to_numpy(bool))
+            stop = c - side * p["stop_atr"] * a
+            target = c + side * p["target_r"] * p["stop_atr"] * a
+            sigs += _mk(df, ids, side, "market", c, stop, target, 24 * 20, "ema_dist_d", self.id)
+        return sigs
+
+
 LIBRARY: list[Strategy] = [
     TrendFollow(
         id="S00", name="Plain trend-following (yardstick)", family="yardstick",
@@ -259,6 +325,30 @@ LIBRARY: list[Strategy] = [
         regimes=("range", "volatile", "trend"), style="intraday", needs=("oi",),
         grid={"ret_z": [1.5, 2.0], "oi_thr": [0.03, 0.06], "target_r": [1.5, 2.0]},
         defaults={"ret_z": 2.0, "oi_thr": 0.03, "target_r": 1.5}, fit_feature="oi_chg24"),
+    SqueezeBreakout4h(
+        id="S07", name="4-hour squeeze breakout", family="volatility",
+        reason="S03 showed about +0.09R a trade before costs on hourly bars, but costs took 0.15R. The same "
+               "squeeze-then-break idea on 4-hour bars risks several times more price distance per trade, so "
+               "fees and slippage become a much smaller share of each trade.",
+        who_pays="Range sellers and short-volatility positions stopped out when a multi-day range breaks.",
+        checkable="4-hour breakouts after a bottom-decile 4-hour Bollinger bandwidth travel further in the "
+                  "breakout direction over the next week than 4-hour breakouts without a squeeze, net of costs.",
+        kill_if="Net of costs it does no better than random entries with the same exits, or costs still eat "
+                "more than half of the gross edge.",
+        regimes=("range",), style="intraday", needs=(),  # keeps the stricter 100-trade sample bar
+        grid={"q": [0.10, 0.20], "stop_atr": [1.5, 2.5], "target_r": [2.0, 3.0]},
+        defaults={"q": 0.10, "stop_atr": 1.5, "target_r": 2.0}, fit_feature="bw_pct"),
+    DailyPullback(
+        id="S08", name="Daily trend pullback", family="momentum",
+        reason="S04's buy-the-dip-in-a-trend idea on daily bars instead of hourly: fewer, larger trades, so "
+               "costs are a small share of each one (the daily trend yardstick paid about 0.015R a trade).",
+        who_pays="Counter-trend traders fading strength, and slow capital that adds to the trend late.",
+        checkable="In daily trend regimes, days that dip through the daily EMA and close back on the trend side "
+                  "have better 20-day forward returns in the trend direction than random trend-regime days.",
+        kill_if="Pullback days do no better than random days inside the same trend regime, net of costs.",
+        regimes=("trend",), style="slow_swing", needs=(),
+        grid={"ema": [20, 50], "stop_atr": [1.5, 2.5], "target_r": [2.0, 3.0]},
+        defaults={"ema": 20, "stop_atr": 2.5, "target_r": 3.0}, fit_feature="ema_dist_d"),
 ]
 
 BY_ID = {s.id: s for s in LIBRARY}
