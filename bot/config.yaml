@@ -34,7 +34,7 @@ research_coins:
   - {symbol: FTT, binance: FTTUSDT, coinbase: null, slip_mult: 3, delisted: "2022-11"}
 
 history_start: "2020-01-01"   # 4+ years for research
-oi_history: [BTC, ETH]        # daily open-interest files downloaded for these (S06 research)
+oi_history: [BTC, ETH, SOL, XRP, DOGE, BNB]   # daily open-interest files downloaded for these (S06 needs 5+)
 
 # Approvals. Kevin's standing yes (2026-12-01): a strategy that passes all 7 gates and the
 # Skeptic goes straight to PAPER trading, with a Telegram note instead of a yes/no question.

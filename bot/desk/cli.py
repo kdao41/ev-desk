@@ -324,7 +324,7 @@ def run(cfg: dict, force: list[str] | None = None) -> None:
     else:
         try:  # open-interest history keeps filling in a few minutes an hour (for S06)
             from .data.pipeline import oi_progress
-            oi_progress(cfg)
+            oi_progress(cfg, budget_s=600)
         except Exception as e:  # noqa: BLE001
             log_exception("oi_progress", e)
     # 3. live data

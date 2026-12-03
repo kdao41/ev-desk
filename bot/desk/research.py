@@ -202,9 +202,9 @@ def night(cfg: dict) -> dict:
         if sum(strat.has_data(df) for df in uni.values()) < min(2, len(uni)):
             tally["deferred"].append(f"{strat.id} (waiting for data: {', '.join(strat.needs)})")
             continue
-        if strat.needs and sum(strat.has_data(df) for s_, df in pool.items() if s_ not in traded) < 3:
-            # the other-coins robustness check would be untestable: the test waits rather than kills
-            tally["deferred"].append(f"{strat.id} (waiting for {', '.join(strat.needs)} history on other coins)")
+        if strat.needs and sum(strat.has_data(df) for df in pool.values()) < 5:
+            # the coin-by-coin robustness check needs 5+ coins with the data: the test waits rather than kills
+            tally["deferred"].append(f"{strat.id} (waiting for {', '.join(strat.needs)} history on 5+ coins)")
             continue
         need = len(strat.variants()) + 2 * len(strat.grid) + 2
         used = variants_used_today(cfg)
