@@ -14,7 +14,7 @@
     "BCH:funding": "2026-11",
     "BNB:candles": "2026-11",
     "BNB:funding": "2026-11",
-    "BNB:oi": "2022-06-22",
+    "BNB:oi": "2023-04-18",
     "BTC:candles": "2026-11",
     "BTC:funding": "2026-11",
     "BTC:hl_candles": "2026-12-01T06:14:22.756429+00:00",
@@ -22,7 +22,7 @@
     "BTC:oi": "2026-12-01",
     "DOGE:candles": "2026-11",
     "DOGE:funding": "2026-11",
-    "DOGE:oi": "2022-09-26",
+    "DOGE:oi": "2023-07-23",
     "DOT:candles": "2026-11",
     "DOT:funding": "2026-11",
     "ETC:candles": "2026-11",
@@ -44,10 +44,10 @@
     "MATIC:funding": "2026-11",
     "SOL:candles": "2026-11",
     "SOL:funding": "2026-11",
-    "SOL:oi": "2022-09-26",
+    "SOL:oi": "2023-07-23",
     "XRP:candles": "2026-11",
     "XRP:funding": "2026-11",
-    "XRP:oi": "2022-09-26"
+    "XRP:oi": "2023-07-23"
   },
   "last_run": "2026-12-01T16:11:32.062983+00:00"
 }
