@@ -1,5 +1,7 @@
 {
-  "last_check": "2026-12-03T16:08:05.178823+00:00",
-  "notes": [],
+  "last_check": "2026-12-03T17:07:11.920156+00:00",
+  "notes": [
+    "4 errors since last check (see bot/logs)"
+  ],
   "problems": []
 }
