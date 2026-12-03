@@ -51,3 +51,5 @@ MODE: PAPER
 2026-12-03T20:07:30+00:00 run end in 7s; tasks []; alerts 0
 2026-12-03T21:07:54+00:00 run start (MODE: PAPER) force=[]
 2026-12-03T21:08:05+00:00 run end in 11s; tasks ['afternoon_drift']; alerts 0
+2026-12-03T21:15:14+00:00 run start (MODE: PAPER) force=[]
+2026-12-03T21:15:26+00:00 run end in 12s; tasks ['scan']; alerts 0
