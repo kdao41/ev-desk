@@ -197,7 +197,9 @@ def night(cfg: dict) -> dict:
         if time.time() - t0 > cfg["research"]["time_budget_minutes"] * 60:
             tally["deferred"].append(f"{strat.id} (time box)")
             continue
-        if not all(strat.has_data(df) for df in uni.values()):
+        # needs at least two traded coins with the data (open interest is only kept for BTC and ETH);
+        # coins without it simply produce no signals for that strategy
+        if sum(strat.has_data(df) for df in uni.values()) < min(2, len(uni)):
             tally["deferred"].append(f"{strat.id} (waiting for data: {', '.join(strat.needs)})")
             continue
         if strat.needs and sum(strat.has_data(df) for s_, df in pool.items() if s_ not in traded) < 3:
