@@ -1,0 +1,4 @@
+MODE: PAPER
+2026-12-03T00:07:36+00:00 run start (MODE: PAPER) force=[]
+2026-12-03T00:07:49+00:00 variant budget for this run: 100 (run-now request)
+2026-12-03T00:07:49+00:00 run end in 13s; tasks ['eod']; alerts 0
