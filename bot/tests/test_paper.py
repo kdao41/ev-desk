@@ -144,3 +144,56 @@ def test_morning_brief_header_stays_short_with_many_coins():
                            "Paper equity 10,000.00", "")
     head = text.splitlines()[0]
     assert "BTC" in head and "ETH" in head and "others:" in head and "SOL" not in head
+
+
+class _AlwaysLong:
+    """Fake strategy: one long market signal on the last bar, stop 2% below."""
+    id, name, style, regimes = "S99", "test", "intraday", ("range", "trend", "volatile", "unknown")
+
+    def in_regime(self, label):
+        return True
+
+    def signals(self, df, p):
+        from desk.strategies.base import Signal
+        c = float(df["close"].iloc[-1])
+        return [Signal(len(df) - 1, 1, "market", c, c * 0.98, c * 1.04, 48, {"name": "x", "value": 0.0})]
+
+
+def _lab_frame():
+    from desk.features import add_features
+    rows = [[100 + i * 0.01, 100.5 + i * 0.01, 99.5 + i * 0.01, 100 + i * 0.01] for i in range(24 * 60)]
+    return add_features(frame(rows, start="2025-01-01"), load_config())
+
+
+def test_lab_takes_signals_the_main_account_refuses_at_fixed_risk(root):
+    from desk.paper import PaperAccount
+    cfg = load_config()
+    df = _lab_frame()
+    rec = {"params": {"x": 1}, "backtest_id": "BT-X", "lab": True, "oos_mean_r": 0.005, "oos_trades": 500,
+           "base_rate": 0.35, "failed_at": "2. Costs", "ev_stats": {"mean_net_r": 0.005}}
+    main = PaperAccount(cfg)
+    main.consider({"BTC": df}, {"S99": rec}, {"S99": _AlwaysLong()}, {}, {}, [], None)
+    assert main.s["orders"] == []                         # main: near-zero EV is refused
+    lab = PaperAccount(cfg, name="lab")
+    lab.consider({"BTC": df}, {"S99": rec}, {"S99": _AlwaysLong()}, {}, {}, [], None)
+    assert len(lab.s["orders"]) == 1
+    od = lab.s["orders"][0]
+    assert od["order_id"].startswith("LO-")
+    assert abs(od["risk_usd"] - 0.01 * cfg["lab"]["capital"]) / (0.01 * cfg["lab"]["capital"]) < 0.05   # 1% risk
+    assert lab.tickets[0]["lab"] and "LAB, not validated" in __import__("desk.reports", fromlist=["x"]).ticket(lab.tickets[0])
+    lab.save()
+    assert (paths().state / "paper_lab.json").exists() and not (paths().state / "paper.json").exists()
+
+
+def test_lab_picks_only_killed_strategies_that_broke_even(root):
+    from desk import book
+    cfg = load_config()
+    bt = paths().backtests
+    for sid, r in (("S00", 0.024), ("S02", -0.47), ("S07", 0.005)):
+        (bt / f"BT-{sid}").mkdir(parents=True)
+        (bt / f"BT-{sid}" / "summary.json").write_text(json.dumps(
+            {"modal_params": {"a": 1}, "oos_mean_r": r, "oos_trades": 100, "base_rate": 0.4, "failed_at": "2. Costs"}))
+    book.save_strategies({"S00": {"status": "killed", "engine_version": 2, "backtest_id": "BT-S00"},
+                          "S02": {"status": "killed", "engine_version": 2, "backtest_id": "BT-S02"},
+                          "S07": {"status": "killed", "engine_version": 1, "backtest_id": "BT-S07"}})
+    assert set(book.lab_strategies(cfg)) == {"S00"}       # S02 lost money; S07 tested on an old engine

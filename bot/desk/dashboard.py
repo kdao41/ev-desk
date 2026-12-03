@@ -11,7 +11,7 @@ import pandas as pd
 
 from . import book, calibration, events as ev_mod
 from .core import fmt_both, local_tz, now_utc, paths, read_json, write_json
-from .strategies.library import LIBRARY
+from .strategies.library import BY_ID, LIBRARY
 
 
 def _num(x, nd=4):
@@ -58,6 +58,39 @@ def _gate_summary(bt_id: str | None) -> dict:
             "oos_trades": s.get("oos_trades"), "oos_mean_r": _num(s.get("oos_mean_r")),
             "oos_total_r": _num(s.get("oos_total_r"), 2), "dd95": _num(s.get("mc_dd95_pct")),
             "dsr": _num((s.get("dsr") or {}).get("dsr"))}
+
+
+def _lab_section(cfg: dict, marks: dict) -> dict | None:
+    """The experimental account (strategies that broke even out of sample but failed a gate)."""
+    lc = cfg.get("lab") or {}
+    if not lc.get("enabled"):
+        return None
+    from .paper import PaperAccount
+    s = PaperAccount(cfg, name="lab", quiet=True).s
+    eq = s["equity"]
+    pos = []
+    for p in s["positions"]:
+        m = marks.get(p["symbol"])
+        unreal = (p["side"] * (m - p["entry_px"]) * p["size"] - p["fees"] - p["slippage"] - p["funding"]) if m else None
+        pos.append({"id": p["trade_id"], "strategy": p["strategy"], "market": p["symbol"],
+                    "side": "LONG" if p["side"] > 0 else "SHORT", "entry": p["entry_px"], "stop": p["stop"],
+                    "target": p["target"], "mark": m, "unreal": _num(unreal, 2),
+                    "r_now": _num(unreal / p["risk_usd"]) if unreal is not None and p["risk_usd"] else None})
+    closed = [t for t in s["trades"] if t.get("r_multiple") not in (None, "")]
+    trades = [{"id": t["trade_id"], "strategy": t["strategy"], "market": t["market"], "side": t["side"],
+               "entry_time": t["entry_time"], "exit_time": t["exit_time"], "r": _num(t["r_multiple"], 3),
+               "pnl": _num(t["pnl"], 2), "reason": t.get("exit_reason", "")} for t in closed[-100:]]
+    rs = [float(t["r_multiple"]) for t in closed]
+    strats = [{"id": sid, "name": getattr(BY_ID.get(sid), "name", sid), "oos_r": _num(r["oos_mean_r"], 3),
+               "failed_at": r["failed_at"], "backtest_id": r["backtest_id"]}
+              for sid, r in sorted(book.lab_strategies(cfg).items())]
+    return {"capital": lc.get("capital"), "equity": _num(eq, 2), "day_pnl": _num(eq - s["day_start_equity"], 2),
+            "drawdown": _num(1 - eq / s["equity_high"]) if s["equity_high"] else 0, "halted": s["halted"],
+            "positions": pos, "orders": len(s["orders"]), "trades": trades, "strategies": strats,
+            "n_closed": len(rs), "sum_r": _num(sum(rs), 2) if rs else None,
+            "avg_r": _num(sum(rs) / len(rs), 3) if rs else None,
+            "win_rate": _num(sum(r > 0 for r in rs) / len(rs)) if rs else None,
+            "equity_curve": _downsample(s.get("equity_curve", []), 400)}
 
 
 def build(cfg: dict, acct, frames: dict, ctx: dict, health: dict, run_info: dict) -> dict:
@@ -209,6 +242,7 @@ def build(cfg: dict, acct, frames: dict, ctx: dict, health: dict, run_info: dict
         "alerts": alerts[-30:][::-1], "brief": _latest_report("morning"), "eod": _latest_report("eod"),
         "tickets": _latest_report("tickets"),
         "costs": costs_info, "readiness": ready, "research_pool": pool,
+        "lab_account": _lab_section(cfg, marks),
     }
     write_json(paths().root / "docs" / "data.json", out)
     return out

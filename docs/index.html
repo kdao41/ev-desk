@@ -196,6 +196,15 @@
   </div>
   <div class="card"><h2>Closed paper trades</h2><p class="sub">Newest first. Every number has a trade ID.</p><div class="table-wrap" id="trades"></div></div>
 
+  <div class="section-title" id="lab-title">Experimental account (not validated)</div>
+  <div class="card" id="lab-card"><h2 id="lab-h">Lab paper account</h2>
+    <p class="sub">A separate $10,000 paper account. Strategies that broke even or better after costs out of sample, but failed a gate, trade here exactly as tested: every signal, 1% risk, same daily limit, trade cap and kill switch. It shows whether the backtest holds up live. It never counts toward calibration or "ready".</p>
+    <div id="lab-summary"></div>
+    <div class="table-wrap" id="lab-strategies"></div>
+    <h2 style="margin-top:16px">Open lab positions</h2><div class="table-wrap" id="lab-positions"></div>
+    <h2 style="margin-top:16px">Closed lab trades</h2><div class="table-wrap" id="lab-trades"></div>
+  </div>
+
   <div class="section-title">Calibration</div>
   <div class="grid-2">
     <div class="card" id="card-cal">
@@ -708,6 +717,37 @@
     ], (DATA.trades || []).slice().reverse().slice(0, 25), "No closed paper trades yet."));
   }
 
+  function renderLab() {
+    var L = DATA.lab_account;
+    ["lab-title", "lab-card"].forEach(function (id) { document.getElementById(id).hidden = !L; });
+    if (!L) return;
+    var sm = clear(document.getElementById("lab-summary"));
+    sm.appendChild(el("p", { cls: "mono", text:
+      "Equity " + money(L.equity) + " (started " + money(L.capital) + ") · today " + smoney(L.day_pnl) +
+      " · drawdown " + pct(L.drawdown, 1) + " · closed " + L.n_closed + " trade(s)" +
+      (L.n_closed ? ", total " + sr(L.sum_r) + ", average " + sr(L.avg_r, 3) + ", win rate " + pct(L.win_rate, 0) : "") +
+      (L.halted ? " · HALTED by kill switch" : "") }));
+    clear(document.getElementById("lab-strategies")).appendChild(table([
+      { h: "Strategy", f: function (s) { return s.id + " " + s.name; } },
+      { h: "Backtest R/trade (after costs)", cls: "r", f: function (s) { return sr(s.oos_r, 3); } },
+      { h: "Gate it failed", f: function (s) { return s.failed_at; } },
+      { h: "Backtest", f: function (s) { return s.backtest_id; } }
+    ], L.strategies, "No strategy qualifies for the lab right now."));
+    clear(document.getElementById("lab-positions")).appendChild(table([
+      { h: "Trade", f: function (p) { return p.id; } }, { h: "Strategy", f: function (p) { return p.strategy; } },
+      { h: "Market", f: function (p) { return p.market + " " + p.side; } },
+      { h: "Entry", cls: "r", f: function (p) { return px(p.entry); } }, { h: "Stop", cls: "r", f: function (p) { return px(p.stop); } },
+      { h: "Mark", cls: "r", f: function (p) { return px(p.mark); } }, { h: "Open P&L", cls: "r", f: function (p) { return smoney(p.unreal); } },
+      { h: "R now", cls: "r", f: function (p) { return sr(p.r_now); } }
+    ], L.positions, "No open lab positions."));
+    clear(document.getElementById("lab-trades")).appendChild(table([
+      { h: "Trade", f: function (t) { return t.id; } }, { h: "Strategy", f: function (t) { return t.strategy; } },
+      { h: "Market", f: function (t) { return t.market + " " + t.side; } }, { h: "Entry", f: function (t) { return local(t.entry_time); } },
+      { h: "Exit", f: function (t) { return local(t.exit_time); } }, { h: "Exit reason", f: function (t) { return t.reason; } },
+      { h: "R", cls: "r", f: function (t) { return sr(t.r); } }, { h: "P&L", cls: "r", f: function (t) { return smoney(t.pnl); } }
+    ], (L.trades || []).slice().reverse().slice(0, 25), "No closed lab trades yet."));
+  }
+
   function renderScorecard() {
     var s = DATA.stats || {}, box = clear(document.getElementById("scorecard"));
     var n = s.n_closed || 0;
@@ -783,7 +823,7 @@
 
   function render() {
     renderHeader(); renderBanners(); renderTiles(); drawEquity(); drawR(); renderRoles(); renderStrategies();
-    renderMarkets(); renderBook(); drawCal(); renderScorecard(); renderToday();
+    renderMarkets(); renderBook(); renderLab(); drawCal(); renderScorecard(); renderToday();
   }
 
   // ---------- loading: Pages copy and raw copy, newest wins; keep the last render on failure

@@ -34,9 +34,10 @@ class PaperAccount:
         self.base_costs = Costs.from_cfg(cfg)
         self.slip_mult = {c["symbol"]: float(c.get("slip_mult", 1.0)) for c in cfg["universe"]}
         self.costs = self.base_costs  # kept for callers that don't know the coin
+        self.lab = name == "lab"
         fname = "paper.json" if name == "main" else f"paper_{name}.json"
         self.path = paths().state / fname
-        cap = cfg["account"]["paper_capital"]
+        cap = (cfg.get("lab") or {}).get("capital", cfg["account"]["paper_capital"]) if self.lab else cfg["account"]["paper_capital"]
         self.s = read_json(self.path, {
             "mode": "PAPER", "cash_equity": cap, "equity": cap, "equity_high": cap,
             "day": None, "day_start_equity": cap, "entries_today": 0, "day_blocked": False,
@@ -169,7 +170,7 @@ class PaperAccount:
     def _open(self, od: dict, t, px: float, slip_amt: float, row, maker: bool = False) -> None:
         self.s["orders"].remove(od)
         self.s["seq"] += 1
-        tid = f"{'P' if self.name == 'main' else 'X'}-{t:%Y%m%d}-{self.s['seq']:04d}"
+        tid = f"{'P' if self.name == 'main' else ('L' if self.lab else 'X')}-{t:%Y%m%d}-{self.s['seq']:04d}"
         size = od["size"]
         risk_usd = size * abs(px - od["stop"])
         p = {"trade_id": tid, "strategy": od["strategy"], "symbol": od["symbol"], "side": od["side"],
@@ -267,7 +268,11 @@ class PaperAccount:
                 for s in sigs:
                     row = df.iloc[i]
                     regime = str(row.get("regime", "unknown"))
-                    card = ev_card(rec, cfg)
+                    if self.lab:  # forward test of the strategy exactly as backtested
+                        card = {"p": rec.get("base_rate", 0.0), "ev": rec.get("oos_mean_r", 0.0),
+                                "n": rec.get("oos_trades", 0), "avg_win": 0.0, "avg_loss": 1.0}
+                    else:
+                        card = ev_card(rec, cfg)
                     m = meta.get(sym, {})
                     szd = int(m.get("szDecimals", 4))
                     cx = ctx.get(sym, {})
@@ -280,24 +285,33 @@ class PaperAccount:
                     target = round_price(s.target, szd, "down" if side > 0 else "up") if s.target else None
                     sig = Signal(s.i, side, s.kind, entry, stop, target, s.max_hold, s.tag)
                     evs = ev_mod.status_at((t + pd.Timedelta(hours=1)).to_pydatetime(), cfg, events)
-                    frac, why = risk_fraction(cfg, card.get("p", 0), card.get("avg_win", 0), card.get("avg_loss", 1),
-                                              regime == "volatile", evs["state"] == "half_size")
+                    if self.lab:
+                        frac = cfg["lab"]["risk_per_trade"] * (0.5 if evs["state"] == "half_size" else 1.0)
+                        why = "lab: fixed risk" + (", half size after an event" if evs["state"] == "half_size" else "")
+                    else:
+                        frac, why = risk_fraction(cfg, card.get("p", 0), card.get("avg_win", 0), card.get("avg_loss", 1),
+                                                  regime == "volatile", evs["state"] == "half_size")
                     size, risk_usd, note = size_order(cfg, self.s["equity"], entry, stop, frac, szd)
-                    sc = score(rec, strat, regime, int(row.get("regime_days", 0) or 0), s.tag.get("value", float("nan")),
-                               sig, atr_now, size * entry, float(cx.get("day_ntl_volume", 0) or 0), spread, cfg)
+                    if self.lab:
+                        sc = {"total": None, "regime_match": True}
+                    else:
+                        sc = score(rec, strat, regime, int(row.get("regime_days", 0) or 0), s.tag.get("value", float("nan")),
+                                   sig, atr_now, size * entry, float(cx.get("day_ntl_volume", 0) or 0), spread, cfg)
                     item = {"strategy": sid, "symbol": sym, "side": "LONG" if side > 0 else "SHORT",
                             "signal_time": _iso(t), "entry": entry, "stop": stop, "target": target,
                             "kind": s.kind, "size": size, "risk_usd": risk_usd, "score": sc, "card": card,
-                            "regime": regime, "backtest_id": rec.get("backtest_id"), "sizing": why, "note": note}
+                            "regime": regime, "backtest_id": rec.get("backtest_id"), "sizing": why, "note": note,
+                            "lab": self.lab, "failed_at": rec.get("failed_at", "")}
                     reasons = []
-                    if not sc["regime_match"]:
-                        reasons.append(f"regime '{regime}' not one it was built for")
-                    if sc["total"] < cfg["ev"]["min_score"]:
-                        reasons.append(f"score {sc['total']}/10 below {cfg['ev']['min_score']}")
-                    if not (card.get("ev", -1) > cfg["ev"]["threshold_r"]):
-                        reasons.append(f"EV {card.get('ev', float('nan')):+.2f}R below {cfg['ev']['threshold_r']}R")
-                    if card.get("n", 0) < cfg["ev"]["min_analogs"]:
-                        reasons.append(f"{card.get('n', 0)} analogs < {cfg['ev']['min_analogs']}")
+                    if not self.lab:  # the lab takes every signal, like the backtest did
+                        if not sc["regime_match"]:
+                            reasons.append(f"regime '{regime}' not one it was built for")
+                        if sc["total"] < cfg["ev"]["min_score"]:
+                            reasons.append(f"score {sc['total']}/10 below {cfg['ev']['min_score']}")
+                        if not (card.get("ev", -1) > cfg["ev"]["threshold_r"]):
+                            reasons.append(f"EV {card.get('ev', float('nan')):+.2f}R below {cfg['ev']['threshold_r']}R")
+                        if card.get("n", 0) < cfg["ev"]["min_analogs"]:
+                            reasons.append(f"{card.get('n', 0)} analogs < {cfg['ev']['min_analogs']}")
                     if side < 0 and not a["allow_short"]:
                         reasons.append("shorts not allowed")
                     if self.s["halted"]:
@@ -330,9 +344,9 @@ class PaperAccount:
                                 reasons.append(f"correlated or total open risk full ({rwhy})")
                     item["blocked_by"] = reasons
                     if reasons:
-                        if sc["regime_match"] and card.get("ev", -1) > 0:
+                        if not self.lab and sc["regime_match"] and card.get("ev", -1) > 0:
                             self.watchlist.append(item)
-                        log_event("skip", "; ".join(reasons), sym, sid)
+                        log_event("skip", ("[lab] " if self.lab else "") + "; ".join(reasons), sym, sid)
                         continue
                     self._place(item, s, rec, t)
 
@@ -354,7 +368,7 @@ class PaperAccount:
 
     def _place(self, item: dict, s: Signal, rec: dict, t) -> None:
         self.s["oseq"] += 1
-        oid = f"O-{t:%Y%m%d}-{self.s['oseq']:04d}"
+        oid = f"{'LO' if self.lab else 'O'}-{t:%Y%m%d}-{self.s['oseq']:04d}"
         active = t + pd.Timedelta(hours=self.cfg["execution"]["signal_delay_bars"])
         expiry = self.cfg["execution"]["limit_expiry_bars"] if s.kind == "limit" else 1
         side = 1 if item["side"] == "LONG" else -1
@@ -370,8 +384,9 @@ class PaperAccount:
         self.s["entries_today"] += 1
         item["order_id"] = oid
         self.tickets.append(item)
-        log_event("order", f"{item['side']} {item['kind']} {item['size']} @ {item['entry']} stop {item['stop']} "
-                  f"target {item['target']} score {item['score']['total']}", item["symbol"], item["strategy"], oid)
+        log_event("order", ("[lab] " if self.lab else "") + f"{item['side']} {item['kind']} {item['size']} @ {item['entry']} "
+                  f"stop {item['stop']} target {item['target']} score {item['score']['total']}",
+                  item["symbol"], item["strategy"], oid)
 
     # ---------------- closing check and event gap risk
     def closing_check(self, frames: dict[str, pd.DataFrame]) -> None:

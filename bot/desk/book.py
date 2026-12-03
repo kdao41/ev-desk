@@ -40,6 +40,32 @@ def set_status(sid: str, status: str, **extra) -> None:
     log_event("status", f"{old} -> {status} {extra.get('note', '')}", strategy=sid)
 
 
+def lab_strategies(cfg: dict) -> dict:
+    """Killed strategies (tested on the current engine) whose out-of-sample mean R per trade after
+    costs was at least lab.min_oos_net_r. They trade the experimental account with their tested params."""
+    import json as _json
+    lc = cfg.get("lab") or {}
+    if not lc.get("enabled"):
+        return {}
+    from .research import ENGINE_VERSION
+    out = {}
+    for sid, rec in strategies_state().items():
+        if sid in (lc.get("exclude") or []) or rec.get("status") != "killed":
+            continue
+        if (rec.get("engine_version") or 0) < ENGINE_VERSION or not rec.get("backtest_id"):
+            continue
+        f = paths().backtests / rec["backtest_id"] / "summary.json"
+        if not f.exists():
+            continue
+        sm = _json.loads(f.read_text())
+        if sm.get("modal_params") and (sm.get("oos_mean_r") if sm.get("oos_mean_r") is not None else -9) >= lc.get("min_oos_net_r", 0.0):
+            out[sid] = {"params": sm["modal_params"], "backtest_id": rec["backtest_id"], "lab": True,
+                        "oos_mean_r": float(sm["oos_mean_r"]), "oos_trades": int(sm.get("oos_trades") or 0),
+                        "base_rate": float(sm.get("base_rate") or 0), "failed_at": sm.get("failed_at") or "",
+                        "ev_stats": {"mean_net_r": float(sm["oos_mean_r"])}}
+    return out
+
+
 def deployed() -> dict:
     return {k: v for k, v in strategies_state().items() if v.get("status") == "paper"}
 

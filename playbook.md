@@ -37,6 +37,10 @@ Changing any of them is a rule change: edit `bot/config.yaml` on GitHub (that ed
 * **Research-only coins (never traded):** BNB (no Coinbase price to cross-check) plus delisted MATIC,
   LUNA and FTT on purpose. Every strategy is tuned and tested on all 17 coins, then judged coin by coin
   and on the 13 traded coins. Thinner coins get 1.5–3x the slippage, in backtests and paper fills alike.
+* **Experimental (lab) account (Kevin, 2026-12-03):** killed strategies whose out-of-sample mean after costs was
+  0R or better trade a separate $10,000 paper account exactly as tested (every signal, fixed 1% risk, same daily
+  limit, trade cap, kill switch and correlation rule). Forward data only: never counts toward calibration, the
+  scorecard or "ready", and a lab strategy reaches the main account only by passing every gate.
 * **More coins, same risk:** positions that move together (correlation above 0.7) count as one 1% bet,
   so an altcoin trade in the same direction as an open BTC trade gets no extra room. Still at most
   3 trades a day and 3% open risk in total.

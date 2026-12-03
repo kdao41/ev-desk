@@ -346,6 +346,16 @@ def run(cfg: dict, force: list[str] | None = None) -> None:
     acct.process(frames, events)
     acct.closing_check(frames)
     acct.event_gap_guard(frames, events, now)
+    lab = None
+    if (cfg.get("lab") or {}).get("enabled"):
+        try:  # experimental account: positions, stops and limits managed every hour like the main one
+            lab = PaperAccount(cfg, name="lab")
+            lab.process(frames, events)
+            lab.closing_check(frames)
+            lab.event_gap_guard(frames, events, now)
+        except Exception as e:  # noqa: BLE001
+            alerts.append("lab: " + log_exception("lab", e))
+            lab = None
     for sym, n in fails.items():
         if n >= 2:  # second failure: close that paper position and alert. Never loop.
             for p in [p for p in acct.s["positions"] if p["symbol"] == sym]:
@@ -366,15 +376,23 @@ def run(cfg: dict, force: list[str] | None = None) -> None:
             acct.consider(frames, book.deployed(), BY_ID, meta, ctx, events, cbpx)
         except Exception as e:  # noqa: BLE001
             alerts.append("signals: " + log_exception("consider", e))
+        if lab is not None:
+            try:
+                lab.consider(frames, book.lab_strategies(cfg), BY_ID, meta, ctx, events, cbpx)
+            except Exception as e:  # noqa: BLE001
+                alerts.append("lab signals: " + log_exception("lab_consider", e))
         for sid, rec in book.challengers().items():  # shadow paper for challengers
             sh = PaperAccount(cfg, name=f"shadow_{sid}", quiet=True)
             sh.process(frames, events)
             sh.consider(frames, {sid: rec}, BY_ID, meta, ctx, events, cbpx)
             sh.save()
     acct.save()
+    if lab is not None:
+        lab.save()
+        alerts += ["[LAB] " + x for x in lab.alerts]
     # tickets go out the moment an order is placed
     tk = read_json(paths().state / "tickets.json", [])
-    for item in acct.tickets:
+    for item in acct.tickets + (lab.tickets if lab is not None else []):
         notify.send("tickets", reports.ticket(item))
         tk.append({**json.loads(json.dumps(item, default=str)), "placed": now.isoformat()})
     write_json(paths().state / "tickets.json", tk[-50:])

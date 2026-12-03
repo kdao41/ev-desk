@@ -20,6 +20,13 @@ def _f(x, fmt="{:+.2f}", na="-"):
 def ticket(item: dict) -> str:
     c = item["card"]
     tgt = _f(item["target"], "{}")
+    if item.get("lab"):
+        return (f"[LAB, not validated] {item['side']} {item['symbol']} entry {item['entry']} ({item['kind']})\n"
+                f"stop {item['stop']}, target {tgt}, size {item['size']}, risk ${item['risk_usd']:.0f}\n"
+                f"strategy {item['strategy']}: {_f(c.get('ev'), '{:+.3f}')} R/trade out of sample after costs, "
+                f"failed gate {item.get('failed_at') or '?'}\n"
+                f"order {item.get('order_id', '-')}, backtest {item.get('backtest_id', '-')}\n"
+                f"MODE: PAPER (experimental account)")
     return (f"{item['side']} {item['symbol']} entry {item['entry']} ({item['kind']})\n"
             f"stop {item['stop']}, target {tgt}, size {item['size']}\n"
             f"strategy {item['strategy']}, EV {_f(c.get('ev'))} R, P(win) {_f(c.get('p'), '{:.0%}')}, "

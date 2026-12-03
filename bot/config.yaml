@@ -43,6 +43,18 @@ oi_history: [BTC, ETH, SOL, XRP, DOGE, BNB]   # daily open-interest files downlo
 approvals:
   auto_promote_to_paper: true   # [false = ask "yes A-0001" for each strategy]
 
+# Experimental paper account (Kevin, 2026-12-03: "take more risks to see if it's working").
+# Strategies that at least broke even after costs out of sample, but did not pass every gate,
+# trade a SEPARATE $10,000 paper account exactly as they were backtested: every signal, fixed 1%
+# risk, no score/EV filter. Same daily limit, trade cap, kill switch and correlation rule.
+# Labelled "LAB, not validated" everywhere; never counts toward calibration or "ready".
+lab:
+  enabled: true
+  capital: 10000
+  risk_per_trade: 0.01          # [1%] same bet size as the main account
+  min_oos_net_r: 0.0            # out-of-sample mean R per trade after costs must be >= this
+  exclude: []                   # strategy IDs to keep out
+
 account:
   paper_capital: 10000
   risk_per_trade: 0.01        # [1%]
