@@ -1,7 +1,7 @@
 {
-  "date": "2026-12-03T03:08:00.722374+00:00",
+  "date": "2026-12-03T03:37:42.487104+00:00",
   "deferred": [
-    "S06 (waiting for data: oi)"
+    "S06 (waiting for oi history on other coins)"
   ],
   "killed": 0,
   "pool": [

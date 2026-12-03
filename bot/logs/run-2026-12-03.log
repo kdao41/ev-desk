@@ -12,3 +12,6 @@ MODE: PAPER
 2026-12-03T03:07:57+00:00 variant budget for this run: 100 (run-now request)
 2026-12-03T03:08:00+00:00 research night: {'tested': 0, 'survived': 0, 'killed': 0, 'reasons': [], 'runs': [], 'deferred': ['S06 (waiting for data: oi)'], 'pool': ['ADA', 'ATOM', 'AVAX', 'BCH', 'BNB', 'BTC', 'DOGE', 'DOT', 'ETC', 'ETH', 'FTT', 'LINK', 'LTC', 'LUNA', 'MATIC', 'SOL', 'XRP']}
 2026-12-03T03:08:00+00:00 run end in 13s; tasks ['research']; alerts 0
+2026-12-03T03:37:30+00:00 run start (MODE: PAPER) force=[]
+2026-12-03T03:37:42+00:00 research night: {'tested': 0, 'survived': 0, 'killed': 0, 'reasons': [], 'runs': [], 'deferred': ['S06 (waiting for oi history on other coins)'], 'pool': ['ADA', 'ATOM', 'AVAX', 'BCH', 'BNB', 'BTC', 'DOGE', 'DOT', 'ETC', 'ETH', 'FTT', 'LINK', 'LTC', 'LUNA', 'MATIC', 'SOL', 'XRP']}
+2026-12-03T03:37:42+00:00 run end in 12s; tasks ['research']; alerts 0

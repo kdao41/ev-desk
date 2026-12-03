@@ -433,44 +433,44 @@
   },
   "events": [
     {
-      "hours": 159.9,
+      "hours": 159.4,
       "local": "Wed Dec 09, 01:00 PM CST",
       "name": "FOMC statement",
       "utc": "2026-12-09T19:00:00+00:00"
     },
     {
-      "hours": 178.4,
+      "hours": 177.9,
       "local": "Thu Dec 10, 07:30 AM CST",
       "name": "CPI (Nov 2026 data)",
       "utc": "2026-12-10T13:30:00+00:00"
     },
     {
-      "hours": 994.4,
+      "hours": 993.9,
       "local": "Wed Jan 13, 07:30 AM CST",
       "name": "CPI (Dec 2026 data)",
       "utc": "2027-01-13T13:30:00+00:00"
     },
     {
-      "hours": 1335.9,
+      "hours": 1335.4,
       "local": "Wed Jan 27, 01:00 PM CST",
       "name": "FOMC statement (tentative)",
       "utc": "2027-01-27T19:00:00+00:00"
     },
     {
-      "hours": 1690.4,
+      "hours": 1689.9,
       "local": "Thu Feb 11, 07:30 AM CST",
       "name": "CPI (Jan 2027 data)",
       "utc": "2027-02-11T13:30:00+00:00"
     },
     {
-      "hours": 2338.4,
+      "hours": 2337.9,
       "local": "Wed Mar 10, 07:30 AM CST",
       "name": "CPI (Feb 2027 data)",
       "utc": "2027-03-10T13:30:00+00:00"
     }
   ],
-  "generated_local": "2026-12-03 03:08 UTC / Wed Dec 02 09:08 PM CST",
-  "generated_utc": "2026-12-03T03:08:00+00:00",
+  "generated_local": "2026-12-03 03:37 UTC / Wed Dec 02 09:37 PM CST",
+  "generated_utc": "2026-12-03T03:37:42+00:00",
   "lab": "EV Desk",
   "markets": [
     {
@@ -2903,12 +2903,12 @@
     "trades": 0
   },
   "research": {
-    "budget": 100,
+    "budget": 50,
     "distinct_variants": 68,
     "night": {
-      "date": "2026-12-03T03:08:00.722374+00:00",
+      "date": "2026-12-03T03:37:42.487104+00:00",
       "deferred": [
-        "S06 (waiting for data: oi)"
+        "S06 (waiting for oi history on other coins)"
       ],
       "killed": 0,
       "note": null,
@@ -2940,7 +2940,7 @@
   ],
   "run": {
     "alerts": 0,
-    "duration_s": 13,
+    "duration_s": 12,
     "first_run": "2026-12-01T05:59:47.560091+00:00",
     "health_ok": true,
     "last_tasks": {
@@ -2949,7 +2949,7 @@
       "monthly": "2026-12-01T16:06:51.061753+00:00",
       "morning_brief": "2026-12-02T13:07:16.866823+00:00",
       "rank": "2026-12-02T11:07:10.762847+00:00",
-      "research": "2026-12-03T03:07:47.873262+00:00",
+      "research": "2026-12-03T03:37:30.084262+00:00",
       "scan": "2026-12-03T02:07:37.748426+00:00",
       "weekly": "2026-12-01T05:59:47.560091+00:00"
     },
@@ -2975,7 +2975,7 @@
         "weekday": 6
       }
     },
-    "started_utc": "2026-12-03T03:07:47+00:00",
+    "started_utc": "2026-12-03T03:37:30+00:00",
     "tasks": [
       "research"
     ]
