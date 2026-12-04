@@ -16,3 +16,4 @@ The graveyard. Each entry names the gate it failed. No retest within a month unl
 | 2026-12-02 | S05 Daily breakout trend | 2. Costs | OOS mean -0.009R at 1x costs, -0.045R at 2.0x (avg cost 0.032R/trade: fees 0.006, slippage 0.006, funding +0.019; venue hyperliquid) | BT-20261202-S05-1 |
 | 2026-12-02 | S07 4-hour squeeze breakout | 2. Costs | OOS mean +0.005R at 1x costs, -0.079R at 2.0x (avg cost 0.079R/trade: fees 0.036, slippage 0.039, funding +0.004; venue hyperliquid) | BT-20261202-S07-1 |
 | 2026-12-02 | S08 Daily trend pullback | 2. Costs | OOS mean -0.065R at 1x costs, -0.102R at 2.0x (avg cost 0.030R/trade: fees 0.009, slippage 0.009, funding +0.012; venue hyperliquid) | BT-20261202-S08-1 |
+| 2026-12-04 | S06 Open-interest divergence | 2. Costs | OOS mean -0.012R at 1x costs, -0.068R at 2.0x (avg cost 0.053R/trade: fees 0.027, slippage 0.025, funding +0.001; venue hyperliquid) | BT-20261204-S06-1 |

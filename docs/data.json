@@ -22,6 +22,12 @@
   },
   "alerts": [
     {
+      "detail": "research -> killed failed 2. Costs (BT-20261204-S06-1)",
+      "kind": "status",
+      "strategy": "S06",
+      "time_utc": "2026-12-04T03:07:33+00:00"
+    },
+    {
       "detail": "telegram poll failed: ConnectionError(ProtocolError('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer')))",
       "kind": "error",
       "strategy": "",
@@ -194,12 +200,6 @@
       "kind": "status",
       "strategy": "S04",
       "time_utc": "2026-12-01T06:18:47+00:00"
-    },
-    {
-      "detail": "research -> killed failed 2. Costs (BT-20261201-S03-1)",
-      "kind": "status",
-      "strategy": "S03",
-      "time_utc": "2026-12-01T06:17:28+00:00"
     }
   ],
   "approvals": [],
@@ -252,19 +252,19 @@
     "binance_ok": true,
     "binance_probe": "HTTP 200",
     "latest_bar": {
-      "ADA": "2026-12-04T01:00:00+00:00",
-      "ATOM": "2026-12-04T01:00:00+00:00",
-      "AVAX": "2026-12-04T01:00:00+00:00",
-      "BCH": "2026-12-04T01:00:00+00:00",
-      "BTC": "2026-12-04T01:00:00+00:00",
-      "DOGE": "2026-12-04T01:00:00+00:00",
-      "DOT": "2026-12-04T01:00:00+00:00",
-      "ETC": "2026-12-04T01:00:00+00:00",
-      "ETH": "2026-12-04T01:00:00+00:00",
-      "LINK": "2026-12-04T01:00:00+00:00",
-      "LTC": "2026-12-04T01:00:00+00:00",
-      "SOL": "2026-12-04T01:00:00+00:00",
-      "XRP": "2026-12-04T01:00:00+00:00"
+      "ADA": "2026-12-04T02:00:00+00:00",
+      "ATOM": "2026-12-04T02:00:00+00:00",
+      "AVAX": "2026-12-04T02:00:00+00:00",
+      "BCH": "2026-12-04T02:00:00+00:00",
+      "BTC": "2026-12-04T02:00:00+00:00",
+      "DOGE": "2026-12-04T02:00:00+00:00",
+      "DOT": "2026-12-04T02:00:00+00:00",
+      "ETC": "2026-12-04T02:00:00+00:00",
+      "ETH": "2026-12-04T02:00:00+00:00",
+      "LINK": "2026-12-04T02:00:00+00:00",
+      "LTC": "2026-12-04T02:00:00+00:00",
+      "SOL": "2026-12-04T02:00:00+00:00",
+      "XRP": "2026-12-04T02:00:00+00:00"
     },
     "telegram": "paired"
   },
@@ -619,6 +619,11 @@
       "2026-12-04T01:00:00+00:00",
       10000.0,
       10000.0
+    ],
+    [
+      "2026-12-04T02:00:00+00:00",
+      10000.0,
+      10000.0
     ]
   ],
   "event_state": {
@@ -626,51 +631,51 @@
   },
   "events": [
     {
-      "hours": 136.9,
+      "hours": 135.9,
       "local": "Wed Dec 09, 01:00 PM CST",
       "name": "FOMC statement",
       "utc": "2026-12-09T19:00:00+00:00"
     },
     {
-      "hours": 155.4,
+      "hours": 154.4,
       "local": "Thu Dec 10, 07:30 AM CST",
       "name": "CPI (Nov 2026 data)",
       "utc": "2026-12-10T13:30:00+00:00"
     },
     {
-      "hours": 971.4,
+      "hours": 970.4,
       "local": "Wed Jan 13, 07:30 AM CST",
       "name": "CPI (Dec 2026 data)",
       "utc": "2027-01-13T13:30:00+00:00"
     },
     {
-      "hours": 1312.9,
+      "hours": 1311.9,
       "local": "Wed Jan 27, 01:00 PM CST",
       "name": "FOMC statement (tentative)",
       "utc": "2027-01-27T19:00:00+00:00"
     },
     {
-      "hours": 1667.4,
+      "hours": 1666.4,
       "local": "Thu Feb 11, 07:30 AM CST",
       "name": "CPI (Jan 2027 data)",
       "utc": "2027-02-11T13:30:00+00:00"
     },
     {
-      "hours": 2315.4,
+      "hours": 2314.4,
       "local": "Wed Mar 10, 07:30 AM CST",
       "name": "CPI (Feb 2027 data)",
       "utc": "2027-03-10T13:30:00+00:00"
     }
   ],
-  "generated_local": "2026-12-04 02:08 UTC / Thu Dec 03 08:08 PM CST",
-  "generated_utc": "2026-12-04T02:08:04+00:00",
+  "generated_local": "2026-12-04 03:07 UTC / Thu Dec 03 09:07 PM CST",
+  "generated_utc": "2026-12-04T03:07:33+00:00",
   "lab": "EV Desk",
   "lab_account": {
     "avg_r": null,
     "capital": 10000,
-    "day_pnl": 3.07,
+    "day_pnl": 14.37,
     "drawdown": 0.0,
-    "equity": 10003.07,
+    "equity": 10014.37,
     "equity_curve": [
       [
         "2026-12-03T20:00:00+00:00",
@@ -695,6 +700,10 @@
       [
         "2026-12-04T01:00:00+00:00",
         10003.07
+      ],
+      [
+        "2026-12-04T02:00:00+00:00",
+        10014.37
       ]
     ],
     "halted": false,
@@ -704,26 +713,26 @@
       {
         "entry": 52851.0,
         "id": "L-20261204-0001",
-        "mark": 52518.0,
+        "mark": 52000.0,
         "market": "BTC",
-        "r_now": 0.0358,
+        "r_now": 0.0979,
         "side": "SHORT",
         "stop": 61192.0,
         "strategy": "S00",
         "target": null,
-        "unreal": 3.58
+        "unreal": 9.78
       },
       {
         "entry": 1.1159,
         "id": "L-20261204-0002",
-        "mark": 1.1161,
+        "mark": 1.1046,
         "market": "ATOM",
-        "r_now": -0.0051,
+        "r_now": 0.046,
         "side": "SHORT",
         "stop": 1.3408,
         "strategy": "S00",
         "target": null,
-        "unreal": -0.51
+        "unreal": 4.59
       }
     ],
     "strategies": [
@@ -755,20 +764,19 @@
   },
   "markets": [
     {
-      "bar": "2026-12-04T01:00:00+00:00",
-      "bw_pct": 0.9736,
-      "chg24": -0.1175,
-      "chg7d": -0.1348,
+      "bar": "2026-12-04T02:00:00+00:00",
+      "bw_pct": 0.9458,
+      "chg24": -0.1231,
+      "chg7d": -0.1519,
       "dir": -1,
       "funding_1h": null,
       "funding_z": null,
-      "oi_chg24": 0.2498,
-      "price": 52518.0,
-      "range_ratio": 3.11,
+      "oi_chg24": 0.2063,
+      "price": 52000.0,
+      "range_ratio": 2.1,
       "regime": "volatile",
       "regime_days": 1,
       "spark": [
-        61310.0,
         61399.0,
         61402.0,
         61769.0,
@@ -935,26 +943,26 @@
         53734.0,
         52850.0,
         52859.0,
-        52518.0
+        52518.0,
+        52000.0
       ],
       "symbol": "BTC",
-      "vol_ratio": 3.4
+      "vol_ratio": 2.88
     },
     {
-      "bar": "2026-12-04T01:00:00+00:00",
-      "bw_pct": 0.9014,
-      "chg24": -0.0396,
-      "chg7d": -0.0588,
+      "bar": "2026-12-04T02:00:00+00:00",
+      "bw_pct": 0.8986,
+      "chg24": -0.0417,
+      "chg7d": -0.0764,
       "dir": -1,
       "funding_1h": null,
       "funding_z": null,
-      "oi_chg24": 0.1681,
-      "price": 1601.0,
-      "range_ratio": 1.99,
+      "oi_chg24": 0.1691,
+      "price": 1590.3,
+      "range_ratio": 1.62,
       "regime": "volatile",
       "regime_days": 1,
       "spark": [
-        1721.9,
         1728.5,
         1732.0,
         1741.3,
@@ -1121,26 +1129,26 @@
         1633.3,
         1614.1,
         1611.3,
-        1601.0
+        1601.0,
+        1590.3
       ],
       "symbol": "ETH",
-      "vol_ratio": 1.28
+      "vol_ratio": 2.1
     },
     {
-      "bar": "2026-12-04T01:00:00+00:00",
-      "bw_pct": 0.9458,
-      "chg24": -0.0373,
-      "chg7d": -0.0393,
+      "bar": "2026-12-04T02:00:00+00:00",
+      "bw_pct": 0.9472,
+      "chg24": -0.0394,
+      "chg7d": -0.0577,
       "dir": -1,
       "funding_1h": null,
       "funding_z": null,
-      "oi_chg24": 0.0408,
-      "price": 68.64,
-      "range_ratio": 1.93,
+      "oi_chg24": 0.0518,
+      "price": 68.178,
+      "range_ratio": 1.44,
       "regime": "volatile",
       "regime_days": 1,
       "spark": [
-        72.356,
         72.737,
         72.763,
         73.093,
@@ -1307,26 +1315,26 @@
         69.86,
         68.766,
         69.239,
-        68.64
+        68.64,
+        68.178
       ],
       "symbol": "SOL",
-      "vol_ratio": 1.56
+      "vol_ratio": 1.48
     },
     {
-      "bar": "2026-12-04T01:00:00+00:00",
-      "bw_pct": 0.8514,
-      "chg24": -0.0831,
-      "chg7d": -0.0984,
+      "bar": "2026-12-04T02:00:00+00:00",
+      "bw_pct": 0.8292,
+      "chg24": -0.0841,
+      "chg7d": -0.1133,
       "dir": -1,
       "funding_1h": null,
       "funding_z": null,
-      "oi_chg24": 0.143,
-      "price": 0.85532,
-      "range_ratio": 1.93,
+      "oi_chg24": 0.1466,
+      "price": 0.85026,
+      "range_ratio": 1.06,
       "regime": "volatile",
       "regime_days": 1,
       "spark": [
-        0.95889,
         0.96118,
         0.95982,
         0.97049,
@@ -1493,26 +1501,26 @@
         0.86518,
         0.85035,
         0.86355,
-        0.85532
+        0.85532,
+        0.85026
       ],
       "symbol": "XRP",
-      "vol_ratio": 0.94
+      "vol_ratio": 2.23
     },
     {
-      "bar": "2026-12-04T01:00:00+00:00",
+      "bar": "2026-12-04T02:00:00+00:00",
       "bw_pct": 0.8681,
-      "chg24": -0.0224,
-      "chg7d": 0.0024,
+      "chg24": -0.0291,
+      "chg7d": -0.0224,
       "dir": -1,
       "funding_1h": null,
       "funding_z": null,
-      "oi_chg24": -0.0095,
-      "price": 0.056886,
-      "range_ratio": 2.0,
+      "oi_chg24": -0.0204,
+      "price": 0.056189,
+      "range_ratio": 1.85,
       "regime": "trend",
       "regime_days": 10,
       "spark": [
-        0.057474,
         0.0577,
         0.057658,
         0.058079,
@@ -1679,26 +1687,26 @@
         0.057129,
         0.056403,
         0.057069,
-        0.056886
+        0.056886,
+        0.056189
       ],
       "symbol": "DOGE",
-      "vol_ratio": 1.32
+      "vol_ratio": 1.27
     },
     {
-      "bar": "2026-12-04T01:00:00+00:00",
-      "bw_pct": 0.7736,
-      "chg24": -0.0177,
-      "chg7d": -0.0499,
+      "bar": "2026-12-04T02:00:00+00:00",
+      "bw_pct": 0.7708,
+      "chg24": -0.0291,
+      "chg7d": -0.0675,
       "dir": -1,
       "funding_1h": null,
       "funding_z": null,
-      "oi_chg24": -0.0803,
-      "price": 0.14178,
-      "range_ratio": 1.45,
+      "oi_chg24": -0.0816,
+      "price": 0.14056,
+      "range_ratio": 1.32,
       "regime": "trend",
       "regime_days": 13,
       "spark": [
-        0.15074,
         0.15134,
         0.15151,
         0.15295,
@@ -1865,26 +1873,26 @@
         0.1422,
         0.14069,
         0.14153,
-        0.14178
+        0.14178,
+        0.14056
       ],
       "symbol": "ADA",
-      "vol_ratio": 1.6
+      "vol_ratio": 1.17
     },
     {
-      "bar": "2026-12-04T01:00:00+00:00",
-      "bw_pct": 0.7764,
-      "chg24": -0.0304,
-      "chg7d": -0.0732,
+      "bar": "2026-12-04T02:00:00+00:00",
+      "bw_pct": 0.7653,
+      "chg24": -0.0353,
+      "chg7d": -0.0945,
       "dir": -1,
       "funding_1h": null,
       "funding_z": null,
-      "oi_chg24": -0.0325,
-      "price": 8.6485,
-      "range_ratio": 1.49,
+      "oi_chg24": -0.0328,
+      "price": 8.5714,
+      "range_ratio": 1.44,
       "regime": "trend",
       "regime_days": 19,
       "spark": [
-        9.466,
         9.494,
         9.5979,
         9.6797,
@@ -2051,26 +2059,26 @@
         8.7185,
         8.6029,
         8.6635,
-        8.6485
+        8.6485,
+        8.5714
       ],
       "symbol": "LINK",
-      "vol_ratio": 0.67
+      "vol_ratio": 0.91
     },
     {
-      "bar": "2026-12-04T01:00:00+00:00",
-      "bw_pct": 0.6861,
-      "chg24": -0.0374,
-      "chg7d": -0.0887,
+      "bar": "2026-12-04T02:00:00+00:00",
+      "bw_pct": 0.6792,
+      "chg24": -0.0425,
+      "chg7d": -0.1015,
       "dir": -1,
       "funding_1h": null,
       "funding_z": null,
-      "oi_chg24": -0.0338,
-      "price": 40.196,
-      "range_ratio": 1.6,
+      "oi_chg24": -0.0968,
+      "price": 39.881,
+      "range_ratio": 1.29,
       "regime": "trend",
       "regime_days": 10,
       "spark": [
-        44.386,
         44.388,
         44.601,
         44.771,
@@ -2237,26 +2245,26 @@
         40.53,
         40.105,
         40.209,
-        40.196
+        40.196,
+        39.881
       ],
       "symbol": "LTC",
-      "vol_ratio": 2.78
+      "vol_ratio": 1.43
     },
     {
-      "bar": "2026-12-04T01:00:00+00:00",
+      "bar": "2026-12-04T02:00:00+00:00",
       "bw_pct": 0.8375,
-      "chg24": -0.0317,
-      "chg7d": -0.0598,
+      "chg24": -0.0369,
+      "chg7d": -0.0797,
       "dir": -1,
       "funding_1h": null,
       "funding_z": null,
-      "oi_chg24": -0.045,
-      "price": 6.2309,
-      "range_ratio": 1.85,
+      "oi_chg24": -0.0233,
+      "price": 6.1638,
+      "range_ratio": 1.41,
       "regime": "trend",
       "regime_days": 19,
       "spark": [
-        6.6975,
         6.7274,
         6.7444,
         6.784,
@@ -2423,26 +2431,26 @@
         6.314,
         6.2322,
         6.2742,
-        6.2309
+        6.2309,
+        6.1638
       ],
       "symbol": "AVAX",
-      "vol_ratio": 0.74
+      "vol_ratio": 1.43
     },
     {
-      "bar": "2026-12-04T01:00:00+00:00",
-      "bw_pct": 0.9583,
-      "chg24": -0.0479,
-      "chg7d": -0.0676,
+      "bar": "2026-12-04T02:00:00+00:00",
+      "bw_pct": 0.9569,
+      "chg24": -0.0559,
+      "chg7d": -0.0876,
       "dir": -1,
       "funding_1h": null,
       "funding_z": null,
-      "oi_chg24": 0.0066,
-      "price": 0.63244,
-      "range_ratio": 1.75,
+      "oi_chg24": 0.0114,
+      "price": 0.62508,
+      "range_ratio": 1.52,
       "regime": "volatile",
       "regime_days": 1,
       "spark": [
-        0.68506,
         0.68743,
         0.68775,
         0.69313,
@@ -2609,26 +2617,26 @@
         0.65536,
         0.63971,
         0.63888,
-        0.63244
+        0.63244,
+        0.62508
       ],
       "symbol": "DOT",
-      "vol_ratio": 2.59
+      "vol_ratio": 1.9
     },
     {
-      "bar": "2026-12-04T01:00:00+00:00",
+      "bar": "2026-12-04T02:00:00+00:00",
       "bw_pct": 0.9111,
-      "chg24": -0.0465,
-      "chg7d": -0.0268,
+      "chg24": -0.047,
+      "chg7d": -0.0632,
       "dir": -1,
       "funding_1h": null,
       "funding_z": null,
-      "oi_chg24": -0.1695,
-      "price": 206.54,
-      "range_ratio": 1.95,
+      "oi_chg24": -0.2124,
+      "price": 204.02,
+      "range_ratio": 1.8,
       "regime": "volatile",
       "regime_days": 1,
       "spark": [
-        217.79,
         216.13,
         214.38,
         215.05,
@@ -2795,26 +2803,26 @@
         210.43,
         207.48,
         207.77,
-        206.54
+        206.54,
+        204.02
       ],
       "symbol": "BCH",
-      "vol_ratio": 0.68
+      "vol_ratio": 0.44
     },
     {
-      "bar": "2026-12-04T01:00:00+00:00",
-      "bw_pct": 0.8278,
-      "chg24": -0.0342,
-      "chg7d": -0.0967,
+      "bar": "2026-12-04T02:00:00+00:00",
+      "bw_pct": 0.8222,
+      "chg24": -0.0391,
+      "chg7d": -0.1142,
       "dir": -1,
       "funding_1h": null,
       "funding_z": null,
-      "oi_chg24": 0.1367,
-      "price": 5.3535,
-      "range_ratio": 1.56,
+      "oi_chg24": 0.133,
+      "price": 5.2893,
+      "range_ratio": 1.66,
       "regime": "volatile",
       "regime_days": 1,
       "spark": [
-        5.9713,
         5.977,
         5.9885,
         6.0221,
@@ -2981,26 +2989,26 @@
         5.4155,
         5.3267,
         5.3506,
-        5.3535
+        5.3535,
+        5.2893
       ],
       "symbol": "ETC",
-      "vol_ratio": 1.86
+      "vol_ratio": 1.02
     },
     {
-      "bar": "2026-12-04T01:00:00+00:00",
-      "bw_pct": 0.7861,
-      "chg24": -0.0417,
-      "chg7d": -0.0821,
+      "bar": "2026-12-04T02:00:00+00:00",
+      "bw_pct": 0.7528,
+      "chg24": -0.0464,
+      "chg7d": -0.0991,
       "dir": -1,
       "funding_1h": null,
       "funding_z": null,
-      "oi_chg24": 0.0257,
-      "price": 1.1161,
-      "range_ratio": 1.08,
+      "oi_chg24": 0.0244,
+      "price": 1.1046,
+      "range_ratio": 1.34,
       "regime": "trend",
       "regime_days": 19,
       "spark": [
-        1.2261,
         1.2343,
         1.2455,
         1.243,
@@ -3167,10 +3175,11 @@
         1.1222,
         1.1151,
         1.1169,
-        1.1161
+        1.1161,
+        1.1046
       ],
       "symbol": "ATOM",
-      "vol_ratio": 1.07
+      "vol_ratio": 0.86
     }
   ],
   "mode": "PAPER",
@@ -3185,20 +3194,20 @@
   },
   "research": {
     "budget": 50,
-    "distinct_variants": 68,
+    "distinct_variants": 76,
     "night": {
-      "date": "2026-12-03T03:37:42.487104+00:00",
-      "deferred": [
-        "S06 (waiting for oi history on other coins)"
-      ],
-      "killed": 0,
+      "date": "2026-12-04T03:07:33.628028+00:00",
+      "deferred": [],
+      "killed": 1,
       "note": null,
-      "runs": [],
+      "runs": [
+        "BT-20261204-S06-1"
+      ],
       "survived": 0,
-      "tested": 0,
-      "top_reason": null
+      "tested": 1,
+      "top_reason": "2. Costs"
     },
-    "variants_today": 0
+    "variants_today": 8
   },
   "research_pool": [
     "BTC",
@@ -3221,7 +3230,7 @@
   ],
   "run": {
     "alerts": 0,
-    "duration_s": 11,
+    "duration_s": 23,
     "first_run": "2026-12-01T05:59:47.560091+00:00",
     "health_ok": true,
     "last_tasks": {
@@ -3230,7 +3239,7 @@
       "monthly": "2026-12-01T16:06:51.061753+00:00",
       "morning_brief": "2026-12-03T13:07:34.464488+00:00",
       "rank": "2026-12-03T11:07:41.211542+00:00",
-      "research": "2026-12-03T03:37:30.084262+00:00",
+      "research": "2026-12-04T03:07:10.851423+00:00",
       "scan": "2026-12-04T02:07:53.683104+00:00",
       "weekly": "2026-12-01T05:59:47.560091+00:00"
     },
@@ -3256,9 +3265,9 @@
         "weekday": 6
       }
     },
-    "started_utc": "2026-12-04T02:07:53+00:00",
+    "started_utc": "2026-12-04T03:07:10+00:00",
     "tasks": [
-      "scan"
+      "research"
     ]
   },
   "stats": {
@@ -3567,23 +3576,54 @@
       "who_pays": "Traders who sell strength early and investors who rebalance late."
     },
     {
-      "backtest_id": null,
+      "backtest_id": "BT-20261204-S06-1",
+      "dd95": 0.3205,
+      "dsr": 0.0535,
       "ev_mean_r": null,
+      "failed_at": "2. Costs",
       "family": "positioning",
+      "gate_detail": {
+        "1. Reason": "reason, losing side, checkable prediction and kill rule written before testing",
+        "2. Costs": "OOS mean -0.012R at 1x costs, -0.068R at 2.0x (avg cost 0.053R/trade: fees 0.027, slippage 0.025, funding +0.001; venue hyperliquid)",
+        "3. Out of sample": "14 walk-forward windows (train 12m, test 3m) on 17 coins. Combined OOS -4.6R over 376 trades; 8/14 test windows positive",
+        "4. Robustness": "neighbours positive 0% (3 tested); coins positive 67% of 6 with 20+ trades; traded coins (BTC+ETH+SOL+XRP+DOGE+ADA+LINK+LTC+AVAX+DOT+BCH+ETC+ATOM) +0.003R over 319 trades; phases {\"bull\": 0.137, \"bear\": 0.041, \"chop\": -0.101}; years {\"2023\"",
+        "5. Luck check": "worst-5% shuffled drawdown 32.1% of account on the 180 trades the account would take (limit 15%); deflated Sharpe probability 0.053 after 76 variants tried (need 0.95)",
+        "6. Baseline": "OOS mean -0.012R vs random-entry 90th pct -0.036R; annual Sharpe -0.08 vs buy & hold 0.41 vs plain trend-following 0.53",
+        "7. Sample": "376 out-of-sample trades (need 100); 319 on the traded coins (need 30)"
+      },
+      "gates": {
+        "1. Reason": true,
+        "2. Costs": false,
+        "3. Out of sample": false,
+        "4. Robustness": false,
+        "5. Luck check": false,
+        "6. Baseline": false,
+        "7. Sample": true
+      },
       "id": "S06",
-      "last_change": null,
+      "last_change": {
+        "from": "research",
+        "note": "failed 2. Costs (BT-20261204-S06-1)",
+        "time": "2026-12-04T03:07:33+00:00",
+        "to": "killed"
+      },
       "name": "Open-interest divergence",
       "needs": [
         "oi"
       ],
+      "oos_mean_r": -0.0123,
+      "oos_total_r": -4.63,
+      "oos_trades": 376,
       "paper_avg_r": null,
       "paper_n": 0,
+      "passed": false,
       "regimes": [
         "range",
         "volatile",
         "trend"
       ],
-      "status": "research",
+      "skeptic": {},
+      "status": "killed",
       "style": "intraday",
       "trades_per_month": null,
       "who_pays": "Shorts forced to cover in a squeeze (or longs liquidated in a dump) at bad prices."

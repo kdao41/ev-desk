@@ -131,6 +131,24 @@
     "passed_all": false,
     "status": "killed"
   },
+  "S06": {
+    "backtest_id": "BT-20261204-S06-1",
+    "engine_version": 2,
+    "history": [
+      {
+        "from": "research",
+        "note": "failed 2. Costs (BT-20261204-S06-1)",
+        "time": "2026-12-04T03:07:33+00:00",
+        "to": "killed"
+      }
+    ],
+    "killed_on": "2026-12-04T03:07:33.626673+00:00",
+    "killed_regime": "range",
+    "last_tested": "2026-12-04T03:07:33.626666+00:00",
+    "note": "failed 2. Costs (BT-20261204-S06-1)",
+    "passed_all": false,
+    "status": "killed"
+  },
   "S07": {
     "backtest_id": "BT-20261202-S07-1",
     "engine_version": 2,

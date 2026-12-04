@@ -1,9 +1,7 @@
 {
-  "date": "2026-12-03T03:37:42.487104+00:00",
-  "deferred": [
-    "S06 (waiting for oi history on other coins)"
-  ],
-  "killed": 0,
+  "date": "2026-12-04T03:07:33.628028+00:00",
+  "deferred": [],
+  "killed": 1,
   "pool": [
     "ADA",
     "ATOM",
@@ -23,9 +21,14 @@
     "SOL",
     "XRP"
   ],
-  "reasons": [],
-  "runs": [],
+  "reasons": [
+    "2. Costs"
+  ],
+  "runs": [
+    "BT-20261204-S06-1"
+  ],
   "survived": 0,
-  "tested": 0,
-  "variants_used_today": 0
+  "tested": 1,
+  "top_reason": "2. Costs",
+  "variants_used_today": 8
 }
