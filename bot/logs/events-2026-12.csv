@@ -44,3 +44,5 @@ time_utc,mode,kind,symbol,strategy,ref,detail
 2026-12-04T00:07:48+00:00,PAPER,skip,BCH,S00,,"[lab] correlated or total open risk full (reduced: open risk 100 of 300, correlated cluster 100 of 100)"
 2026-12-04T00:07:48+00:00,PAPER,skip,ETC,S00,,"[lab] correlated or total open risk full (reduced: open risk 100 of 300, correlated cluster 100 of 100)"
 2026-12-04T00:07:48+00:00,PAPER,order,ATOM,S00,LO-20261203-0002,[lab] SHORT market 443.06 @ 1.1151 stop 1.3408 target None score None
+2026-12-04T01:07:43+00:00,PAPER,fill,BTC,S00,LO-20261203-0001,L-20261204-0001 SHORT 0.01198 @ 52851.0 stop 61192.0
+2026-12-04T01:07:43+00:00,PAPER,fill,ATOM,S00,LO-20261203-0002,L-20261204-0002 SHORT 443.06 @ 1.1159 stop 1.3408
