@@ -42,3 +42,8 @@ appended below by the bot.
 
 - No closed paper trades.
 - Lesson: No trade is a valid result: nothing cleared score 8+ and +0.15R after costs. (auto)
+
+### Daily review 2026-12-03
+
+- No closed paper trades.
+- Lesson: No trade is a valid result: nothing cleared score 8+ and +0.15R after costs. (auto)

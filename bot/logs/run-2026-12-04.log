@@ -1,0 +1,3 @@
+MODE: PAPER
+2026-12-04T00:07:37+00:00 run start (MODE: PAPER) force=[]
+2026-12-04T00:07:49+00:00 run end in 12s; tasks ['eod']; alerts 0

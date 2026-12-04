@@ -1,1 +1,66 @@
-[]
+[
+  {
+    "backtest_id": "BT-20261202-S00-1",
+    "blocked_by": [],
+    "card": {
+      "avg_loss": 1.0,
+      "avg_win": 0.0,
+      "ev": 0.02374937666860848,
+      "n": 1960,
+      "p": 0.5217904024567435
+    },
+    "entry": 52850.0,
+    "failed_at": "5. Luck check",
+    "kind": "market",
+    "lab": true,
+    "note": "",
+    "order_id": "LO-20261203-0001",
+    "placed": "2026-12-04T00:07:37.872227+00:00",
+    "regime": "trend",
+    "risk_usd": 99.93715999999999,
+    "score": {
+      "regime_match": true,
+      "total": null
+    },
+    "side": "SHORT",
+    "signal_time": "2026-12-03T23:00:00+00:00",
+    "size": 0.01198,
+    "sizing": "lab: fixed risk",
+    "stop": 61192.0,
+    "strategy": "S00",
+    "symbol": "BTC",
+    "target": null
+  },
+  {
+    "backtest_id": "BT-20261202-S00-1",
+    "blocked_by": [],
+    "card": {
+      "avg_loss": 1.0,
+      "avg_win": 0.0,
+      "ev": 0.02374937666860848,
+      "n": 1960,
+      "p": 0.5217904024567435
+    },
+    "entry": 1.1151,
+    "failed_at": "5. Luck check",
+    "kind": "market",
+    "lab": true,
+    "note": "",
+    "order_id": "LO-20261203-0002",
+    "placed": "2026-12-04T00:07:37.872227+00:00",
+    "regime": "trend",
+    "risk_usd": 99.998642,
+    "score": {
+      "regime_match": true,
+      "total": null
+    },
+    "side": "SHORT",
+    "signal_time": "2026-12-03T23:00:00+00:00",
+    "size": 443.06,
+    "sizing": "lab: fixed risk",
+    "stop": 1.3408,
+    "strategy": "S00",
+    "symbol": "ATOM",
+    "target": null
+  }
+]
