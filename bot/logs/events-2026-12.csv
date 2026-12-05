@@ -65,3 +65,4 @@ time_utc,mode,kind,symbol,strategy,ref,detail
 2026-12-05T07:02:33+00:00,PAPER,error,,,,"telegram poll failed: ConnectionError(ProtocolError('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer')))"
 2026-12-05T07:03:46+00:00,PAPER,error,,,,"telegram poll failed: ConnectionError(ProtocolError('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer')))"
 2026-12-05T22:39:59+00:00,PAPER,error,,,,"telegram poll failed: ConnectionError(ProtocolError('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer')))"
+2026-12-05T22:56:20+00:00,PAPER,error,,,,"telegram poll failed: ConnectionError(ProtocolError('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer')))"
