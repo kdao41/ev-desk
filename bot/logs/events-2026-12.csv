@@ -47,3 +47,16 @@ time_utc,mode,kind,symbol,strategy,ref,detail
 2026-12-04T01:07:43+00:00,PAPER,fill,BTC,S00,LO-20261203-0001,L-20261204-0001 SHORT 0.01198 @ 52851.0 stop 61192.0
 2026-12-04T01:07:43+00:00,PAPER,fill,ATOM,S00,LO-20261203-0002,L-20261204-0002 SHORT 443.06 @ 1.1159 stop 1.3408
 2026-12-04T03:07:33+00:00,PAPER,status,,S06,,research -> killed failed 2. Costs (BT-20261204-S06-1)
+2026-12-05T00:07:31+00:00,PAPER,skip,BTC,S00,,[lab] already positioned
+2026-12-05T00:07:31+00:00,PAPER,skip,ETH,S00,,"[lab] correlated or total open risk full (reduced: open risk 200 of 305, correlated cluster 200 of 102)"
+2026-12-05T00:07:31+00:00,PAPER,skip,SOL,S00,,"[lab] correlated or total open risk full (reduced: open risk 200 of 305, correlated cluster 200 of 102)"
+2026-12-05T00:07:31+00:00,PAPER,skip,XRP,S00,,"[lab] correlated or total open risk full (reduced: open risk 200 of 305, correlated cluster 200 of 102)"
+2026-12-05T00:07:31+00:00,PAPER,skip,DOGE,S00,,"[lab] correlated or total open risk full (reduced: open risk 200 of 305, correlated cluster 200 of 102)"
+2026-12-05T00:07:31+00:00,PAPER,skip,ADA,S00,,"[lab] correlated or total open risk full (reduced: open risk 200 of 305, correlated cluster 200 of 102)"
+2026-12-05T00:07:31+00:00,PAPER,skip,LINK,S00,,"[lab] correlated or total open risk full (reduced: open risk 200 of 305, correlated cluster 200 of 102)"
+2026-12-05T00:07:31+00:00,PAPER,skip,LTC,S00,,"[lab] correlated or total open risk full (reduced: open risk 200 of 305, correlated cluster 200 of 102)"
+2026-12-05T00:07:31+00:00,PAPER,skip,AVAX,S00,,"[lab] correlated or total open risk full (reduced: open risk 200 of 305, correlated cluster 200 of 102)"
+2026-12-05T00:07:31+00:00,PAPER,skip,DOT,S00,,"[lab] correlated or total open risk full (reduced: open risk 200 of 305, correlated cluster 200 of 102)"
+2026-12-05T00:07:31+00:00,PAPER,skip,BCH,S00,,"[lab] correlated or total open risk full (reduced: open risk 200 of 305, correlated cluster 200 of 102)"
+2026-12-05T00:07:31+00:00,PAPER,skip,ETC,S00,,"[lab] correlated or total open risk full (reduced: open risk 200 of 305, correlated cluster 200 of 102)"
+2026-12-05T00:07:31+00:00,PAPER,skip,ATOM,S00,,[lab] already positioned

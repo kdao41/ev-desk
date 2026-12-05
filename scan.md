@@ -1,24 +1,24 @@
-# Scan — 2026-12-04 21:07 UTC / Fri Dec 04 03:07 PM CST (big move)
+# Scan — 2026-12-05 00:07 UTC / Fri Dec 04 06:07 PM CST (big move)
 
 Extremes vs each market's own 30-day norm. Cards use real past analogs, standard exit (2 ATR stop, 2R target, 24h max), win rate shrunk toward the base rate.
 
 | market | regime | funding z | OI 24h | volume | 1h range | last bar (ATR) | bandwidth pctile (30d) | Coinbase vs HL | 7d return |
 |---|---|---|---|---|---|---|---|---|---|
-| BTC | volatile | +- | +12.9% | 15.1x | 3.3x | +0.0 | 92% | -0.18% | -18.4% |
-| ETH | volatile | +- | +6.3% | 9.7x | 2.7x | -0.4 | 61% | -0.12% | -7.7% |
-| SOL | volatile | +- | +3.5% | 8.8x | 3.0x | +0.1 | 96% | -0.13% | -13.5% |
-| XRP | volatile | +- | +5.4% | 7.4x | 1.9x | +0.1 | 97% | -0.06% | -18.2% |
-| DOGE | trend | +- | -2.7% | 5.2x | 2.9x | -0.2 | 71% | -0.07% | -6.8% |
-| ADA | trend | +- | +4.7% | 7.6x | 2.5x | +0.1 | 73% | +0.05% | -9.4% |
-| LINK | trend | +- | +0.2% | 8.0x | 2.6x | -0.3 | 78% | -0.03% | -12.8% |
-| LTC | trend | +- | -5.8% | 16.5x | 2.6x | -0.7 | 83% | -0.04% | -14.9% |
-| AVAX | trend | +- | -6.5% | 6.5x | 2.2x | +0.1 | 65% | -0.04% | -10.4% |
-| DOT | volatile | +- | +8.1% | 8.9x | 2.6x | +0.2 | 93% | -0.01% | -13.3% |
-| BCH | volatile | +- | +5.5% | 6.0x | 2.4x | +0.4 | 80% | +0.05% | -6.0% |
-| ETC | volatile | +- | +2.0% | 6.3x | 2.4x | -0.5 | 92% | -0.02% | -15.8% |
-| ATOM | trend | +- | -1.6% | 2.3x | 2.5x | +0.6 | 82% | +0.00% | -13.6% |
+| BTC | volatile | +- | -5.3% | 27.9x | 9.7x | -0.3 | 98% | -0.07% | -24.0% |
+| ETH | volatile | +- | -4.9% | 31.7x | 7.8x | +0.1 | 95% | +0.01% | -14.9% |
+| SOL | volatile | +- | -0.7% | 40.4x | 9.0x | +0.5 | 100% | +0.09% | -19.6% |
+| XRP | volatile | +- | +0.1% | 19.6x | 9.8x | +0.3 | 100% | +0.09% | -22.5% |
+| DOGE | trend | +- | +0.0% | 71.7x | 9.4x | -0.2 | 100% | +0.12% | -18.6% |
+| ADA | trend | +- | +4.0% | 45.4x | 8.7x | -0.1 | 98% | +0.04% | -18.2% |
+| LINK | trend | +- | -4.9% | 42.8x | 7.8x | +0.4 | 99% | +0.05% | -19.3% |
+| LTC | trend | +- | -2.7% | 62.1x | 7.8x | -0.3 | 100% | +0.37% | -25.6% |
+| AVAX | trend | +- | -8.2% | 22.4x | 6.9x | +0.2 | 96% | +0.12% | -17.7% |
+| DOT | volatile | +- | +6.0% | 18.9x | 6.9x | -0.0 | 100% | +0.13% | -24.0% |
+| BCH | volatile | +- | +3.6% | 11.5x | 7.6x | -0.4 | 100% | +0.14% | -16.4% |
+| ETC | volatile | +- | -4.3% | 6.4x | 7.5x | -0.2 | 100% | +1.48% | -24.9% |
+| ATOM | trend | +- | -8.4% | 19.2x | 6.3x | -0.0 | 100% | +0.18% | -22.8% |
 
-Momentum leader (7d): BCH -6.0%
+Momentum leader (7d): ETH -14.9%
 
 ## Candidate cards
 
