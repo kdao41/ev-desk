@@ -1011,44 +1011,44 @@
   },
   "events": [
     {
-      "hours": 59.9,
+      "hours": 59.4,
       "local": "Wed Dec 09, 01:00 PM CST",
       "name": "FOMC statement",
       "utc": "2026-12-09T19:00:00+00:00"
     },
     {
-      "hours": 78.4,
+      "hours": 77.9,
       "local": "Thu Dec 10, 07:30 AM CST",
       "name": "CPI (Nov 2026 data)",
       "utc": "2026-12-10T13:30:00+00:00"
     },
     {
-      "hours": 894.4,
+      "hours": 893.9,
       "local": "Wed Jan 13, 07:30 AM CST",
       "name": "CPI (Dec 2026 data)",
       "utc": "2027-01-13T13:30:00+00:00"
     },
     {
-      "hours": 1235.9,
+      "hours": 1235.4,
       "local": "Wed Jan 27, 01:00 PM CST",
       "name": "FOMC statement (tentative)",
       "utc": "2027-01-27T19:00:00+00:00"
     },
     {
-      "hours": 1590.4,
+      "hours": 1589.9,
       "local": "Thu Feb 11, 07:30 AM CST",
       "name": "CPI (Jan 2027 data)",
       "utc": "2027-02-11T13:30:00+00:00"
     },
     {
-      "hours": 2238.4,
+      "hours": 2237.9,
       "local": "Wed Mar 10, 07:30 AM CST",
       "name": "CPI (Feb 2027 data)",
       "utc": "2027-03-10T13:30:00+00:00"
     }
   ],
-  "generated_local": "2026-12-07 07:07 UTC / Mon Dec 07 01:07 AM CST",
-  "generated_utc": "2026-12-07T07:07:32+00:00",
+  "generated_local": "2026-12-07 07:37 UTC / Mon Dec 07 01:37 AM CST",
+  "generated_utc": "2026-12-07T07:37:52+00:00",
   "lab": "EV Desk",
   "lab_account": {
     "avg_r": null,
@@ -1435,6 +1435,20 @@
         "oos_r": 0.005
       },
       {
+        "backtest_id": "BT-20261202-S05-1",
+        "failed_at": "2. Costs",
+        "id": "S05",
+        "name": "Daily breakout trend",
+        "oos_r": -0.009
+      },
+      {
+        "backtest_id": "BT-20261204-S06-1",
+        "failed_at": "2. Costs",
+        "id": "S06",
+        "name": "Open-interest divergence",
+        "oos_r": -0.012
+      },
+      {
         "backtest_id": "BT-20261202-S07-1",
         "failed_at": "2. Costs",
         "id": "S07",
@@ -1445,6 +1459,9 @@
     "sum_r": null,
     "trades": [],
     "win_rate": null
+  },
+  "macro_account": {
+    "status": "waiting for the first price download"
   },
   "markets": [
     {
@@ -3911,8 +3928,8 @@
     "FTT"
   ],
   "run": {
-    "alerts": 0,
-    "duration_s": 9,
+    "alerts": 1,
+    "duration_s": 657,
     "first_run": "2026-12-01T05:59:47.560091+00:00",
     "health_ok": true,
     "last_tasks": {
@@ -3947,7 +3964,7 @@
         "weekday": 6
       }
     },
-    "started_utc": "2026-12-07T07:07:23+00:00",
+    "started_utc": "2026-12-07T07:26:55+00:00",
     "tasks": []
   },
   "stats": {

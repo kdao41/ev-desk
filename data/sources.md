@@ -7355,3 +7355,50 @@ All timestamps are UTC.
 | 2026-12-07T07:07:31+00:00 | hyperliquid | fundingHistory | ETC | 2026-12-07..2026-12-07 | 4 | ok | https://api.hyperliquid.xyz/info |
 | 2026-12-07T07:07:31+00:00 | hyperliquid | candleSnapshot 1h | ATOM | 2026-12-07 02:00..2026-12-07 06:00 | 5 | ok | https://api.hyperliquid.xyz/info |
 | 2026-12-07T07:07:32+00:00 | hyperliquid | fundingHistory | ATOM | 2026-12-07..2026-12-07 | 4 | ok | https://api.hyperliquid.xyz/info |
+| 2026-12-07T07:26:58+00:00 | hyperliquid | metaAndAssetCtxs | BTC+ETH+SOL+XRP+DOGE+ADA+LINK+LTC+AVAX+DOT+BCH+ETC+ATOM | 2026-12-07 07:26 | 13 | ok | https://api.hyperliquid.xyz/info |
+| 2026-12-07T07:26:59+00:00 | hyperliquid | candleSnapshot 1h | BTC | 2026-12-07 03:00..2026-12-07 06:00 | 4 | ok | https://api.hyperliquid.xyz/info |
+| 2026-12-07T07:26:59+00:00 | hyperliquid | fundingHistory | BTC | 2026-12-07..2026-12-07 | 3 | ok | https://api.hyperliquid.xyz/info |
+| 2026-12-07T07:26:59+00:00 | hyperliquid | candleSnapshot 1h | ETH | 2026-12-07 03:00..2026-12-07 06:00 | 4 | ok | https://api.hyperliquid.xyz/info |
+| 2026-12-07T07:26:59+00:00 | hyperliquid | fundingHistory | ETH | 2026-12-07..2026-12-07 | 3 | ok | https://api.hyperliquid.xyz/info |
+| 2026-12-07T07:26:59+00:00 | hyperliquid | candleSnapshot 1h | SOL | 2026-12-07 03:00..2026-12-07 06:00 | 4 | ok | https://api.hyperliquid.xyz/info |
+| 2026-12-07T07:27:00+00:00 | hyperliquid | fundingHistory | SOL | 2026-12-07..2026-12-07 | 3 | ok | https://api.hyperliquid.xyz/info |
+| 2026-12-07T07:27:00+00:00 | hyperliquid | candleSnapshot 1h | XRP | 2026-12-07 03:00..2026-12-07 06:00 | 4 | ok | https://api.hyperliquid.xyz/info |
+| 2026-12-07T07:27:00+00:00 | hyperliquid | fundingHistory | XRP | 2026-12-07..2026-12-07 | 3 | ok | https://api.hyperliquid.xyz/info |
+| 2026-12-07T07:27:00+00:00 | hyperliquid | candleSnapshot 1h | DOGE | 2026-12-07 03:00..2026-12-07 06:00 | 4 | ok | https://api.hyperliquid.xyz/info |
+| 2026-12-07T07:27:00+00:00 | hyperliquid | fundingHistory | DOGE | 2026-12-07..2026-12-07 | 3 | ok | https://api.hyperliquid.xyz/info |
+| 2026-12-07T07:27:01+00:00 | hyperliquid | candleSnapshot 1h | ADA | 2026-12-07 03:00..2026-12-07 06:00 | 4 | ok | https://api.hyperliquid.xyz/info |
+| 2026-12-07T07:27:01+00:00 | hyperliquid | fundingHistory | ADA | 2026-12-07..2026-12-07 | 3 | ok | https://api.hyperliquid.xyz/info |
+| 2026-12-07T07:27:01+00:00 | hyperliquid | candleSnapshot 1h | LINK | 2026-12-07 03:00..2026-12-07 06:00 | 4 | ok | https://api.hyperliquid.xyz/info |
+| 2026-12-07T07:27:01+00:00 | hyperliquid | fundingHistory | LINK | 2026-12-07..2026-12-07 | 3 | ok | https://api.hyperliquid.xyz/info |
+| 2026-12-07T07:27:02+00:00 | hyperliquid | candleSnapshot 1h | LTC | 2026-12-07 03:00..2026-12-07 06:00 | 4 | ok | https://api.hyperliquid.xyz/info |
+| 2026-12-07T07:27:02+00:00 | hyperliquid | fundingHistory | LTC | 2026-12-07..2026-12-07 | 3 | ok | https://api.hyperliquid.xyz/info |
+| 2026-12-07T07:27:02+00:00 | hyperliquid | candleSnapshot 1h | AVAX | 2026-12-07 03:00..2026-12-07 06:00 | 4 | ok | https://api.hyperliquid.xyz/info |
+| 2026-12-07T07:27:02+00:00 | hyperliquid | fundingHistory | AVAX | 2026-12-07..2026-12-07 | 3 | ok | https://api.hyperliquid.xyz/info |
+| 2026-12-07T07:27:02+00:00 | hyperliquid | candleSnapshot 1h | DOT | 2026-12-07 03:00..2026-12-07 06:00 | 4 | ok | https://api.hyperliquid.xyz/info |
+| 2026-12-07T07:27:03+00:00 | hyperliquid | fundingHistory | DOT | 2026-12-07..2026-12-07 | 3 | ok | https://api.hyperliquid.xyz/info |
+| 2026-12-07T07:27:03+00:00 | hyperliquid | candleSnapshot 1h | BCH | 2026-12-07 03:00..2026-12-07 06:00 | 4 | ok | https://api.hyperliquid.xyz/info |
+| 2026-12-07T07:27:03+00:00 | hyperliquid | fundingHistory | BCH | 2026-12-07..2026-12-07 | 3 | ok | https://api.hyperliquid.xyz/info |
+| 2026-12-07T07:27:03+00:00 | hyperliquid | candleSnapshot 1h | ETC | 2026-12-07 03:00..2026-12-07 06:00 | 4 | ok | https://api.hyperliquid.xyz/info |
+| 2026-12-07T07:27:04+00:00 | hyperliquid | fundingHistory | ETC | 2026-12-07..2026-12-07 | 3 | ok | https://api.hyperliquid.xyz/info |
+| 2026-12-07T07:27:04+00:00 | hyperliquid | candleSnapshot 1h | ATOM | 2026-12-07 03:00..2026-12-07 06:00 | 4 | ok | https://api.hyperliquid.xyz/info |
+| 2026-12-07T07:27:04+00:00 | hyperliquid | fundingHistory | ATOM | 2026-12-07..2026-12-07 | 3 | ok | https://api.hyperliquid.xyz/info |
+| 2026-12-07T07:27:09+00:00 | yahoo | etf daily | SPY | ..2026-12-07 | 0 | failed: yahoo SPY: HTTP 429 | https://query1.finance.yahoo.com/v8/finance/chart/SPY |
+| 2026-12-07T07:28:09+00:00 | stooq | etf daily | SPY | ..2026-12-07 | 0 | failed: HTTPSConnectionPool(host='stooq.com', port=443): Max retries exceeded with url: /q/d/l/?s=spy.us&i=d (Caused by  | https://stooq.com/q/d/l/ |
+| 2026-12-07T07:28:13+00:00 | yahoo | etf daily | EFA | ..2026-12-07 | 0 | failed: yahoo EFA: HTTP 429 | https://query1.finance.yahoo.com/v8/finance/chart/EFA |
+| 2026-12-07T07:29:13+00:00 | stooq | etf daily | EFA | ..2026-12-07 | 0 | failed: HTTPSConnectionPool(host='stooq.com', port=443): Max retries exceeded with url: /q/d/l/?s=efa.us&i=d (Caused by  | https://stooq.com/q/d/l/ |
+| 2026-12-07T07:29:18+00:00 | yahoo | etf daily | EEM | ..2026-12-07 | 0 | failed: yahoo EEM: HTTP 429 | https://query1.finance.yahoo.com/v8/finance/chart/EEM |
+| 2026-12-07T07:30:18+00:00 | stooq | etf daily | EEM | ..2026-12-07 | 0 | failed: HTTPSConnectionPool(host='stooq.com', port=443): Max retries exceeded with url: /q/d/l/?s=eem.us&i=d (Caused by  | https://stooq.com/q/d/l/ |
+| 2026-12-07T07:30:23+00:00 | yahoo | etf daily | TLT | ..2026-12-07 | 0 | failed: yahoo TLT: HTTP 429 | https://query1.finance.yahoo.com/v8/finance/chart/TLT |
+| 2026-12-07T07:31:23+00:00 | stooq | etf daily | TLT | ..2026-12-07 | 0 | failed: HTTPSConnectionPool(host='stooq.com', port=443): Max retries exceeded with url: /q/d/l/?s=tlt.us&i=d (Caused by  | https://stooq.com/q/d/l/ |
+| 2026-12-07T07:31:27+00:00 | yahoo | etf daily | IEF | ..2026-12-07 | 0 | failed: yahoo IEF: HTTP 429 | https://query1.finance.yahoo.com/v8/finance/chart/IEF |
+| 2026-12-07T07:32:28+00:00 | stooq | etf daily | IEF | ..2026-12-07 | 0 | failed: HTTPSConnectionPool(host='stooq.com', port=443): Max retries exceeded with url: /q/d/l/?s=ief.us&i=d (Caused by  | https://stooq.com/q/d/l/ |
+| 2026-12-07T07:32:32+00:00 | yahoo | etf daily | GLD | ..2026-12-07 | 0 | failed: yahoo GLD: HTTP 429 | https://query1.finance.yahoo.com/v8/finance/chart/GLD |
+| 2026-12-07T07:33:32+00:00 | stooq | etf daily | GLD | ..2026-12-07 | 0 | failed: HTTPSConnectionPool(host='stooq.com', port=443): Max retries exceeded with url: /q/d/l/?s=gld.us&i=d (Caused by  | https://stooq.com/q/d/l/ |
+| 2026-12-07T07:33:37+00:00 | yahoo | etf daily | USO | ..2026-12-07 | 0 | failed: yahoo USO: HTTP 429 | https://query1.finance.yahoo.com/v8/finance/chart/USO |
+| 2026-12-07T07:34:37+00:00 | stooq | etf daily | USO | ..2026-12-07 | 0 | failed: HTTPSConnectionPool(host='stooq.com', port=443): Max retries exceeded with url: /q/d/l/?s=uso.us&i=d (Caused by  | https://stooq.com/q/d/l/ |
+| 2026-12-07T07:34:42+00:00 | yahoo | etf daily | DBA | ..2026-12-07 | 0 | failed: yahoo DBA: HTTP 429 | https://query1.finance.yahoo.com/v8/finance/chart/DBA |
+| 2026-12-07T07:35:42+00:00 | stooq | etf daily | DBA | ..2026-12-07 | 0 | failed: HTTPSConnectionPool(host='stooq.com', port=443): Max retries exceeded with url: /q/d/l/?s=dba.us&i=d (Caused by  | https://stooq.com/q/d/l/ |
+| 2026-12-07T07:35:46+00:00 | yahoo | etf daily | UUP | ..2026-12-07 | 0 | failed: yahoo UUP: HTTP 429 | https://query1.finance.yahoo.com/v8/finance/chart/UUP |
+| 2026-12-07T07:36:47+00:00 | stooq | etf daily | UUP | ..2026-12-07 | 0 | failed: HTTPSConnectionPool(host='stooq.com', port=443): Max retries exceeded with url: /q/d/l/?s=uup.us&i=d (Caused by  | https://stooq.com/q/d/l/ |
+| 2026-12-07T07:36:51+00:00 | yahoo | etf daily | VNQ | ..2026-12-07 | 0 | failed: yahoo VNQ: HTTP 429 | https://query1.finance.yahoo.com/v8/finance/chart/VNQ |
+| 2026-12-07T07:37:51+00:00 | stooq | etf daily | VNQ | ..2026-12-07 | 0 | failed: HTTPSConnectionPool(host='stooq.com', port=443): Max retries exceeded with url: /q/d/l/?s=vnq.us&i=d (Caused by  | https://stooq.com/q/d/l/ |
