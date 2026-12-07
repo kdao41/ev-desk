@@ -9,7 +9,7 @@ import time
 import pandas as pd
 import requests
 
-from ..core import now_utc, paths
+from ..core import now_utc, paths, read_json, write_json
 from .net import DataError, log_source
 
 BROWSER = {"User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) "
@@ -22,7 +22,7 @@ def _yahoo(sym: str) -> pd.DataFrame:
     url = YAHOO.format(sym=sym)
     r = None
     for host in ("query1", "query2"):
-        r = requests.get(url.replace("query1", host), timeout=30, headers=BROWSER,
+        r = requests.get(url.replace("query1", host), timeout=(5, 12), headers=BROWSER,
                          params={"period1": 0, "period2": int(time.time()) + 86400, "interval": "1d",
                                  "events": "div,split", "includeAdjustedClose": "true"})
         if r.status_code == 200:
@@ -42,7 +42,7 @@ def _yahoo(sym: str) -> pd.DataFrame:
 
 
 def _stooq(sym: str) -> pd.DataFrame:
-    r = requests.get(STOOQ, params={"s": f"{sym.lower()}.us", "i": "d"}, timeout=30, headers=BROWSER)
+    r = requests.get(STOOQ, params={"s": f"{sym.lower()}.us", "i": "d"}, timeout=(5, 12), headers=BROWSER)
     if r.status_code != 200 or not r.text.startswith("Date"):
         raise DataError(f"stooq {sym}: HTTP {r.status_code}")
     df = pd.read_csv(io.StringIO(r.text), parse_dates=["Date"]).rename(columns=str.lower).set_index("date")
@@ -50,18 +50,27 @@ def _stooq(sym: str) -> pd.DataFrame:
     return df[["open", "high", "low", "close", "adj_close", "volume"]].dropna(subset=["close"])
 
 
-def refresh(symbols: list[str], max_age_hours: float = 6) -> dict:
+def refresh(symbols: list[str], max_age_hours: float = 6, budget_s: float = 120) -> dict:
     """Download each ETF's full daily history again if the stored copy is older than max_age_hours.
-    Returns {symbol: "yahoo" | "stooq" | "cached" | "failed: ..."}."""
+    Never spends more than budget_s; after a symbol fails it waits max_age_hours before trying it again,
+    and if the first three attempts all fail the sources are treated as down for this run.
+    Returns {symbol: "yahoo" | "stooq" | "cached" | "later" | "failed: ..."}."""
     out_dir = paths().data / "clean" / "etf"
     out_dir.mkdir(parents=True, exist_ok=True)
-    status = {}
+    fails_p = paths().state / "etf_failures.json"
+    fails = read_json(fails_p, {})
+    status, t0, tried, ok = {}, time.time(), 0, 0
     for sym in symbols:
+        last_fail = fails.get(sym, {}).get("at", 0)
+        if time.time() - last_fail < max_age_hours * 3600 or time.time() - t0 > budget_s or (tried >= 3 and ok == 0):
+            status[sym] = "cached" if (out_dir / f"{sym}.csv").exists() else "later"
+            continue
         f = out_dir / f"{sym}.csv"
         if f.exists() and (time.time() - f.stat().st_mtime) < max_age_hours * 3600:
             status[sym] = "cached"
             continue
         last_err = ""
+        tried += 1
         for name, fn, url in (("yahoo", _yahoo, YAHOO.format(sym=sym)), ("stooq", _stooq, STOOQ)):
             try:
                 df = fn(sym)
@@ -73,13 +82,17 @@ def refresh(symbols: list[str], max_age_hours: float = 6) -> dict:
                 df.to_csv(f)
                 log_source(name, "etf daily", sym, f"{df.index[0]:%Y-%m-%d}..{df.index[-1]:%Y-%m-%d}", len(df), "ok", url)
                 status[sym] = name
+                fails.pop(sym, None)
+                ok += 1
                 break
             except Exception as e:  # noqa: BLE001
                 last_err = f"{name}: {e}"
                 log_source(name, "etf daily", sym, f"..{now_utc():%Y-%m-%d}", 0, f"failed: {e}"[:120], url)
         else:
             status[sym] = "failed: " + last_err
+            fails[sym] = {"at": time.time(), "error": last_err[:200]}
         time.sleep(0.5)
+    write_json(fails_p, fails)
     return status
 
 
