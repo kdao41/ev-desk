@@ -247,6 +247,101 @@ class DailyPullback(Strategy):
         return sigs
 
 
+# Funding's interest-rate part on Binance and Hyperliquid: 0.01% per 8 hours. Above it, perp buyers are
+# paying a premium to hold longs; below it, shorts are paying. funding_level is stored per hour.
+_FUND_BASE = 0.0001 / 8
+
+
+class FundingFilteredBreakout(Strategy):
+    """S05's daily breakout, taken only while the perp crowd is not already paying up on the same side
+    (7-day average funding near or below the 0.01%/8h baseline). Decided on the 23:00 bar (the UTC daily
+    close); stops on daily ATR. Funding is read straight from the frame, so a short live history works."""
+
+    def signals(self, df: pd.DataFrame, p: dict) -> list[Signal]:
+        if "funding_level" not in df:
+            return []
+        dh, dl, dc, _ = _blocks(df, "1D")
+        n = p["n"]
+        up = dc > dh.rolling(n, min_periods=n).max().shift(1)
+        dn = dc < dl.rolling(n, min_periods=n).min().shift(1)
+        day = df.index.floor("1D")
+        is_last = (df.index.hour == 23)
+        # 7-day average funding in multiples of the baseline, from hourly bars up to this one only
+        fx = (df["funding_level"].rolling(168, min_periods=120).mean() / _FUND_BASE).to_numpy(float)
+        a = df["atr_d"].to_numpy(float)
+        c = df["close"].to_numpy(float)
+        ok = df["regime"].isin(self.regimes).to_numpy() & np.isfinite(a) & np.isfinite(fx) & is_last
+        k = p["fund_k"]
+        df = df.assign(fund7_x=fx)
+        sigs = []
+        # longs only if longs aren't paying more than (1 + k) x baseline; shorts only if shorts aren't paying
+        # more than k x baseline (funding at least (1 - k) x baseline)
+        for side, mask, calm in ((1, up, fx <= 1 + k + 1e-6), (-1, dn, fx >= 1 - k - 1e-6)):
+            ids = np.flatnonzero(ok & calm & mask.reindex(day, fill_value=False).to_numpy(bool))
+            stop = c - side * p["stop_atr"] * a
+            target = c + side * 3.0 * p["stop_atr"] * a      # S05's default 3R target, unchanged
+            sigs += _mk(df, ids, side, "market", c, stop, target, 24 * 20, "fund7_x", self.id)
+        return sigs
+
+
+class RiskAdjustedTrend(Strategy):
+    """Long-horizon time-series momentum scaled by volatility: the trailing L-day log return divided by
+    that span's own volatility (a trend t-stat). Decided at the Sunday 23:00 bar (the UTC weekly close),
+    flat when the trend is weak, held up to 4 weeks with a wide daily-ATR stop."""
+
+    def signals(self, df: pd.DataFrame, p: dict) -> list[Signal]:
+        _, _, dc, _ = _blocks(df, "1D")
+        L = p["lookback"]
+        lr = np.log(dc).diff()
+        mom = np.log(dc / dc.shift(L))
+        vol = lr.rolling(L, min_periods=int(L * 0.9)).std() * np.sqrt(L)
+        tstat = mom / vol.replace(0, np.nan)
+        day = df.index.floor("1D")
+        t_h = tstat.reindex(day).to_numpy(float)
+        is_week = (df.index.dayofweek == 6) & (df.index.hour == 23)
+        a = df["atr_d"].to_numpy(float)
+        c = df["close"].to_numpy(float)
+        ok = df["regime"].isin(self.regimes).to_numpy() & np.isfinite(a) & np.isfinite(t_h) & is_week
+        df = df.assign(trend_t=t_h)
+        sigs = []
+        # 4 weeks minus 2 bars: the time exit lands just before the next weekly close, so that close can
+        # re-decide instead of being skipped while the old trade is still open
+        hold = 24 * 28 - 2
+        with np.errstate(invalid="ignore"):
+            masks = ((1, t_h >= p["thr"]), (-1, t_h <= -p["thr"]))
+        for side, mask in masks:
+            ids = np.flatnonzero(ok & mask)
+            stop = c - side * p["stop_atr"] * a
+            sigs += _mk(df, ids, side, "market", c, stop, None, hold, "trend_t", self.id)
+        return sigs
+
+
+class WeekendReversion(Strategy):
+    """Fade a large weekend move (Friday's UTC close to Sunday's, in daily ATRs) at the Sunday 23:00 bar
+    (the UTC weekly close); time exit on Monday or Tuesday afternoon UTC, wide daily-ATR stop."""
+
+    def signals(self, df: pd.DataFrame, p: dict) -> list[Signal]:
+        _, _, dc, _ = _blocks(df, "1D")
+        wk = dc - dc.shift(2)                  # the resampled index has every calendar day: Sunday - 2 = Friday
+        day = df.index.floor("1D")
+        mv = wk.reindex(day).to_numpy(float)
+        a = df["atr_d"].to_numpy(float)
+        with np.errstate(invalid="ignore", divide="ignore"):
+            z = mv / a
+        is_week = (df.index.dayofweek == 6) & (df.index.hour == 23)
+        c = df["close"].to_numpy(float)
+        ok = df["regime"].isin(self.regimes).to_numpy() & np.isfinite(a) & np.isfinite(z) & is_week
+        df = df.assign(weekend_z=z)
+        sigs = []
+        with np.errstate(invalid="ignore"):
+            masks = ((-1, z >= p["thr"]), (1, z <= -p["thr"]))
+        for side, mask in masks:
+            ids = np.flatnonzero(ok & mask)
+            stop = c - side * p["stop_atr"] * a
+            sigs += _mk(df, ids, side, "market", c, stop, None, p["hold_h"], "weekend_z", self.id)
+        return sigs
+
+
 LIBRARY: list[Strategy] = [
     TrendFollow(
         id="S00", name="Plain trend-following (yardstick)", family="yardstick",
@@ -349,6 +444,56 @@ LIBRARY: list[Strategy] = [
         regimes=("trend",), style="slow_swing", needs=(),
         grid={"ema": [20, 50], "stop_atr": [1.5, 2.5], "target_r": [2.0, 3.0]},
         defaults={"ema": 20, "stop_atr": 2.5, "target_r": 3.0}, fit_feature="ema_dist_d"),
+    FundingFilteredBreakout(
+        id="S09", name="Funding-filtered daily breakout", family="momentum",
+        reason="Fixes one flaw of S05 (daily breakout, killed at Gate 2): funding was 0.019R of its 0.032R cost "
+               "a trade, because breakouts often come after leveraged longs have already crowded in and are "
+               "paying a premium, and crowded positions unwind sharply. Taking a breakout only while 7-day "
+               "average funding is near or below the 0.01%/8h baseline keeps the breaks the leveraged crowd "
+               "hasn't joined yet: buyers are still to come and we pay little carry. Everything else is S05.",
+        who_pays="Late leveraged buyers who chase the breakout after it has run and pay rising funding to hold "
+                 "it (they buy from us higher), and short sellers fading the break who must cover.",
+        checkable="Daily breakouts taken while 7-day average funding is at or below the baseline (the side's "
+                  "own crowding measure) earn more over 20 days net of costs than S05's unfiltered breakouts on "
+                  "the same coins and years, and pay less funding per trade (S05: 0.019R).",
+        kill_if="Net of costs the filtered breakouts do no better than S05's unfiltered ones or than random "
+                "entries with the same exits, or the difference comes from a single year or coin.",
+        regimes=("trend",), style="slow_swing", needs=("funding_level",),
+        grid={"n": [20, 55], "fund_k": [0.0, 1.0], "stop_atr": [2.0, 3.0]},
+        defaults={"n": 20, "fund_k": 1.0, "stop_atr": 3.0}, fit_feature="fund7_x"),
+    RiskAdjustedTrend(
+        id="S10", name="Volatility-scaled weekly trend", family="momentum",
+        reason="Time-series momentum is documented across asset classes at 3-12 month horizons (Moskowitz, Ooi "
+               "& Pedersen 2012). S00 (sign of a 20/60-day return, re-decided daily, always in the market) failed "
+               "the luck check with a 31% worst-5% drawdown: short lookbacks whipsaw in chop. This version uses "
+               "90-180 days, scales the move by its own volatility, stands aside unless the trend is strong, "
+               "decides once a week and holds 4 weeks behind a 3-4 daily-ATR stop, so far fewer trades.",
+        who_pays="Investors who under-react to news and add only after a trend is long established, and "
+                 "valuation-minded sellers who fade long uptrends (or buyers who catch long downtrends) early.",
+        checkable="Weeks when the trailing 90/180-day return is at least 0.5-1.0 of its own volatility are "
+                  "followed by 4-week returns in the same direction, net of costs, with a higher annual Sharpe "
+                  "than S00 on the same coins and a smaller worst-5% drawdown.",
+        kill_if="Out of sample it does not beat S00's annual Sharpe or buy and hold net of costs, its worst-5% "
+                "drawdown is not smaller than S00's 31%, or it works on BTC/ETH only.",
+        regimes=("trend", "range", "volatile"), style="slow_swing", needs=(),
+        grid={"lookback": [90, 180], "thr": [0.5, 1.0], "stop_atr": [3.0, 4.0]},
+        defaults={"lookback": 180, "thr": 0.5, "stop_atr": 3.0}, fit_feature="trend_t"),
+    WeekendReversion(
+        id="S11", name="Weekend thin-book reversion", family="liquidity",
+        reason="On weekends CME is closed, bank rails that move dollars on and off exchanges are shut and "
+               "institutional market makers run smaller books, so the same order flow moves price further than "
+               "on a weekday. When weekday liquidity and arbitrage return on Monday, part of a large weekend "
+               "overshoot is taken back. Decided once a week at the Sunday close; stops on daily ATR.",
+        who_pays="Momentum chasers and leveraged retail traders who push price on thin weekend order books and "
+                 "pay for that liquidity when deeper weekday books (and CME/ETF arbitrage) return.",
+        checkable="Weekend moves (Friday's UTC close to Sunday's) beyond 1.0-1.5 daily ATRs are followed by "
+                  "returns against the move by Monday/Tuesday afternoon UTC, net of costs, more than random "
+                  "entries with the same exits; and more than equally large two-day moves ending midweek.",
+        kill_if="Net of costs it does no better than random entries with the same exits, or big midweek "
+                "two-day moves revert just as much (then it is plain short-term reversal, not a weekend effect).",
+        regimes=("trend", "range", "volatile"), style="slow_swing", needs=(),
+        grid={"thr": [1.0, 1.5], "stop_atr": [1.5, 2.5], "hold_h": [16, 40]},
+        defaults={"thr": 1.5, "stop_atr": 2.5, "hold_h": 16}, fit_feature="weekend_z"),
 ]
 
 BY_ID = {s.id: s for s in LIBRARY}
