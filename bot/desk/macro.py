@@ -256,7 +256,9 @@ def dashboard_section(cfg: dict) -> dict | None:
     s = read_json(paths().state / "paper_macro.json", {})
     bt = latest_backtest()
     if not s and not bt:
-        return {"status": "waiting for the first price download"}
+        from .data.etf import has_key
+        return {"status": "Waiting for ETF prices: add a free Tiingo API key as the TIINGO_API_KEY repository secret "
+                          "(see README)." if not has_key() else "Waiting for the first ETF price download."}
     w = (s or {}).get("weights", {})
     eq = (s or {}).get("equity")
     return {"capital": mc["capital"], "equity": eq, "day_pnl": (eq - s.get("day_equity", eq)) if eq else None,

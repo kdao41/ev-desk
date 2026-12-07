@@ -70,6 +70,7 @@ jobs:
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          TIINGO_API_KEY: ${{ secrets.TIINGO_API_KEY }}
           TASK: ${{ github.event.inputs.task }}
           FIRST_RUN: ${{ github.event.inputs.chain == 'yes' && 'wait' || 'now' }}
           LOOP_MINUTES: "270"

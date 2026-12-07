@@ -56,6 +56,7 @@ can see the paper results; no secrets are ever written to it.
 | approve a restart after the kill switch, or a challenger swap | reply `yes A-0001` in Telegram (or `no A-0001`) — or add the ID under `approve:` in `bot/approvals.yaml` |
 | new strategies | nothing to do: a strategy that passes all 7 gates starts paper trading on its own (your standing yes, `approvals.auto_promote_to_paper` in `bot/config.yaml`) and Telegram tells you |
 | experimental (lab) account | strategies that broke even after costs but failed a gate paper-trade a separate $10,000 account, every signal at 1% risk with its own looser limits (`lab: account:`), tickets marked `[LAB, not validated]`; turn off with `lab: enabled: false` in `bot/config.yaml` |
+| multi-market trend prices | free key from tiingo.com (sign up, then Account → API → Token), saved as the repository secret `TIINGO_API_KEY` (Settings → Secrets and variables → Actions → New repository secret). Without it the trend account waits. |
 | stop a paper strategy | tell Claude, or add it under `pause:` in `bot/approvals.yaml` (e.g. `pause: [S05]`) |
 | see status now | send `status` to the bot (answered within a minute) |
 | change a rule or limit | edit `bot/config.yaml` on GitHub; log it in `learning.md` (one change at a time) |
