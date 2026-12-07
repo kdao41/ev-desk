@@ -52,8 +52,17 @@ lab:
   enabled: true
   capital: 10000
   risk_per_trade: 0.01          # [1%] same bet size as the main account
-  min_oos_net_r: 0.0            # out-of-sample mean R per trade after costs must be >= this
+  min_oos_net_r: -0.02          # out-of-sample mean R per trade after costs must be >= this
+                                # (2026-12-07: -0.02 also admits the near-break-even S05 and S06)
   exclude: []                   # strategy IDs to keep out
+  # Kevin, 2026-12-07: "do something risky to see how some trades will do". The lab's own limits;
+  # the main account keeps the strict ones above. Still 1% per trade.
+  account:
+    max_trades_per_day: 8
+    max_open_risk: 0.08          # up to 8 open 1% bets
+    correlation_threshold: 1.01  # off: same-direction trades on coins that move together each get 1%
+    daily_loss_limit: 0.05       # stop new lab entries for the day at -5%
+    kill_switch_drawdown: 0.30   # halt the lab at -30% from its high
 
 account:
   paper_capital: 10000

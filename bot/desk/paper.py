@@ -28,6 +28,8 @@ def _iso(t) -> str:
 
 class PaperAccount:
     def __init__(self, cfg: dict, name: str = "main", quiet: bool = False):
+        if name == "lab" and (cfg.get("lab") or {}).get("account"):
+            cfg = {**cfg, "account": {**cfg["account"], **cfg["lab"]["account"]}}  # the lab's own limits
         self.cfg = cfg
         self.name = name
         self.quiet = quiet

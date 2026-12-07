@@ -155,7 +155,8 @@ def random_entry_baseline(oos: pd.DataFrame, frames: dict[str, pd.DataFrame], co
             "base_rate": float(np.mean(winrates)) if winrates else 0.5}
 
 
-def account_view(trades: pd.DataFrame, max_per_day: int = 3, max_open: int = 3) -> pd.DataFrame:
+def account_view(trades: pd.DataFrame, max_per_day: int = 3, max_open: int = 3,
+                 one_per_direction: bool = True) -> pd.DataFrame:
     """The trades the paper account would actually have taken, for drawdown checks on many coins.
     Crypto coins mostly move together (correlation above 0.7), and the account counts correlated
     same-direction positions as one 1% bet, so a signal is skipped while a same-direction trade is
@@ -170,7 +171,8 @@ def account_view(trades: pd.DataFrame, max_per_day: int = 3, max_open: int = 3) 
     for i, (en, ex, side) in enumerate(zip(entry, exit_, t["side"].to_numpy())):
         open_ = [(x, s) for x, s in open_ if x > en]
         day = en.floor("1D")
-        if per_day.get(day, 0) >= max_per_day or len(open_) >= max_open or any(s == side for _, s in open_):
+        if per_day.get(day, 0) >= max_per_day or len(open_) >= max_open or \
+                (one_per_direction and any(s == side for _, s in open_)):
             continue
         keep.append(i)
         open_.append((ex, side))

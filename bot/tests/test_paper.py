@@ -197,3 +197,12 @@ def test_lab_picks_only_killed_strategies_that_broke_even(root):
                           "S02": {"status": "killed", "engine_version": 2, "backtest_id": "BT-S02"},
                           "S07": {"status": "killed", "engine_version": 1, "backtest_id": "BT-S07"}})
     assert set(book.lab_strategies(cfg)) == {"S00"}       # S02 lost money; S07 tested on an old engine
+
+
+def test_lab_has_its_own_looser_limits_and_main_keeps_strict_ones(root):
+    from desk.paper import PaperAccount
+    cfg = load_config()
+    lab, main = PaperAccount(cfg, name="lab").cfg["account"], PaperAccount(cfg).cfg["account"]
+    assert lab["max_trades_per_day"] == 8 and lab["correlation_threshold"] > 1 and lab["kill_switch_drawdown"] == 0.30
+    assert main["max_trades_per_day"] == 3 and main["correlation_threshold"] == 0.7 and main["kill_switch_drawdown"] == 0.15
+    assert lab["risk_per_trade"] == main["risk_per_trade"] == 0.01
