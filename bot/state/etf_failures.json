@@ -1,4 +1,8 @@
 {
+  "DBA": {
+    "at": 1796638041.5858126,
+    "error": "stooq: stooq DBA: HTTP 200"
+  },
   "EEM": {
     "at": 1796630878.0563,
     "error": "stooq: HTTPSConnectionPool(host='stooq.com', port=443): Max retries exceeded with url: /q/d/l/?s=eem.us&i=d (Caused by ConnectTimeoutError(<HTTPSConnection(host='stooq.com', port=443) at 0x7af94a7a347"
@@ -22,5 +26,13 @@
   "TLT": {
     "at": 1796634473.618883,
     "error": "stooq: stooq TLT: HTTP 200"
+  },
+  "USO": {
+    "at": 1796638040.429479,
+    "error": "stooq: stooq USO: HTTP 200"
+  },
+  "UUP": {
+    "at": 1796638042.766772,
+    "error": "stooq: stooq UUP: HTTP 200"
   }
 }
