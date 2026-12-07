@@ -57,3 +57,40 @@ appended below by the bot.
 
 - No closed paper trades.
 - Lesson: No trade is a valid result: nothing cleared score 8+ and +0.15R after costs. (auto)
+
+### Daily review 2026-12-06
+
+- No closed paper trades.
+- Lesson: No trade is a valid result: nothing cleared score 8+ and +0.15R after costs. (auto)
+
+### Weekly review 2026-12-07
+
+```
+WEEK Nov 30-Dec 07, 2026  |  MODE: PAPER
+Paper P&L: +0.00 R   Predicted EV: +0.00 R   Gap: +0.00 R
+Paper P&L without the best trade: +0.00 R
+Trades: 0   Brier score: -   (last week -)
+CALIBRATION   predicted -> realized (n)   [all closed paper trades]
+  40-50%: - (0)    50-60%: - (0)
+  60-70%: - (0)    70%+:   - (0)
+Closing check: price moved our way - of trades at 4h, - at 24h
+Costs paid: 0.00 R (fees 0.00, slippage 0.00, funding +0.00)
+Best trade: [-]   Worst trade: [-]   Max drawdown: 0.0%
+Paper bankroll in R since start: +0.00 R over 0 trades. Longest stretch below the previous high: 0h
+By strategy: -
+Real-money readiness (paper record): 0/100 trades, 0/90 days. Real money stays your separate decision.
+Verdict: no verdict: 0 closed paper trades, need 30
+Action: keep
+Decision needed: none
+
+SCOREBOARD (paper vs backtest)
+S00 killed: paper no trades (0 trades) vs backtest - | this week: research→killed
+S01 killed: paper no trades (0 trades) vs backtest - | this week: research→killed; killed→killed
+S02 killed: paper no trades (0 trades) vs backtest - | this week: research→killed; killed→killed
+S03 killed: paper no trades (0 trades) vs backtest - | this week: research→killed; killed→killed
+S04 killed: paper no trades (0 trades) vs backtest - | this week: research→killed; killed→killed
+S05 killed: paper no trades (0 trades) vs backtest - | this week: research→killed
+S06 killed: paper no trades (0 trades) vs backtest - | this week: research→killed
+S07 killed: paper no trades (0 trades) vs backtest - | this week: research→killed
+S08 killed: paper no trades (0 trades) vs backtest - | this week: research→killed
+```
