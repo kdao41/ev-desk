@@ -443,6 +443,12 @@ def run(cfg: dict, force: list[str] | None = None) -> None:
             sched["last"][task] = now.isoformat()
         except Exception as e:  # noqa: BLE001
             alerts.append(f"{task}: " + log_exception(task, e))
+    # 6b. multi-market trend (ETFs): own paper account, daily closes, weekly rebalance
+    try:
+        from . import macro
+        alerts += macro.hourly(cfg)
+    except Exception as e:  # noqa: BLE001
+        alerts.append("multi-market trend: " + log_exception("macro", e))
     # 7. instant alerts
     alerts = acct.alerts + alerts
     if alerts:

@@ -60,6 +60,14 @@ def _gate_summary(bt_id: str | None) -> dict:
             "dsr": _num((s.get("dsr") or {}).get("dsr"))}
 
 
+def _macro_section(cfg: dict) -> dict | None:
+    try:
+        from .macro import dashboard_section
+        return dashboard_section(cfg)
+    except Exception:  # noqa: BLE001
+        return None
+
+
 def _lab_section(cfg: dict, marks: dict) -> dict | None:
     """The experimental account (strategies that broke even out of sample but failed a gate)."""
     lc = cfg.get("lab") or {}
@@ -243,6 +251,7 @@ def build(cfg: dict, acct, frames: dict, ctx: dict, health: dict, run_info: dict
         "tickets": _latest_report("tickets"),
         "costs": costs_info, "readiness": ready, "research_pool": pool,
         "lab_account": _lab_section(cfg, marks),
+        "macro_account": _macro_section(cfg),
     }
     write_json(paths().root / "docs" / "data.json", out)
     return out

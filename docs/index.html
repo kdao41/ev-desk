@@ -205,6 +205,15 @@
     <h2 style="margin-top:16px">Closed lab trades</h2><div class="table-wrap" id="lab-trades"></div>
   </div>
 
+  <div class="section-title" id="macro-title">Multi-market trend (paper, not validated)</div>
+  <div class="card" id="macro-card"><h2>Trend across stocks, bonds, gold, oil, the dollar and real estate</h2>
+    <p class="sub">Its own $10,000 paper account. Each week every market is held long if it rose over the past year and short if it fell, sized so calm and wild markets carry similar risk (up to 2x gross). Filled at the next day's close, after costs and financing.</p>
+    <div id="macro-summary"></div>
+    <div class="table-wrap" id="macro-positions"></div>
+    <h2 style="margin-top:16px">Backtest</h2><div class="table-wrap" id="macro-bt"></div>
+    <h2 style="margin-top:16px">Recent rebalances</h2><div class="table-wrap" id="macro-reb"></div>
+  </div>
+
   <div class="section-title">Calibration</div>
   <div class="grid-2">
     <div class="card" id="card-cal">
@@ -748,6 +757,40 @@
     ], (L.trades || []).slice().reverse().slice(0, 25), "No closed lab trades yet."));
   }
 
+  function renderMacro() {
+    var M = DATA.macro_account;
+    ["macro-title", "macro-card"].forEach(function (id) { document.getElementById(id).hidden = !M; });
+    if (!M) return;
+    var sm = clear(document.getElementById("macro-summary"));
+    if (M.status) { sm.appendChild(el("p", { cls: "sub", text: M.status })); return; }
+    sm.appendChild(el("p", { cls: "mono", text: (M.equity == null ? "Starting" : "Equity " + money(M.equity) +
+      " (started " + money(M.capital) + ") · last close " + (M.last_date || "-") + " · day " + smoney(M.day_pnl) +
+      " · drawdown " + pct(M.drawdown, 1)) + (M.pending ? " · next rebalance decided " + M.pending.decided + ", fills at the next close" : "") }));
+    clear(document.getElementById("macro-positions")).appendChild(table([
+      { h: "Market", f: function (p) { return p.market + " " + p.name; } },
+      { h: "Side", f: function (p) { return p.side; } },
+      { h: "Weight", cls: "r", f: function (p) { return pct(Math.abs(p.weight), 0); } }
+    ], M.positions || [], "No positions yet: the first portfolio fills at the next US close."));
+    var b = M.backtest;
+    var bt = clear(document.getElementById("macro-bt"));
+    if (b) {
+      var rows = [["Yearly return", "cagr", 1], ["Volatility", "vol", 1], ["Sharpe", "sharpe", -1], ["Worst drawdown", "max_dd", 1]];
+      bt.appendChild(table([
+        { h: b.from + " to " + b.to, f: function (r) { return r[0]; } },
+        { h: "Trend", cls: "r", f: function (r) { return r[2] < 0 ? (b.stats[r[1]] || 0).toFixed(2) : pct(b.stats[r[1]], 1); } },
+        { h: "SPY", cls: "r", f: function (r) { return r[2] < 0 ? (b.spy[r[1]] || 0).toFixed(2) : pct(b.spy[r[1]], 1); } },
+        { h: "60/40", cls: "r", f: function (r) { return r[2] < 0 ? (b.sixty_forty[r[1]] || 0).toFixed(2) : pct(b.sixty_forty[r[1]], 1); } }
+      ], rows, ""));
+      bt.appendChild(el("p", { cls: "sub", text: (b.passed ? "Passed: " : "Not validated: ") +
+        Object.keys(b.gates).map(function (k) { return k + " " + (b.gates[k].pass ? "ok" : "fail") + " (" + b.gates[k].detail + ")"; }).join("; ") }));
+    } else { bt.appendChild(el("p", { cls: "sub", text: "Backtest runs after the first price download." })); }
+    clear(document.getElementById("macro-reb")).appendChild(table([
+      { h: "Decided", f: function (r) { return r.decided; } }, { h: "Filled", f: function (r) { return r.filled; } },
+      { h: "Turnover", cls: "r", f: function (r) { return r.turnover.toFixed(2); } },
+      { h: "Cost", cls: "r", f: function (r) { return money(r.cost); } }, { h: "Equity after", cls: "r", f: function (r) { return money(r.equity); } }
+    ], (M.rebalances || []).slice().reverse(), "No rebalances yet."));
+  }
+
   function renderScorecard() {
     var s = DATA.stats || {}, box = clear(document.getElementById("scorecard"));
     var n = s.n_closed || 0;
@@ -823,7 +866,7 @@
 
   function render() {
     renderHeader(); renderBanners(); renderTiles(); drawEquity(); drawR(); renderRoles(); renderStrategies();
-    renderMarkets(); renderBook(); renderLab(); drawCal(); renderScorecard(); renderToday();
+    renderMarkets(); renderBook(); renderLab(); renderMacro(); drawCal(); renderScorecard(); renderToday();
   }
 
   // ---------- loading: Pages copy and raw copy, newest wins; keep the last render on failure
