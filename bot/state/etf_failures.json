@@ -34,5 +34,9 @@
   "UUP": {
     "at": 1796638042.766772,
     "error": "stooq: stooq UUP: HTTP 200"
+  },
+  "VNQ": {
+    "at": 1796641668.621663,
+    "error": "stooq: stooq VNQ: HTTP 200"
   }
 }
