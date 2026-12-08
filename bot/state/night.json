@@ -1,7 +1,7 @@
 {
-  "date": "2026-12-07T03:07:34.581767+00:00",
+  "date": "2026-12-08T03:09:17.431487+00:00",
   "deferred": [],
-  "killed": 0,
+  "killed": 3,
   "pool": [
     "ADA",
     "ATOM",
@@ -21,9 +21,18 @@
     "SOL",
     "XRP"
   ],
-  "reasons": [],
-  "runs": [],
+  "reasons": [
+    "4. Robustness",
+    "2. Costs",
+    "2. Costs"
+  ],
+  "runs": [
+    "BT-20261208-S09-1",
+    "BT-20261208-S10-1",
+    "BT-20261208-S11-1"
+  ],
   "survived": 0,
-  "tested": 0,
-  "variants_used_today": 0
+  "tested": 3,
+  "top_reason": "2. Costs",
+  "variants_used_today": 24
 }
