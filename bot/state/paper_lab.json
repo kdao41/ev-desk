@@ -5,7 +5,7 @@
   "day_blocked": false,
   "day_start_equity": 10100.0990942071,
   "entries_today": 0,
-  "equity": 10106.0611973659,
+  "equity": 10089.5214443659,
   "equity_curve": [
     [
       "2026-12-03T20:00:00+00:00",
@@ -422,6 +422,10 @@
     [
       "2026-12-08T03:00:00+00:00",
       10106.06
+    ],
+    [
+      "2026-12-08T04:00:00+00:00",
+      10089.52
     ]
   ],
   "equity_high": 10224.5015122071,
@@ -430,26 +434,26 @@
   "halt_reason": "",
   "halted": false,
   "last_bar": {
-    "ADA": "2026-12-08T03:00:00+00:00",
-    "ATOM": "2026-12-08T03:00:00+00:00",
-    "AVAX": "2026-12-08T03:00:00+00:00",
-    "BCH": "2026-12-08T03:00:00+00:00",
-    "BTC": "2026-12-08T03:00:00+00:00",
-    "DOGE": "2026-12-08T03:00:00+00:00",
-    "DOT": "2026-12-08T03:00:00+00:00",
-    "ETC": "2026-12-08T03:00:00+00:00",
-    "ETH": "2026-12-08T03:00:00+00:00",
-    "LINK": "2026-12-08T03:00:00+00:00",
-    "LTC": "2026-12-08T03:00:00+00:00",
-    "SOL": "2026-12-08T03:00:00+00:00",
-    "XRP": "2026-12-08T03:00:00+00:00"
+    "ADA": "2026-12-08T04:00:00+00:00",
+    "ATOM": "2026-12-08T04:00:00+00:00",
+    "AVAX": "2026-12-08T04:00:00+00:00",
+    "BCH": "2026-12-08T04:00:00+00:00",
+    "BTC": "2026-12-08T04:00:00+00:00",
+    "DOGE": "2026-12-08T04:00:00+00:00",
+    "DOT": "2026-12-08T04:00:00+00:00",
+    "ETC": "2026-12-08T04:00:00+00:00",
+    "ETH": "2026-12-08T04:00:00+00:00",
+    "LINK": "2026-12-08T04:00:00+00:00",
+    "LTC": "2026-12-08T04:00:00+00:00",
+    "SOL": "2026-12-08T04:00:00+00:00",
+    "XRP": "2026-12-08T04:00:00+00:00"
   },
   "mode": "PAPER",
   "orders": [],
   "oseq": 9,
   "positions": [
     {
-      "bars_held": 99,
+      "bars_held": 100,
       "entry_bar": "2026-12-04T00:00:00+00:00",
       "entry_px": 52851.0,
       "fees": 0.284919741,
@@ -466,7 +470,7 @@
       "trade_id": "L-20261204-0001"
     },
     {
-      "bars_held": 99,
+      "bars_held": 100,
       "entry_bar": "2026-12-04T00:00:00+00:00",
       "entry_px": 1.1159,
       "fees": 0.22248479429999996,
@@ -483,7 +487,7 @@
       "trade_id": "L-20261204-0002"
     },
     {
-      "bars_held": 3,
+      "bars_held": 4,
       "entry_bar": "2026-12-08T00:00:00+00:00",
       "entry_px": 1442.2,
       "fees": 0.178537149,
@@ -500,7 +504,7 @@
       "trade_id": "L-20261208-0003"
     },
     {
-      "bars_held": 3,
+      "bars_held": 4,
       "entry_bar": "2026-12-08T00:00:00+00:00",
       "entry_px": 59.113,
       "fees": 0.1635952275,
@@ -517,7 +521,7 @@
       "trade_id": "L-20261208-0004"
     },
     {
-      "bars_held": 3,
+      "bars_held": 4,
       "entry_bar": "2026-12-08T00:00:00+00:00",
       "entry_px": 0.7865,
       "fees": 0.182979225,
@@ -534,7 +538,7 @@
       "trade_id": "L-20261208-0005"
     },
     {
-      "bars_held": 3,
+      "bars_held": 4,
       "entry_bar": "2026-12-08T00:00:00+00:00",
       "entry_px": 0.048556,
       "fees": 0.1646849574,
@@ -551,7 +555,7 @@
       "trade_id": "L-20261208-0006"
     },
     {
-      "bars_held": 3,
+      "bars_held": 4,
       "entry_bar": "2026-12-08T00:00:00+00:00",
       "entry_px": 0.12912,
       "fees": 0.17378906400000002,
@@ -568,7 +572,7 @@
       "trade_id": "L-20261208-0007"
     },
     {
-      "bars_held": 3,
+      "bars_held": 4,
       "entry_bar": "2026-12-08T00:00:00+00:00",
       "entry_px": 7.4114,
       "fees": 0.172092708,
@@ -585,7 +589,7 @@
       "trade_id": "L-20261208-0008"
     },
     {
-      "bars_held": 3,
+      "bars_held": 4,
       "entry_bar": "2026-12-08T00:00:00+00:00",
       "entry_px": 35.051,
       "fees": 0.0048896145,
@@ -682,10 +686,12 @@
       "funding": null,
       "market": "ETH",
       "mode": "PAPER",
+      "moved_our_way_4h": 1,
       "notes": "",
       "pnl": null,
       "predicted_ev_r": 0.0237,
       "predicted_p": 0.5218,
+      "price_4h": 1438.0,
       "r_multiple": null,
       "regime": "trend",
       "risk_usd": 101.07,
@@ -711,10 +717,12 @@
       "funding": null,
       "market": "SOL",
       "mode": "PAPER",
+      "moved_our_way_4h": 0,
       "notes": "",
       "pnl": null,
       "predicted_ev_r": 0.0237,
       "predicted_p": 0.5218,
+      "price_4h": 59.276,
       "r_multiple": null,
       "regime": "trend",
       "risk_usd": 100.95,
@@ -740,10 +748,12 @@
       "funding": null,
       "market": "XRP",
       "mode": "PAPER",
+      "moved_our_way_4h": 0,
       "notes": "",
       "pnl": null,
       "predicted_ev_r": 0.0237,
       "predicted_p": 0.5218,
+      "price_4h": 0.78713,
       "r_multiple": null,
       "regime": "trend",
       "risk_usd": 100.83,
@@ -769,10 +779,12 @@
       "funding": null,
       "market": "DOGE",
       "mode": "PAPER",
+      "moved_our_way_4h": 1,
       "notes": "",
       "pnl": null,
       "predicted_ev_r": 0.0237,
       "predicted_p": 0.5218,
+      "price_4h": 0.04825,
       "r_multiple": null,
       "regime": "trend",
       "risk_usd": 100.99,
@@ -798,10 +810,12 @@
       "funding": null,
       "market": "ADA",
       "mode": "PAPER",
+      "moved_our_way_4h": 1,
       "notes": "",
       "pnl": null,
       "predicted_ev_r": 0.0237,
       "predicted_p": 0.5218,
+      "price_4h": 0.12852,
       "r_multiple": null,
       "regime": "trend",
       "risk_usd": 101.22,
@@ -827,10 +841,12 @@
       "funding": null,
       "market": "LINK",
       "mode": "PAPER",
+      "moved_our_way_4h": 0,
       "notes": "",
       "pnl": null,
       "predicted_ev_r": 0.0237,
       "predicted_p": 0.5218,
+      "price_4h": 7.4134,
       "r_multiple": null,
       "regime": "trend",
       "risk_usd": 100.98,
@@ -856,10 +872,12 @@
       "funding": null,
       "market": "LTC",
       "mode": "PAPER",
+      "moved_our_way_4h": 0,
       "notes": "reduced: open risk 805 of 808, correlated cluster 0 of 101",
       "pnl": null,
       "predicted_ev_r": 0.0237,
       "predicted_p": 0.5218,
+      "price_4h": 35.297,
       "r_multiple": null,
       "regime": "trend",
       "risk_usd": 2.81,
