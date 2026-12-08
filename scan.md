@@ -1,24 +1,24 @@
-# Scan — 2026-12-08 02:07 UTC / Mon Dec 07 08:07 PM CST (scheduled)
+# Scan — 2026-12-08 14:07 UTC / Tue Dec 08 08:07 AM CST (scheduled)
 
 Extremes vs each market's own 30-day norm. Cards use real past analogs, standard exit (2 ATR stop, 2R target, 24h max), win rate shrunk toward the base rate.
 
 | market | regime | funding z | OI 24h | volume | 1h range | last bar (ATR) | bandwidth pctile (30d) | Coinbase vs HL | 7d return |
 |---|---|---|---|---|---|---|---|---|---|
-| BTC | trend | +- | -7.7% | 1.0x | 0.7x | -0.1 | 55% | -0.03% | -21.1% |
-| ETH | trend | +- | -3.1% | 0.5x | 0.8x | -0.3 | 65% | -0.07% | -13.8% |
-| SOL | trend | +- | -1.4% | 0.9x | 0.8x | +0.2 | 80% | -0.03% | -18.1% |
-| XRP | trend | +- | +11.0% | 0.3x | 0.5x | -0.0 | 48% | -0.00% | -16.4% |
-| DOGE | trend | +- | -6.6% | 2.0x | 0.7x | -0.4 | 64% | -0.01% | -18.8% |
-| ADA | trend | +- | +1.5% | 3.8x | 0.6x | -0.3 | 25% | +0.03% | -13.6% |
-| LINK | trend | +- | -0.0% | 3.4x | 0.7x | -0.4 | 70% | -0.01% | -19.9% |
-| LTC | trend | +- | +2.2% | 1.3x | 0.6x | -0.1 | 21% | -0.03% | -19.2% |
-| AVAX | trend | +- | -1.1% | 0.5x | 0.7x | +0.1 | 59% | -0.00% | -15.0% |
-| DOT | trend | +- | -0.1% | 0.2x | 0.6x | -0.3 | 43% | +0.06% | -20.6% |
-| BCH | trend | +- | +17.5% | 11.2x | 0.9x | -0.1 | 28% | +0.06% | -13.1% |
-| ETC | trend | +- | -0.2% | 1.0x | 0.9x | +0.1 | 29% | +0.18% | -17.9% |
-| ATOM | trend | +- | -3.4% | 0.4x | 0.6x | -0.3 | 80% | +0.02% | -12.9% |
+| BTC | trend | +- | -2.7% | 0.9x | 0.9x | +0.0 | 29% | +0.01% | -21.5% |
+| ETH | trend | +- | -0.6% | 1.5x | 0.8x | -0.2 | 18% | +0.01% | -15.1% |
+| SOL | trend | +- | +1.0% | 1.1x | 0.6x | -0.1 | 12% | +0.00% | -18.3% |
+| XRP | trend | +- | +7.4% | 1.1x | 0.9x | +0.3 | 19% | +0.00% | -15.7% |
+| DOGE | trend | +- | -3.8% | 1.2x | 0.8x | -0.1 | 21% | +0.01% | -17.0% |
+| ADA | trend | +- | +2.5% | 0.6x | 0.7x | -0.2 | 10% squeeze | +0.04% | -13.5% |
+| LINK | trend | +- | +2.1% | 0.9x | 0.6x | -0.3 | 11% | +0.03% | -18.7% |
+| LTC | trend | +- | -3.8% | 2.5x | 0.7x | -0.2 | 63% | -0.00% | -17.4% |
+| AVAX | trend | +- | +0.7% | 0.7x | 0.8x | -0.5 | 56% | +0.00% | -12.8% |
+| DOT | trend | +- | -1.4% | 1.0x | 0.6x | -0.6 | 55% | +0.02% | -20.5% |
+| BCH | trend | +- | +28.2% | 1.2x | 0.8x | -0.4 | 51% | +0.05% | -13.2% |
+| ETC | trend | +- | -1.8% | 1.7x | 1.1x | -1.0 | 19% | +0.04% | -17.7% |
+| ATOM | trend | +- | +0.3% | 2.0x | 1.1x | -0.3 | 1% squeeze | +0.24% | -13.8% |
 
-Momentum leader (7d): ATOM -12.9%
+Momentum leader (7d): AVAX -12.8%
 
 ## Candidate cards
 
