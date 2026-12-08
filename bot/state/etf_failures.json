@@ -36,7 +36,7 @@
     "error": "stooq: stooq UUP: HTTP 200"
   },
   "VNQ": {
-    "at": 1796746092.490387,
-    "error": "stooq: HTTPSConnectionPool(host='stooq.com', port=443): Max retries exceeded with url: /q/d/l/?s=vnq.us&i=d (Caused by ConnectTimeoutError(<HTTPSConnection(host='stooq.com', port=443) at 0x7f6ec9dfdc4"
+    "at": 1796764083.915527,
+    "error": "stooq: stooq VNQ: HTTP 200"
   }
 }
