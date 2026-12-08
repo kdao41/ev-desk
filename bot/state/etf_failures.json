@@ -4,12 +4,12 @@
     "error": "stooq: stooq DBA: HTTP 200"
   },
   "EEM": {
-    "at": 1796717265.6936984,
-    "error": "stooq: stooq EEM: HTTP 200"
+    "at": 1796735317.159884,
+    "error": "stooq: HTTPSConnectionPool(host='stooq.com', port=443): Max retries exceeded with url: /q/d/l/?s=eem.us&i=d (Caused by ConnectTimeoutError(<HTTPSConnection(host='stooq.com', port=443) at 0x7fb1065a4ad"
   },
   "EFA": {
-    "at": 1796717264.7480233,
-    "error": "stooq: stooq EFA: HTTP 200"
+    "at": 1796735306.6480458,
+    "error": "stooq: HTTPSConnectionPool(host='stooq.com', port=443): Max retries exceeded with url: /q/d/l/?s=efa.us&i=d (Caused by ConnectTimeoutError(<HTTPSConnection(host='stooq.com', port=443) at 0x7fb1065e5eb"
   },
   "GLD": {
     "at": 1796724478.38235,
@@ -20,8 +20,8 @@
     "error": "stooq: stooq IEF: HTTP 200"
   },
   "SPY": {
-    "at": 1796717263.7797382,
-    "error": "stooq: stooq SPY: HTTP 200"
+    "at": 1796735296.1342418,
+    "error": "stooq: HTTPSConnectionPool(host='stooq.com', port=443): Max retries exceeded with url: /q/d/l/?s=spy.us&i=d (Caused by ConnectTimeoutError(<HTTPSConnection(host='stooq.com', port=443) at 0x7fb1065e7f5"
   },
   "TLT": {
     "at": 1796724476.5196483,
