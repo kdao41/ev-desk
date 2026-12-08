@@ -134,3 +134,4 @@ time_utc,mode,kind,symbol,strategy,ref,detail
 2026-12-08T03:08:50+00:00,PAPER,status,,S10,,research -> killed failed 2. Costs (BT-20261208-S10-1)
 2026-12-08T03:09:17+00:00,PAPER,status,,S11,,research -> killed failed 2. Costs (BT-20261208-S11-1)
 2026-12-08T03:39:54+00:00,PAPER,error,,,,"telegram poll failed: ConnectionError(ProtocolError('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer')))"
+2026-12-08T09:06:12+00:00,PAPER,error,,,,"telegram poll failed: ConnectionError(ProtocolError('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer')))"
