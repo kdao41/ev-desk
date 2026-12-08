@@ -8,3 +8,5 @@ MODE: PAPER
 2026-12-08T03:07:20+00:00 run start (MODE: PAPER) force=[]
 2026-12-08T03:09:17+00:00 research night: {'tested': 3, 'survived': 0, 'killed': 3, 'reasons': ['4. Robustness', '2. Costs', '2. Costs'], 'runs': ['BT-20261208-S09-1', 'BT-20261208-S10-1', 'BT-20261208-S11-1'], 'deferred': [], 'pool': ['ADA', 'ATOM', 'AVAX', 'BCH', 'BNB', 'BTC', 'DOGE', 'DOT', 'ETC', 'ETH', 'FTT', 'LINK', 'LTC', 'LUNA', 'MATIC', 'SOL', 'XRP'], 'top_reason': '2. Costs'}
 2026-12-08T03:09:20+00:00 run end in 121s; tasks ['research']; alerts 1
+2026-12-08T04:07:22+00:00 run start (MODE: PAPER) force=[]
+2026-12-08T04:07:33+00:00 run end in 10s; tasks []; alerts 0
