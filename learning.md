@@ -98,3 +98,8 @@ S06 killed: paper no trades (0 trades) vs backtest - | this week: research→kil
 S07 killed: paper no trades (0 trades) vs backtest - | this week: research→killed
 S08 killed: paper no trades (0 trades) vs backtest - | this week: research→killed
 ```
+
+### Daily review 2026-12-07
+
+- No closed paper trades.
+- Lesson: No trade is a valid result: nothing cleared score 8+ and +0.15R after costs. (auto)

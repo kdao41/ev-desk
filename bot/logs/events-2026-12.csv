@@ -110,3 +110,16 @@ time_utc,mode,kind,symbol,strategy,ref,detail
 2026-12-07T19:22:43+00:00,PAPER,error,,,,"telegram poll failed: ConnectionError(ProtocolError('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer')))"
 2026-12-07T21:07:40+00:00,PAPER,error,,,,"telegram poll failed: ConnectionError(ProtocolError('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer')))"
 2026-12-07T21:18:12+00:00,PAPER,error,,,,"telegram poll failed: ConnectionError(ProtocolError('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer')))"
+2026-12-08T00:08:08+00:00,PAPER,skip,BTC,S00,,[lab] already positioned
+2026-12-08T00:08:08+00:00,PAPER,order,ETH,S00,LO-20261207-0003,[lab] SHORT market 0.2751 @ 1442.5 stop 1809.6 target None score None
+2026-12-08T00:08:08+00:00,PAPER,order,SOL,S00,LO-20261207-0004,[lab] SHORT market 6.15 @ 59.113 stop 75.528 target None score None
+2026-12-08T00:08:08+00:00,PAPER,order,XRP,S00,LO-20261207-0005,[lab] SHORT market 517.0 @ 0.7865 stop 0.98152 target None score None
+2026-12-08T00:08:08+00:00,PAPER,order,DOGE,S00,LO-20261207-0006,[lab] SHORT market 7537.0 @ 0.048556 stop 0.061955 target None score None
+2026-12-08T00:08:08+00:00,PAPER,order,ADA,S00,LO-20261207-0007,[lab] SHORT market 2991.0 @ 0.1292 stop 0.16296 target None score None
+2026-12-08T00:08:08+00:00,PAPER,order,LINK,S00,LO-20261207-0008,[lab] SHORT market 51.6 @ 7.414 stop 9.3684 target None score None
+2026-12-08T00:08:08+00:00,PAPER,order,LTC,S00,LO-20261207-0009,[lab] SHORT market 0.31 @ 35.077 stop 44.114 target None score None
+2026-12-08T00:08:08+00:00,PAPER,skip,AVAX,S00,,"[lab] correlated or total open risk full (reduced: open risk 808 of 808, correlated cluster 0 of 101)"
+2026-12-08T00:08:08+00:00,PAPER,skip,DOT,S00,,"[lab] correlated or total open risk full (reduced: open risk 808 of 808, correlated cluster 0 of 101)"
+2026-12-08T00:08:08+00:00,PAPER,skip,BCH,S00,,"[lab] correlated or total open risk full (reduced: open risk 808 of 808, correlated cluster 0 of 101)"
+2026-12-08T00:08:08+00:00,PAPER,skip,ETC,S00,,"[lab] correlated or total open risk full (reduced: open risk 808 of 808, correlated cluster 0 of 101)"
+2026-12-08T00:08:08+00:00,PAPER,skip,ATOM,S00,,[lab] already positioned
