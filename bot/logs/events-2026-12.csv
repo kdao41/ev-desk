@@ -176,3 +176,4 @@ time_utc,mode,kind,symbol,strategy,ref,detail
 2026-12-09T18:08:06+00:00,PAPER,exit,LINK,S00,L-20261208-0008,L-20261208-0008 event_gap_risk @ 7.4956 pnl -5.23 (-0.05R)
 2026-12-09T18:08:06+00:00,PAPER,exit,LTC,S00,L-20261208-0009,L-20261208-0009 event_gap_risk @ 36.341 pnl -0.43 (-0.15R)
 2026-12-09T18:08:06+00:00,PAPER,exit,ATOM,S00,L-20261204-0002,L-20261204-0002 event_gap_risk @ 1.0166 pnl +42.92 (+0.43R)
+2026-12-09T18:11:14+00:00,PAPER,error,,,,"telegram poll failed: ConnectionError(ProtocolError('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer')))"
