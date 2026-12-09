@@ -4,11 +4,11 @@
     "error": "stooq: stooq DBA: HTTP 200"
   },
   "EEM": {
-    "at": 1796785666.2012312,
+    "at": 1796803680.8598025,
     "error": "stooq: stooq EEM: HTTP 200"
   },
   "EFA": {
-    "at": 1796785665.2638392,
+    "at": 1796803679.740407,
     "error": "stooq: stooq EFA: HTTP 200"
   },
   "GLD": {
@@ -20,7 +20,7 @@
     "error": "stooq: stooq IEF: HTTP 200"
   },
   "SPY": {
-    "at": 1796785664.3463411,
+    "at": 1796803678.6284003,
     "error": "stooq: stooq SPY: HTTP 200"
   },
   "TLT": {
