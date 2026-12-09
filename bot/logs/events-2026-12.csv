@@ -164,3 +164,4 @@ time_utc,mode,kind,symbol,strategy,ref,detail
 2026-12-09T01:11:32+00:00,PAPER,error,,,,telegram poll failed: HTTPError('429 Client Error: Too Many Requests for url: https://api.telegram.org/bot9291690454:AAHgby_tkjC6Ap6bopNmjk-Z1muLccEOcZ0/getUpdates?offset=643490493&timeout=0')
 2026-12-09T07:15:54+00:00,PAPER,error,,,,"telegram poll failed: ConnectionError(ProtocolError('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer')))"
 2026-12-09T12:07:33+00:00,PAPER,error,,,,"telegram poll failed: ConnectionError(ProtocolError('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer')))"
+2026-12-09T16:59:11+00:00,PAPER,error,,,,"telegram poll failed: ConnectionError(ProtocolError('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer')))"
