@@ -167,3 +167,12 @@ time_utc,mode,kind,symbol,strategy,ref,detail
 2026-12-09T16:59:11+00:00,PAPER,error,,,,"telegram poll failed: ConnectionError(ProtocolError('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer')))"
 2026-12-09T17:07:39+00:00,PAPER,error,,,,"telegram poll failed: ConnectionError(ProtocolError('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer')))"
 2026-12-09T17:07:46+00:00,PAPER,alert,,,,"FOMC statement at 19:00 UTC: a 2.0x gap through the stops could lose 1,617 vs 384 left today. Closing paper positions at the next open."
+2026-12-09T18:08:06+00:00,PAPER,exit,BTC,S00,L-20261204-0001,L-20261204-0001 event_gap_risk @ 50656.0 pnl +25.31 (+0.25R)
+2026-12-09T18:08:06+00:00,PAPER,exit,ETH,S00,L-20261208-0003,L-20261208-0003 event_gap_risk @ 1507.2 pnl -18.53 (-0.18R)
+2026-12-09T18:08:06+00:00,PAPER,exit,SOL,S00,L-20261208-0004,L-20261208-0004 event_gap_risk @ 61.991 pnl -18.43 (-0.18R)
+2026-12-09T18:08:06+00:00,PAPER,exit,XRP,S00,L-20261208-0005,L-20261208-0005 event_gap_risk @ 0.8113 pnl -13.63 (-0.14R)
+2026-12-09T18:08:06+00:00,PAPER,exit,DOGE,S00,L-20261208-0006,L-20261208-0006 event_gap_risk @ 0.049582 pnl -8.59 (-0.09R)
+2026-12-09T18:08:06+00:00,PAPER,exit,ADA,S00,L-20261208-0007,L-20261208-0007 event_gap_risk @ 0.13083 pnl -6.01 (-0.06R)
+2026-12-09T18:08:06+00:00,PAPER,exit,LINK,S00,L-20261208-0008,L-20261208-0008 event_gap_risk @ 7.4956 pnl -5.23 (-0.05R)
+2026-12-09T18:08:06+00:00,PAPER,exit,LTC,S00,L-20261208-0009,L-20261208-0009 event_gap_risk @ 36.341 pnl -0.43 (-0.15R)
+2026-12-09T18:08:06+00:00,PAPER,exit,ATOM,S00,L-20261204-0002,L-20261204-0002 event_gap_risk @ 1.0166 pnl +42.92 (+0.43R)
