@@ -7,11 +7,11 @@ Rules: no new entries from 30 min before to 30 min after; wait 15 min, confirm p
 | event | UTC | local | days away |
 |---|---|---|---|
 | FOMC statement | 2026-12-09 19:00 | Wed Dec 09 01:00 PM CST | -1 |
-| CPI (Nov 2026 data) | 2026-12-10 13:30 | Thu Dec 10 07:30 AM CST | 0 |
-| CPI (Dec 2026 data) | 2027-01-13 13:30 | Wed Jan 13 07:30 AM CST | 34 |
+| CPI (Nov 2026 data) | 2026-12-10 13:30 | Thu Dec 10 07:30 AM CST | -1 |
+| CPI (Dec 2026 data) | 2027-01-13 13:30 | Wed Jan 13 07:30 AM CST | 33 |
 | FOMC statement (tentative) | 2027-01-27 19:00 | Wed Jan 27 01:00 PM CST | 48 |
-| CPI (Jan 2027 data) | 2027-02-11 13:30 | Thu Feb 11 07:30 AM CST | 63 |
-| CPI (Feb 2027 data) | 2027-03-10 13:30 | Wed Mar 10 07:30 AM CST | 90 |
+| CPI (Jan 2027 data) | 2027-02-11 13:30 | Thu Feb 11 07:30 AM CST | 62 |
+| CPI (Feb 2027 data) | 2027-03-10 13:30 | Wed Mar 10 07:30 AM CST | 89 |
 | FOMC statement (tentative) | 2027-03-17 18:00 | Wed Mar 17 01:00 PM CDT | 97 |
 | CPI (Mar 2027 data) | 2027-04-13 12:30 | Tue Apr 13 07:30 AM CDT | 123 |
 | FOMC statement (tentative) | 2027-04-28 18:00 | Wed Apr 28 01:00 PM CDT | 139 |
@@ -25,6 +25,6 @@ Rules: no new entries from 30 min before to 30 min after; wait 15 min, confirm p
 | FOMC statement (tentative) | 2027-09-15 18:00 | Wed Sep 15 01:00 PM CDT | 279 |
 | CPI (Sep 2027 data) | 2027-10-14 12:30 | Thu Oct 14 07:30 AM CDT | 307 |
 | FOMC statement (tentative) | 2027-10-27 18:00 | Wed Oct 27 01:00 PM CDT | 321 |
-| CPI (Oct 2027 data) | 2027-11-10 13:30 | Wed Nov 10 07:30 AM CST | 335 |
+| CPI (Oct 2027 data) | 2027-11-10 13:30 | Wed Nov 10 07:30 AM CST | 334 |
 | FOMC statement (tentative) | 2027-11-17 19:00 | Wed Nov 17 01:00 PM CST | 342 |
-| CPI (Nov 2027 data) | 2027-12-10 13:30 | Fri Dec 10 07:30 AM CST | 365 |
+| CPI (Nov 2027 data) | 2027-12-10 13:30 | Fri Dec 10 07:30 AM CST | 364 |
