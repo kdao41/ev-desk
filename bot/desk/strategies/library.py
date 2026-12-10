@@ -342,6 +342,80 @@ class WeekendReversion(Strategy):
         return sigs
 
 
+def _fund7_x(df: pd.DataFrame) -> np.ndarray:
+    """7-day average funding in multiples of the 0.01%/8h baseline, from hourly bars up to this one only."""
+    return (df["funding_level"].rolling(168, min_periods=120).mean() / _FUND_BASE).to_numpy(float)
+
+
+class OIBuildRange(Strategy):
+    """Idea 11: open interest builds while price goes nowhere, and funding shows which side is paying to be
+    there. Decided on the 23:00 bar (the UTC daily close): open interest (in coins) up oi_thr or more over the
+    last 7 days, the 7-day close-to-close move within flat_atr daily ATRs, and the 7-day average funding at least
+    `crowd` x the baseline above it (longs crowded: short) or below it (shorts crowded: long). Stops on daily
+    ATR, time exit, no target. Coins without open-interest history produce no signals. Open interest and funding
+    are read straight from the frame (as S09 does), so 7 days of live history is enough to decide."""
+
+    def signals(self, df: pd.DataFrame, p: dict) -> list[Signal]:
+        if "oi" not in df or "funding_level" not in df:
+            return []
+        _, _, dc, _ = _blocks(df, "1D")
+        day = df.index.floor("1D")
+        mv = (dc - dc.shift(7)).reindex(day).to_numpy(float)          # 7 calendar days of daily closes
+        oi7 = (df["oi"] / df["oi"].shift(168) - 1.0).to_numpy(float)   # 7 days of hourly bars, up to this bar
+        prem = _fund7_x(df) - 1.0                                       # funding premium over the baseline
+        a = df["atr_d"].to_numpy(float)
+        c = df["close"].to_numpy(float)
+        is_last = (df.index.hour == 23)
+        ok = (df["regime"].isin(self.regimes).to_numpy() & np.isfinite(a) & np.isfinite(mv)
+              & np.isfinite(oi7) & np.isfinite(prem) & is_last)
+        with np.errstate(invalid="ignore"):
+            ok &= (np.abs(mv) <= p["flat_atr"] * a) & (oi7 >= p["oi_thr"] - 1e-9)
+            sides = ((-1, prem >= p["crowd"] - 1e-9), (1, prem <= -p["crowd"] + 1e-9))
+        df = df.assign(oi_chg7=oi7)
+        sigs = []
+        for side, crowd in sides:
+            ids = np.flatnonzero(ok & crowd)
+            stop = c - side * p["stop_atr"] * a
+            sigs += _mk(df, ids, side, "market", c, stop, None, 24 * p["hold_days"], "oi_chg7", self.id)
+        return sigs
+
+
+class CarryGatedTrend(Strategy):
+    """S10's weekly volatility-scaled trend without the trades whose side is paying a funding premium: a long
+    only while 7-day average funding is at most (1 + fund_k) x the 0.01%/8h baseline, a short only while it is
+    at least (1 - fund_k) x. Decided at the Sunday 23:00 bar (the UTC weekly close); held up to 4 weeks behind
+    a wide daily-ATR stop. S10's trend threshold stays at its default (0.5), a one-value grid entry."""
+
+    def signals(self, df: pd.DataFrame, p: dict) -> list[Signal]:
+        if "funding_level" not in df:
+            return []
+        _, _, dc, _ = _blocks(df, "1D")
+        L = p["lookback"]
+        lr = np.log(dc).diff()
+        mom = np.log(dc / dc.shift(L))
+        vol = lr.rolling(L, min_periods=int(L * 0.9)).std() * np.sqrt(L)
+        tstat = mom / vol.replace(0, np.nan)
+        t_h = tstat.reindex(df.index.floor("1D")).to_numpy(float)
+        fx = _fund7_x(df)
+        is_week = (df.index.dayofweek == 6) & (df.index.hour == 23)
+        a = df["atr_d"].to_numpy(float)
+        c = df["close"].to_numpy(float)
+        ok = (df["regime"].isin(self.regimes).to_numpy() & np.isfinite(a) & np.isfinite(t_h)
+              & np.isfinite(fx) & is_week)
+        df = df.assign(trend_t=t_h)
+        k = p["fund_k"]
+        hold = 24 * 28 - 2          # as S10: the time exit lands just before the next weekly close
+        with np.errstate(invalid="ignore"):
+            masks = ((1, (t_h >= p["thr"]) & (fx <= 1 + k + 1e-6)),
+                     (-1, (t_h <= -p["thr"]) & (fx >= 1 - k - 1e-6)))
+        sigs = []
+        for side, mask in masks:
+            ids = np.flatnonzero(ok & mask)
+            stop = c - side * p["stop_atr"] * a
+            sigs += _mk(df, ids, side, "market", c, stop, None, hold, "trend_t", self.id)
+        return sigs
+
+
 LIBRARY: list[Strategy] = [
     TrendFollow(
         id="S00", name="Plain trend-following (yardstick)", family="yardstick",
@@ -494,6 +568,52 @@ LIBRARY: list[Strategy] = [
         regimes=("trend", "range", "volatile"), style="slow_swing", needs=(),
         grid={"thr": [1.0, 1.5], "stop_atr": [1.5, 2.5], "hold_h": [16, 40]},
         defaults={"thr": 1.5, "stop_atr": 2.5, "hold_h": 16}, fit_feature="weekend_z"),
+    OIBuildRange(
+        id="S12", name="Open-interest build in a flat range", family="positioning",
+        reason="Codes idea 11 now that daily open-interest history exists (BTC, ETH, SOL, XRP, DOGE, BNB from "
+               "2021-12). When open interest climbs 5-10% in a week while price goes nowhere, new leveraged "
+               "positions are being opened inside a narrow range, and the funding premium shows which side is "
+               "paying to hold them. Their entries are packed together, so their stops and liquidation prices "
+               "sit just outside the range; when price leaves it against them, their forced exits push it "
+               "further. Daily decisions and daily-ATR stops keep costs small (cost check: under 0.01R a trade, "
+               "since the trade usually sits on the side that receives funding).",
+        who_pays="The crowded side that funding reveals: longs paying a premium to build positions in a flat "
+                 "market (or shorts paying to press one), whose stops and liquidations are clustered just "
+                 "outside the range and fill against them when it breaks.",
+        checkable="Days when open interest is up 5-10%+ over 7 days, the 7-day price move is within one daily "
+                  "ATR and 7-day funding is 0.25x the baseline or more above (below) the 0.01%/8h baseline are "
+                  "followed by 7-14 day returns against the side paying funding, net of costs, more than random "
+                  "entries with the same exits.",
+        kill_if="Net of doubled costs it does no better than random entries with the same exits, or the move "
+                "after a build goes with the paying side as often as against it, or the result comes from one "
+                "coin or one year.",
+        regimes=("trend", "range", "volatile"), style="slow_swing", needs=("oi", "funding_level"),
+        grid={"oi_thr": [0.05, 0.10], "hold_days": [7, 14], "stop_atr": [2.0, 3.0],
+              "flat_atr": [1.0], "crowd": [0.25]},
+        defaults={"oi_thr": 0.05, "hold_days": 7, "stop_atr": 3.0, "flat_atr": 1.0, "crowd": 0.25},
+        fit_feature="oi_chg7"),
+    CarryGatedTrend(
+        id="S13", name="Carry-gated weekly trend", family="momentum",
+        reason="Fixes one flaw of S10 (volatility-scaled weekly trend, killed at Gate 2 at +0.020R a trade at 1x "
+               "costs and -0.012R at 2x): funding was 0.015R of its 0.025R cost a trade, because trend longs "
+               "join a leveraged crowd that pays a premium to hold them. Carry and trend are distinct return "
+               "sources across asset classes (Koijen, Moskowitz, Pedersen & Vrugt 2018), and high perp carry "
+               "has been linked to later long liquidations (Schmeling, Schrimpf & Todorov 2023). Taking S10's "
+               "signals only when our side is not paying well above the baseline keeps the trend and drops the "
+               "most crowded, most expensive trades. Everything else is S10 at its default threshold.",
+        who_pays="Investors who under-react and add late to long-established trends (as in S10), minus the weeks "
+                 "when we would be the crowded leveraged side ourselves; on the short side, leveraged longs who "
+                 "keep paying funding into a downtrend.",
+        checkable="S10's weekly trend signals taken only while the trade's side pays at most 0.5-1.0x the "
+                  "baseline in extra 7-day average funding earn more per trade net of costs than S10's "
+                  "unfiltered signals on the same coins and weeks, pay less funding than S10's 0.015R a trade, "
+                  "and stay positive at doubled costs.",
+        kill_if="Net of doubled costs it is not positive, or per trade it does no better than S10's unfiltered "
+                "signals or random entries with the same exits, or it does not beat S00's annual Sharpe, or the "
+                "skipped high-funding trades did better than the kept ones.",
+        regimes=("trend", "range", "volatile"), style="slow_swing", needs=("funding_level",),
+        grid={"lookback": [90, 180], "fund_k": [0.5, 1.0], "stop_atr": [3.0, 4.0], "thr": [0.5]},
+        defaults={"lookback": 180, "fund_k": 1.0, "stop_atr": 3.0, "thr": 0.5}, fit_feature="trend_t"),
 ]
 
 BY_ID = {s.id: s for s in LIBRARY}
