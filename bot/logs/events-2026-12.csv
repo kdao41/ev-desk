@@ -200,3 +200,4 @@ time_utc,mode,kind,symbol,strategy,ref,detail
 2026-12-10T01:07:38+00:00,PAPER,fill,ADA,S00,LO-20261209-0015,L-20261210-0015 SHORT 3223.0 @ 0.13057 stop 0.16159
 2026-12-10T01:07:38+00:00,PAPER,fill,LINK,S00,LO-20261209-0016,L-20261210-0016 SHORT 54.4 @ 7.5532 stop 9.3909
 2026-12-10T01:07:38+00:00,PAPER,fill,LTC,S00,LO-20261209-0017,L-20261210-0017 SHORT 11.97 @ 35.883 stop 44.252
+2026-12-10T01:12:05+00:00,PAPER,error,,,,"telegram poll failed: ReadTimeout(ReadTimeoutError(""HTTPSConnectionPool(host='api.telegram.org', port=443): Read timed out. (read timeout=20)""))"
