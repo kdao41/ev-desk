@@ -209,3 +209,11 @@ time_utc,mode,kind,symbol,strategy,ref,detail
 2026-12-10T12:46:56+00:00,PAPER,error,,,,"telegram poll failed: ConnectionError(ProtocolError('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer')))"
 2026-12-10T13:02:20+00:00,PAPER,error,,,,"telegram poll failed: ConnectionError(ProtocolError('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer')))"
 2026-12-10T13:04:24+00:00,PAPER,error,,,,"telegram poll failed: ConnectionError(ProtocolError('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer')))"
+2026-12-10T13:07:39+00:00,PAPER,exit,BTC,S00,L-20261210-0010,L-20261210-0010 event_gap_risk @ 48243.0 pnl +18.58 (+0.19R)
+2026-12-10T13:07:39+00:00,PAPER,exit,ETH,S00,L-20261210-0011,L-20261210-0011 event_gap_risk @ 1472.3 pnl +9.93 (+0.10R)
+2026-12-10T13:07:39+00:00,PAPER,exit,SOL,S00,L-20261210-0012,L-20261210-0012 event_gap_risk @ 59.969 pnl +14.40 (+0.14R)
+2026-12-10T13:07:39+00:00,PAPER,exit,XRP,S00,L-20261210-0013,L-20261210-0013 event_gap_risk @ 0.80316 pnl +5.33 (+0.05R)
+2026-12-10T13:07:39+00:00,PAPER,exit,DOGE,S00,L-20261210-0014,L-20261210-0014 event_gap_risk @ 0.048371 pnl +6.89 (+0.07R)
+2026-12-10T13:07:39+00:00,PAPER,exit,ADA,S00,L-20261210-0015,L-20261210-0015 event_gap_risk @ 0.12987 pnl +1.29 (+0.01R)
+2026-12-10T13:07:39+00:00,PAPER,exit,LINK,S00,L-20261210-0016,L-20261210-0016 event_gap_risk @ 7.3631 pnl +9.41 (+0.09R)
+2026-12-10T13:07:39+00:00,PAPER,exit,LTC,S00,L-20261210-0017,L-20261210-0017 event_gap_risk @ 35.506 pnl +3.53 (+0.04R)
