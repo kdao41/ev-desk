@@ -203,3 +203,4 @@ time_utc,mode,kind,symbol,strategy,ref,detail
 2026-12-10T01:12:05+00:00,PAPER,error,,,,"telegram poll failed: ReadTimeout(ReadTimeoutError(""HTTPSConnectionPool(host='api.telegram.org', port=443): Read timed out. (read timeout=20)""))"
 2026-12-10T12:07:31+00:00,PAPER,alert,,,,"CPI (Nov 2026 data) at 13:30 UTC: a 2.0x gap through the stops could lose 1,600 vs 573 left today. Closing paper positions at the next open."
 2026-12-10T12:19:17+00:00,PAPER,error,,,,"telegram poll failed: ConnectionError(ProtocolError('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer')))"
+2026-12-10T12:23:24+00:00,PAPER,error,,,,"telegram poll failed: ConnectionError(ProtocolError('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer')))"
