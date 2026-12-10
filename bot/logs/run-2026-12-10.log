@@ -24,3 +24,6 @@ MODE: PAPER
 2026-12-10T10:07:34+00:00 run end in 11s; tasks []; alerts 1
 2026-12-10T11:07:52+00:00 run start (MODE: PAPER) force=[]
 2026-12-10T11:08:05+00:00 run end in 14s; tasks ['rank']; alerts 1
+2026-12-10T12:07:22+00:00 run start (MODE: PAPER) force=[]
+2026-12-10T12:07:31+00:00 ALERT [lab] CPI (Nov 2026 data) at 13:30 UTC: a 2.0x gap through the stops could lose 1,600 vs 573 left today. Closing paper positions at the next open.
+2026-12-10T12:07:32+00:00 run end in 10s; tasks []; alerts 1
