@@ -224,3 +224,16 @@ time_utc,mode,kind,symbol,strategy,ref,detail
 2026-12-10T14:20:26+00:00,PAPER,error,,,,"telegram poll failed: ConnectionError(ProtocolError('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer')))"
 2026-12-10T14:47:58+00:00,PAPER,error,,,,"telegram poll failed: ConnectionError(ProtocolError('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer')))"
 2026-12-10T15:49:23+00:00,PAPER,error,,,,"telegram poll failed: ConnectionError(ProtocolError('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer')))"
+2026-12-11T00:07:52+00:00,PAPER,order,BTC,S00,LO-20261210-0018,[lab] SHORT market 0.00887 @ 46890.0 stop 58227.0 target None score None
+2026-12-11T00:07:52+00:00,PAPER,order,ETH,S00,LO-20261210-0019,[lab] SHORT market 0.2842 @ 1448.3 stop 1802.4 target None score None
+2026-12-11T00:07:52+00:00,PAPER,order,SOL,S00,LO-20261210-0020,[lab] SHORT market 6.56 @ 57.935 stop 73.264 target None score None
+2026-12-11T00:07:52+00:00,PAPER,order,XRP,S00,LO-20261210-0021,[lab] SHORT market 552.0 @ 0.78023 stop 0.96246 target None score None
+2026-12-11T00:07:52+00:00,PAPER,order,DOGE,S00,LO-20261210-0022,[lab] SHORT market 8264.0 @ 0.046906 stop 0.059087 target None score None
+2026-12-11T00:07:52+00:00,PAPER,order,ADA,S00,LO-20261210-0023,[lab] SHORT market 3307.0 @ 0.1242 stop 0.15464 target None score None
+2026-12-11T00:07:52+00:00,PAPER,order,LINK,S00,LO-20261210-0024,[lab] SHORT market 55.0 @ 7.1741 stop 9.0042 target None score None
+2026-12-11T00:07:52+00:00,PAPER,order,LTC,S00,LO-20261210-0025,[lab] SHORT market 12.19 @ 35.969 stop 44.221 target None score None
+2026-12-11T00:07:52+00:00,PAPER,skip,AVAX,S00,,[lab] max trades today
+2026-12-11T00:07:52+00:00,PAPER,skip,DOT,S00,,[lab] max trades today
+2026-12-11T00:07:52+00:00,PAPER,skip,BCH,S00,,[lab] max trades today
+2026-12-11T00:07:52+00:00,PAPER,skip,ETC,S00,,[lab] max trades today
+2026-12-11T00:07:52+00:00,PAPER,skip,ATOM,S00,,[lab] max trades today

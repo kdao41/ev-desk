@@ -542,5 +542,261 @@
     "strategy": "S00",
     "symbol": "LTC",
     "target": null
+  },
+  {
+    "backtest_id": "BT-20261202-S00-1",
+    "blocked_by": [],
+    "card": {
+      "avg_loss": 1.0,
+      "avg_win": 0.0,
+      "ev": 0.02374937666860848,
+      "n": 1960,
+      "p": 0.5217904024567435
+    },
+    "entry": 46890.0,
+    "failed_at": "5. Luck check",
+    "kind": "market",
+    "lab": true,
+    "note": "",
+    "order_id": "LO-20261210-0018",
+    "placed": "2026-12-11T00:07:34.700133+00:00",
+    "regime": "trend",
+    "risk_usd": 100.55918999999999,
+    "score": {
+      "regime_match": true,
+      "total": null
+    },
+    "side": "SHORT",
+    "signal_time": "2026-12-10T23:00:00+00:00",
+    "size": 0.00887,
+    "sizing": "lab: fixed risk",
+    "stop": 58227.0,
+    "strategy": "S00",
+    "symbol": "BTC",
+    "target": null
+  },
+  {
+    "backtest_id": "BT-20261202-S00-1",
+    "blocked_by": [],
+    "card": {
+      "avg_loss": 1.0,
+      "avg_win": 0.0,
+      "ev": 0.02374937666860848,
+      "n": 1960,
+      "p": 0.5217904024567435
+    },
+    "entry": 1448.3,
+    "failed_at": "5. Luck check",
+    "kind": "market",
+    "lab": true,
+    "note": "",
+    "order_id": "LO-20261210-0019",
+    "placed": "2026-12-11T00:07:34.700133+00:00",
+    "regime": "trend",
+    "risk_usd": 100.63522000000005,
+    "score": {
+      "regime_match": true,
+      "total": null
+    },
+    "side": "SHORT",
+    "signal_time": "2026-12-10T23:00:00+00:00",
+    "size": 0.2842,
+    "sizing": "lab: fixed risk",
+    "stop": 1802.4,
+    "strategy": "S00",
+    "symbol": "ETH",
+    "target": null
+  },
+  {
+    "backtest_id": "BT-20261202-S00-1",
+    "blocked_by": [],
+    "card": {
+      "avg_loss": 1.0,
+      "avg_win": 0.0,
+      "ev": 0.02374937666860848,
+      "n": 1960,
+      "p": 0.5217904024567435
+    },
+    "entry": 57.935,
+    "failed_at": "5. Luck check",
+    "kind": "market",
+    "lab": true,
+    "note": "",
+    "order_id": "LO-20261210-0020",
+    "placed": "2026-12-11T00:07:34.700133+00:00",
+    "regime": "trend",
+    "risk_usd": 100.55823999999996,
+    "score": {
+      "regime_match": true,
+      "total": null
+    },
+    "side": "SHORT",
+    "signal_time": "2026-12-10T23:00:00+00:00",
+    "size": 6.56,
+    "sizing": "lab: fixed risk",
+    "stop": 73.264,
+    "strategy": "S00",
+    "symbol": "SOL",
+    "target": null
+  },
+  {
+    "backtest_id": "BT-20261202-S00-1",
+    "blocked_by": [],
+    "card": {
+      "avg_loss": 1.0,
+      "avg_win": 0.0,
+      "ev": 0.02374937666860848,
+      "n": 1960,
+      "p": 0.5217904024567435
+    },
+    "entry": 0.78023,
+    "failed_at": "5. Luck check",
+    "kind": "market",
+    "lab": true,
+    "note": "",
+    "order_id": "LO-20261210-0021",
+    "placed": "2026-12-11T00:07:34.700133+00:00",
+    "regime": "trend",
+    "risk_usd": 100.59096,
+    "score": {
+      "regime_match": true,
+      "total": null
+    },
+    "side": "SHORT",
+    "signal_time": "2026-12-10T23:00:00+00:00",
+    "size": 552.0,
+    "sizing": "lab: fixed risk",
+    "stop": 0.96246,
+    "strategy": "S00",
+    "symbol": "XRP",
+    "target": null
+  },
+  {
+    "backtest_id": "BT-20261202-S00-1",
+    "blocked_by": [],
+    "card": {
+      "avg_loss": 1.0,
+      "avg_win": 0.0,
+      "ev": 0.02374937666860848,
+      "n": 1960,
+      "p": 0.5217904024567435
+    },
+    "entry": 0.046906,
+    "failed_at": "5. Luck check",
+    "kind": "market",
+    "lab": true,
+    "note": "",
+    "order_id": "LO-20261210-0022",
+    "placed": "2026-12-11T00:07:34.700133+00:00",
+    "regime": "trend",
+    "risk_usd": 100.66378399999998,
+    "score": {
+      "regime_match": true,
+      "total": null
+    },
+    "side": "SHORT",
+    "signal_time": "2026-12-10T23:00:00+00:00",
+    "size": 8264.0,
+    "sizing": "lab: fixed risk",
+    "stop": 0.059087,
+    "strategy": "S00",
+    "symbol": "DOGE",
+    "target": null
+  },
+  {
+    "backtest_id": "BT-20261202-S00-1",
+    "blocked_by": [],
+    "card": {
+      "avg_loss": 1.0,
+      "avg_win": 0.0,
+      "ev": 0.02374937666860848,
+      "n": 1960,
+      "p": 0.5217904024567435
+    },
+    "entry": 0.1242,
+    "failed_at": "5. Luck check",
+    "kind": "market",
+    "lab": true,
+    "note": "",
+    "order_id": "LO-20261210-0023",
+    "placed": "2026-12-11T00:07:34.700133+00:00",
+    "regime": "trend",
+    "risk_usd": 100.66507999999999,
+    "score": {
+      "regime_match": true,
+      "total": null
+    },
+    "side": "SHORT",
+    "signal_time": "2026-12-10T23:00:00+00:00",
+    "size": 3307.0,
+    "sizing": "lab: fixed risk",
+    "stop": 0.15464,
+    "strategy": "S00",
+    "symbol": "ADA",
+    "target": null
+  },
+  {
+    "backtest_id": "BT-20261202-S00-1",
+    "blocked_by": [],
+    "card": {
+      "avg_loss": 1.0,
+      "avg_win": 0.0,
+      "ev": 0.02374937666860848,
+      "n": 1960,
+      "p": 0.5217904024567435
+    },
+    "entry": 7.1741,
+    "failed_at": "5. Luck check",
+    "kind": "market",
+    "lab": true,
+    "note": "",
+    "order_id": "LO-20261210-0024",
+    "placed": "2026-12-11T00:07:34.700133+00:00",
+    "regime": "trend",
+    "risk_usd": 100.65550000000005,
+    "score": {
+      "regime_match": true,
+      "total": null
+    },
+    "side": "SHORT",
+    "signal_time": "2026-12-10T23:00:00+00:00",
+    "size": 55.0,
+    "sizing": "lab: fixed risk",
+    "stop": 9.0042,
+    "strategy": "S00",
+    "symbol": "LINK",
+    "target": null
+  },
+  {
+    "backtest_id": "BT-20261202-S00-1",
+    "blocked_by": [],
+    "card": {
+      "avg_loss": 1.0,
+      "avg_win": 0.0,
+      "ev": 0.02374937666860848,
+      "n": 1960,
+      "p": 0.5217904024567435
+    },
+    "entry": 35.969,
+    "failed_at": "5. Luck check",
+    "kind": "market",
+    "lab": true,
+    "note": "",
+    "order_id": "LO-20261210-0025",
+    "placed": "2026-12-11T00:07:34.700133+00:00",
+    "regime": "trend",
+    "risk_usd": 100.59187999999993,
+    "score": {
+      "regime_match": true,
+      "total": null
+    },
+    "side": "SHORT",
+    "signal_time": "2026-12-10T23:00:00+00:00",
+    "size": 12.19,
+    "sizing": "lab: fixed risk",
+    "stop": 44.221,
+    "strategy": "S00",
+    "symbol": "LTC",
+    "target": null
   }
 ]
