@@ -1,6 +1,6 @@
 {
   "DBA": {
-    "at": 1797012483.3448029,
+    "at": 1797030491.0408096,
     "error": "stooq: stooq DBA: HTTP 200"
   },
   "EEM": {
@@ -28,11 +28,11 @@
     "error": "stooq: stooq TLT: HTTP 200"
   },
   "USO": {
-    "at": 1797012482.3994722,
+    "at": 1797030490.089145,
     "error": "stooq: stooq USO: HTTP 200"
   },
   "UUP": {
-    "at": 1797012484.2890017,
+    "at": 1797030491.938857,
     "error": "stooq: stooq UUP: HTTP 200"
   },
   "VNQ": {
