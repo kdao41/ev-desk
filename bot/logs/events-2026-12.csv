@@ -245,3 +245,4 @@ time_utc,mode,kind,symbol,strategy,ref,detail
 2026-12-11T01:07:57+00:00,PAPER,fill,ADA,S00,LO-20261210-0023,L-20261211-0023 SHORT 3307.0 @ 0.1242 stop 0.15464
 2026-12-11T01:07:57+00:00,PAPER,fill,LINK,S00,LO-20261210-0024,L-20261211-0024 SHORT 55.0 @ 7.1741 stop 9.0042
 2026-12-11T01:07:57+00:00,PAPER,fill,LTC,S00,LO-20261210-0025,L-20261211-0025 SHORT 12.19 @ 35.98 stop 44.221
+2026-12-11T01:48:47+00:00,PAPER,error,,,,"telegram poll failed: ConnectionError(ProtocolError('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer')))"
