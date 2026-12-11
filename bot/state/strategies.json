@@ -238,5 +238,41 @@
     "note": "failed 2. Costs (BT-20261208-S11-1)",
     "passed_all": false,
     "status": "killed"
+  },
+  "S12": {
+    "backtest_id": "BT-20261211-S12-1",
+    "engine_version": 2,
+    "history": [
+      {
+        "from": "research",
+        "note": "failed 2. Costs (BT-20261211-S12-1)",
+        "time": "2026-12-11T03:07:59+00:00",
+        "to": "killed"
+      }
+    ],
+    "killed_on": "2026-12-11T03:07:59.492466+00:00",
+    "killed_regime": "range",
+    "last_tested": "2026-12-11T03:07:59.492459+00:00",
+    "note": "failed 2. Costs (BT-20261211-S12-1)",
+    "passed_all": false,
+    "status": "killed"
+  },
+  "S13": {
+    "backtest_id": "BT-20261211-S13-1",
+    "engine_version": 2,
+    "history": [
+      {
+        "from": "research",
+        "note": "failed 4. Robustness (BT-20261211-S13-1)",
+        "time": "2026-12-11T03:08:30+00:00",
+        "to": "killed"
+      }
+    ],
+    "killed_on": "2026-12-11T03:08:30.215194+00:00",
+    "killed_regime": "range",
+    "last_tested": "2026-12-11T03:08:30.215187+00:00",
+    "note": "failed 4. Robustness (BT-20261211-S13-1)",
+    "passed_all": false,
+    "status": "killed"
   }
 }
