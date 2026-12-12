@@ -10906,3 +10906,33 @@ All timestamps are UTC.
 | 2026-12-12T06:07:44+00:00 | hyperliquid | fundingHistory | ATOM | 2026-12-12..2026-12-12 | 4 | ok | https://api.hyperliquid.xyz/info |
 | 2026-12-12T06:07:45+00:00 | stooq | etf daily | EFA | ..2026-12-12 | 0 | failed: stooq EFA: HTTP 200 | https://stooq.com/q/d/l/ |
 | 2026-12-12T06:07:46+00:00 | stooq | etf daily | EEM | ..2026-12-12 | 0 | failed: stooq EEM: HTTP 200 | https://stooq.com/q/d/l/ |
+| 2026-12-12T07:07:46+00:00 | hyperliquid | metaAndAssetCtxs | BTC+ETH+SOL+XRP+DOGE+ADA+LINK+LTC+AVAX+DOT+BCH+ETC+ATOM | 2026-12-12 07:07 | 13 | ok | https://api.hyperliquid.xyz/info |
+| 2026-12-12T07:07:47+00:00 | hyperliquid | candleSnapshot 1h | BTC | 2026-12-12 02:00..2026-12-12 06:00 | 5 | ok | https://api.hyperliquid.xyz/info |
+| 2026-12-12T07:07:47+00:00 | hyperliquid | fundingHistory | BTC | 2026-12-12..2026-12-12 | 4 | ok | https://api.hyperliquid.xyz/info |
+| 2026-12-12T07:07:47+00:00 | hyperliquid | candleSnapshot 1h | ETH | 2026-12-12 02:00..2026-12-12 06:00 | 5 | ok | https://api.hyperliquid.xyz/info |
+| 2026-12-12T07:07:47+00:00 | hyperliquid | fundingHistory | ETH | 2026-12-12..2026-12-12 | 4 | ok | https://api.hyperliquid.xyz/info |
+| 2026-12-12T07:07:48+00:00 | hyperliquid | candleSnapshot 1h | SOL | 2026-12-12 02:00..2026-12-12 06:00 | 5 | ok | https://api.hyperliquid.xyz/info |
+| 2026-12-12T07:07:48+00:00 | hyperliquid | fundingHistory | SOL | 2026-12-12..2026-12-12 | 4 | ok | https://api.hyperliquid.xyz/info |
+| 2026-12-12T07:07:48+00:00 | hyperliquid | candleSnapshot 1h | XRP | 2026-12-12 02:00..2026-12-12 06:00 | 5 | ok | https://api.hyperliquid.xyz/info |
+| 2026-12-12T07:07:48+00:00 | hyperliquid | fundingHistory | XRP | 2026-12-12..2026-12-12 | 4 | ok | https://api.hyperliquid.xyz/info |
+| 2026-12-12T07:07:48+00:00 | hyperliquid | candleSnapshot 1h | DOGE | 2026-12-12 02:00..2026-12-12 06:00 | 5 | ok | https://api.hyperliquid.xyz/info |
+| 2026-12-12T07:07:49+00:00 | hyperliquid | fundingHistory | DOGE | 2026-12-12..2026-12-12 | 4 | ok | https://api.hyperliquid.xyz/info |
+| 2026-12-12T07:07:49+00:00 | hyperliquid | candleSnapshot 1h | ADA | 2026-12-12 02:00..2026-12-12 06:00 | 5 | ok | https://api.hyperliquid.xyz/info |
+| 2026-12-12T07:07:49+00:00 | hyperliquid | fundingHistory | ADA | 2026-12-12..2026-12-12 | 4 | ok | https://api.hyperliquid.xyz/info |
+| 2026-12-12T07:07:49+00:00 | hyperliquid | candleSnapshot 1h | LINK | 2026-12-12 02:00..2026-12-12 06:00 | 5 | ok | https://api.hyperliquid.xyz/info |
+| 2026-12-12T07:07:49+00:00 | hyperliquid | fundingHistory | LINK | 2026-12-12..2026-12-12 | 4 | ok | https://api.hyperliquid.xyz/info |
+| 2026-12-12T07:07:50+00:00 | hyperliquid | candleSnapshot 1h | LTC | 2026-12-12 02:00..2026-12-12 06:00 | 5 | ok | https://api.hyperliquid.xyz/info |
+| 2026-12-12T07:07:50+00:00 | hyperliquid | fundingHistory | LTC | 2026-12-12..2026-12-12 | 4 | ok | https://api.hyperliquid.xyz/info |
+| 2026-12-12T07:07:50+00:00 | hyperliquid | candleSnapshot 1h | AVAX | 2026-12-12 02:00..2026-12-12 06:00 | 5 | ok | https://api.hyperliquid.xyz/info |
+| 2026-12-12T07:07:50+00:00 | hyperliquid | fundingHistory | AVAX | 2026-12-12..2026-12-12 | 4 | ok | https://api.hyperliquid.xyz/info |
+| 2026-12-12T07:07:51+00:00 | hyperliquid | candleSnapshot 1h | DOT | 2026-12-12 02:00..2026-12-12 06:00 | 5 | ok | https://api.hyperliquid.xyz/info |
+| 2026-12-12T07:07:51+00:00 | hyperliquid | fundingHistory | DOT | 2026-12-12..2026-12-12 | 4 | ok | https://api.hyperliquid.xyz/info |
+| 2026-12-12T07:07:51+00:00 | hyperliquid | candleSnapshot 1h | BCH | 2026-12-12 02:00..2026-12-12 06:00 | 5 | ok | https://api.hyperliquid.xyz/info |
+| 2026-12-12T07:07:51+00:00 | hyperliquid | fundingHistory | BCH | 2026-12-12..2026-12-12 | 4 | ok | https://api.hyperliquid.xyz/info |
+| 2026-12-12T07:07:51+00:00 | hyperliquid | candleSnapshot 1h | ETC | 2026-12-12 02:00..2026-12-12 06:00 | 5 | ok | https://api.hyperliquid.xyz/info |
+| 2026-12-12T07:07:52+00:00 | hyperliquid | fundingHistory | ETC | 2026-12-12..2026-12-12 | 4 | ok | https://api.hyperliquid.xyz/info |
+| 2026-12-12T07:07:52+00:00 | hyperliquid | candleSnapshot 1h | ATOM | 2026-12-12 02:00..2026-12-12 06:00 | 5 | ok | https://api.hyperliquid.xyz/info |
+| 2026-12-12T07:07:52+00:00 | hyperliquid | fundingHistory | ATOM | 2026-12-12..2026-12-12 | 4 | ok | https://api.hyperliquid.xyz/info |
+| 2026-12-12T07:07:53+00:00 | stooq | etf daily | TLT | ..2026-12-12 | 0 | failed: stooq TLT: HTTP 200 | https://stooq.com/q/d/l/ |
+| 2026-12-12T07:07:54+00:00 | stooq | etf daily | IEF | ..2026-12-12 | 0 | failed: stooq IEF: HTTP 200 | https://stooq.com/q/d/l/ |
+| 2026-12-12T07:07:55+00:00 | stooq | etf daily | GLD | ..2026-12-12 | 0 | failed: stooq GLD: HTTP 200 | https://stooq.com/q/d/l/ |
