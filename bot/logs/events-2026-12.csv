@@ -289,3 +289,4 @@ time_utc,mode,kind,symbol,strategy,ref,detail
 2026-12-12T00:07:25+00:00,PAPER,skip,ATOM,S00,,"[lab] correlated or total open risk full (reduced: open risk 804 of 802, correlated cluster 0 of 100)"
 2026-12-12T03:32:40+00:00,PAPER,error,,,,"telegram poll failed: ConnectionError(ProtocolError('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer')))"
 2026-12-12T03:39:49+00:00,PAPER,error,,,,"telegram poll failed: ConnectionError(ProtocolError('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer')))"
+2026-12-12T06:07:47+00:00,PAPER,error,,,,"telegram send failed: ConnectionError(ProtocolError('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer')))"
