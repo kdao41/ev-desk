@@ -5,3 +5,6 @@ MODE: PAPER
 2026-12-12T01:07:51+00:00 run end in 41s; tasks []; alerts 1
 2026-12-12T02:08:00+00:00 run start (MODE: PAPER) force=[]
 2026-12-12T02:08:43+00:00 run end in 43s; tasks ['scan']; alerts 1
+2026-12-12T03:07:51+00:00 run start (MODE: PAPER) force=[]
+2026-12-12T03:08:01+00:00 research night: {'tested': 0, 'survived': 0, 'killed': 0, 'reasons': [], 'runs': [], 'deferred': [], 'pool': ['ADA', 'ATOM', 'AVAX', 'BCH', 'BNB', 'BTC', 'DOGE', 'DOT', 'ETC', 'ETH', 'FTT', 'LINK', 'LTC', 'LUNA', 'MATIC', 'SOL', 'XRP']}
+2026-12-12T03:08:13+00:00 run end in 22s; tasks ['research']; alerts 1
