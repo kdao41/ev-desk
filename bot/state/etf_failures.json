@@ -1,7 +1,7 @@
 {
   "DBA": {
-    "at": 1797030491.0408096,
-    "error": "stooq: stooq DBA: HTTP 200"
+    "at": 1797048470.1295414,
+    "error": "stooq: HTTPSConnectionPool(host='stooq.com', port=443): Max retries exceeded with url: /q/d/l/?s=dba.us&i=d (Caused by ConnectTimeoutError(<HTTPSConnection(host='stooq.com', port=443) at 0x71623093e6f"
   },
   "EEM": {
     "at": 1797037670.6230993,
@@ -28,12 +28,12 @@
     "error": "stooq: HTTPSConnectionPool(host='stooq.com', port=443): Max retries exceeded with url: /q/d/l/?s=tlt.us&i=d (Caused by ConnectTimeoutError(<HTTPSConnection(host='stooq.com', port=443) at 0x76e4930a7aa"
   },
   "USO": {
-    "at": 1797030490.089145,
-    "error": "stooq: stooq USO: HTTP 200"
+    "at": 1797048459.6214902,
+    "error": "stooq: HTTPSConnectionPool(host='stooq.com', port=443): Max retries exceeded with url: /q/d/l/?s=uso.us&i=d (Caused by ConnectTimeoutError(<HTTPSConnection(host='stooq.com', port=443) at 0x71623093dfa"
   },
   "UUP": {
-    "at": 1797030491.938857,
-    "error": "stooq: stooq UUP: HTTP 200"
+    "at": 1797048480.642385,
+    "error": "stooq: HTTPSConnectionPool(host='stooq.com', port=443): Max retries exceeded with url: /q/d/l/?s=uup.us&i=d (Caused by ConnectTimeoutError(<HTTPSConnection(host='stooq.com', port=443) at 0x71623093f08"
   },
   "VNQ": {
     "at": 1797044892.0184052,
