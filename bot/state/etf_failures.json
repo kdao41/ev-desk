@@ -20,8 +20,8 @@
     "error": "stooq: HTTPSConnectionPool(host='stooq.com', port=443): Max retries exceeded with url: /q/d/l/?s=ief.us&i=d (Caused by ConnectTimeoutError(<HTTPSConnection(host='stooq.com', port=443) at 0x76e4938c690"
   },
   "SPY": {
-    "at": 1797037649.597205,
-    "error": "stooq: HTTPSConnectionPool(host='stooq.com', port=443): Max retries exceeded with url: /q/d/l/?s=spy.us&i=d (Caused by ConnectTimeoutError(<HTTPSConnection(host='stooq.com', port=443) at 0x7f58917489e"
+    "at": 1797052056.0399787,
+    "error": "stooq: stooq SPY: HTTP 200"
   },
   "TLT": {
     "at": 1797041301.3659377,
