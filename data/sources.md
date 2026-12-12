@@ -10761,3 +10761,33 @@ All timestamps are UTC.
 | 2026-12-12T01:07:29+00:00 | stooq | etf daily | SPY | ..2026-12-12 | 0 | failed: HTTPSConnectionPool(host='stooq.com', port=443): Max retries exceeded with url: /q/d/l/?s=spy.us&i=d (Caused by  | https://stooq.com/q/d/l/ |
 | 2026-12-12T01:07:40+00:00 | stooq | etf daily | EFA | ..2026-12-12 | 0 | failed: HTTPSConnectionPool(host='stooq.com', port=443): Max retries exceeded with url: /q/d/l/?s=efa.us&i=d (Caused by  | https://stooq.com/q/d/l/ |
 | 2026-12-12T01:07:50+00:00 | stooq | etf daily | EEM | ..2026-12-12 | 0 | failed: HTTPSConnectionPool(host='stooq.com', port=443): Max retries exceeded with url: /q/d/l/?s=eem.us&i=d (Caused by  | https://stooq.com/q/d/l/ |
+| 2026-12-12T02:08:04+00:00 | hyperliquid | metaAndAssetCtxs | BTC+ETH+SOL+XRP+DOGE+ADA+LINK+LTC+AVAX+DOT+BCH+ETC+ATOM | 2026-12-12 02:08 | 13 | ok | https://api.hyperliquid.xyz/info |
+| 2026-12-12T02:08:04+00:00 | hyperliquid | candleSnapshot 1h | BTC | 2026-12-11 21:00..2026-12-12 01:00 | 5 | ok | https://api.hyperliquid.xyz/info |
+| 2026-12-12T02:08:04+00:00 | hyperliquid | fundingHistory | BTC | 2026-12-11..2026-12-12 | 4 | ok | https://api.hyperliquid.xyz/info |
+| 2026-12-12T02:08:04+00:00 | hyperliquid | candleSnapshot 1h | ETH | 2026-12-11 21:00..2026-12-12 01:00 | 5 | ok | https://api.hyperliquid.xyz/info |
+| 2026-12-12T02:08:04+00:00 | hyperliquid | fundingHistory | ETH | 2026-12-11..2026-12-12 | 4 | ok | https://api.hyperliquid.xyz/info |
+| 2026-12-12T02:08:04+00:00 | hyperliquid | candleSnapshot 1h | SOL | 2026-12-11 21:00..2026-12-12 01:00 | 5 | ok | https://api.hyperliquid.xyz/info |
+| 2026-12-12T02:08:05+00:00 | hyperliquid | fundingHistory | SOL | 2026-12-11..2026-12-12 | 4 | ok | https://api.hyperliquid.xyz/info |
+| 2026-12-12T02:08:05+00:00 | hyperliquid | candleSnapshot 1h | XRP | 2026-12-11 21:00..2026-12-12 01:00 | 5 | ok | https://api.hyperliquid.xyz/info |
+| 2026-12-12T02:08:05+00:00 | hyperliquid | fundingHistory | XRP | 2026-12-11..2026-12-12 | 4 | ok | https://api.hyperliquid.xyz/info |
+| 2026-12-12T02:08:05+00:00 | hyperliquid | candleSnapshot 1h | DOGE | 2026-12-11 21:00..2026-12-12 01:00 | 5 | ok | https://api.hyperliquid.xyz/info |
+| 2026-12-12T02:08:05+00:00 | hyperliquid | fundingHistory | DOGE | 2026-12-11..2026-12-12 | 4 | ok | https://api.hyperliquid.xyz/info |
+| 2026-12-12T02:08:05+00:00 | hyperliquid | candleSnapshot 1h | ADA | 2026-12-11 21:00..2026-12-12 01:00 | 5 | ok | https://api.hyperliquid.xyz/info |
+| 2026-12-12T02:08:05+00:00 | hyperliquid | fundingHistory | ADA | 2026-12-11..2026-12-12 | 4 | ok | https://api.hyperliquid.xyz/info |
+| 2026-12-12T02:08:06+00:00 | hyperliquid | candleSnapshot 1h | LINK | 2026-12-11 21:00..2026-12-12 01:00 | 5 | ok | https://api.hyperliquid.xyz/info |
+| 2026-12-12T02:08:06+00:00 | hyperliquid | fundingHistory | LINK | 2026-12-11..2026-12-12 | 4 | ok | https://api.hyperliquid.xyz/info |
+| 2026-12-12T02:08:06+00:00 | hyperliquid | candleSnapshot 1h | LTC | 2026-12-11 21:00..2026-12-12 01:00 | 5 | ok | https://api.hyperliquid.xyz/info |
+| 2026-12-12T02:08:06+00:00 | hyperliquid | fundingHistory | LTC | 2026-12-11..2026-12-12 | 4 | ok | https://api.hyperliquid.xyz/info |
+| 2026-12-12T02:08:06+00:00 | hyperliquid | candleSnapshot 1h | AVAX | 2026-12-11 21:00..2026-12-12 01:00 | 5 | ok | https://api.hyperliquid.xyz/info |
+| 2026-12-12T02:08:06+00:00 | hyperliquid | fundingHistory | AVAX | 2026-12-11..2026-12-12 | 4 | ok | https://api.hyperliquid.xyz/info |
+| 2026-12-12T02:08:07+00:00 | hyperliquid | candleSnapshot 1h | DOT | 2026-12-11 21:00..2026-12-12 01:00 | 5 | ok | https://api.hyperliquid.xyz/info |
+| 2026-12-12T02:08:07+00:00 | hyperliquid | fundingHistory | DOT | 2026-12-11..2026-12-12 | 4 | ok | https://api.hyperliquid.xyz/info |
+| 2026-12-12T02:08:07+00:00 | hyperliquid | candleSnapshot 1h | BCH | 2026-12-11 21:00..2026-12-12 01:00 | 5 | ok | https://api.hyperliquid.xyz/info |
+| 2026-12-12T02:08:07+00:00 | hyperliquid | fundingHistory | BCH | 2026-12-11..2026-12-12 | 4 | ok | https://api.hyperliquid.xyz/info |
+| 2026-12-12T02:08:07+00:00 | hyperliquid | candleSnapshot 1h | ETC | 2026-12-11 21:00..2026-12-12 01:00 | 5 | ok | https://api.hyperliquid.xyz/info |
+| 2026-12-12T02:08:07+00:00 | hyperliquid | fundingHistory | ETC | 2026-12-11..2026-12-12 | 4 | ok | https://api.hyperliquid.xyz/info |
+| 2026-12-12T02:08:08+00:00 | hyperliquid | candleSnapshot 1h | ATOM | 2026-12-11 21:00..2026-12-12 01:00 | 5 | ok | https://api.hyperliquid.xyz/info |
+| 2026-12-12T02:08:08+00:00 | hyperliquid | fundingHistory | ATOM | 2026-12-11..2026-12-12 | 4 | ok | https://api.hyperliquid.xyz/info |
+| 2026-12-12T02:08:21+00:00 | stooq | etf daily | TLT | ..2026-12-12 | 0 | failed: HTTPSConnectionPool(host='stooq.com', port=443): Max retries exceeded with url: /q/d/l/?s=tlt.us&i=d (Caused by  | https://stooq.com/q/d/l/ |
+| 2026-12-12T02:08:31+00:00 | stooq | etf daily | IEF | ..2026-12-12 | 0 | failed: HTTPSConnectionPool(host='stooq.com', port=443): Max retries exceeded with url: /q/d/l/?s=ief.us&i=d (Caused by  | https://stooq.com/q/d/l/ |
+| 2026-12-12T02:08:42+00:00 | stooq | etf daily | GLD | ..2026-12-12 | 0 | failed: HTTPSConnectionPool(host='stooq.com', port=443): Max retries exceeded with url: /q/d/l/?s=gld.us&i=d (Caused by  | https://stooq.com/q/d/l/ |
